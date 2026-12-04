@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nakagawa R et al., Cardiology in the Young (2026) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Cardiology in the Young &middot; Original Article &middot; 2026</div>
+  <h1>左冠尖（LCC）でのアブレーションに成功した小児心室性不整脈における先行電位（prepotential）の有無による心電図学的・電気生理学的特徴</h1>
+  <p class="title-en">Electrocardiographic and electrophysiological characteristics of paediatric ventricular arrhythmias successfully ablated at the left coronary cusp with and without prepotentials</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Ryo Nakagawa, Kazuhisa Suzuki, Yoko Yoshida, Tsugutoshi Suzuki, Yoshihide Nakamura</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科 / 大阪母子医療センター 小児循環器科</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1017/S1047951126124986" target="_blank" rel="noopener">10.1017/S1047951126124986</a></span>
+    <span><strong>受付/改訂/受理:</strong> 2025-02-27 / 2026-10-01 / 2026-10-11</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景・目的</a></li>
+    <li><a href="#methods">4. 対象と方法</a></li>
+    <li><a href="#results">5. 結果・視覚比較</a></li>
+    <li><a href="#figures">6. Figure/Table精査</a></li>
+    <li><a href="#discussion">7. 考察・メカニズム</a></li>
+    <li><a href="#limitations">8. リミテーション</a></li>
+    <li><a href="#audit">9. 精読上の細部確認</a></li>
+    <li><a href="#refs">10. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本研究の核心）</strong><br>
+    左冠尖（LCC）でのカテーテルアブレーションに成功した小児心室性不整脈（12例）を、成功通電部位における<strong>先行電位（prepotential）あり群（n = 8）</strong>と<strong>なし群（n = 4）</strong>で比較した単施設後方視研究。
+    Prepotential あり群では、体表面心電図の移行帯が V4–V5 へ遅れる症例が 37.5%（3/8例）認められ、<strong>MDI（0.65 vs 0.51, p = 0.013）</strong>・<strong>PDI（0.70 vs 0.64, p = 0.010）</strong>が有意に大きく、心内電位でも <strong>QRS onset から単極 −dV/dTmax までの時間（20.5 vs 9 ms, p = 0.005）</strong>が有意に長かった。
+    これらは、prepotential を伴う LCC 起源心室性不整脈が<strong>より深部（壁内：intramural）の基質と優先伝導路（preferential conduction）</strong>を有している可能性と整合する仮説生成的な知見である。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">対象症例（単施設 2007–2023）</div>
+      <div class="kpi-value">12例（8 vs 4）</div>
+      <div class="kpi-sub">Prepotential 8例 / Nonprepotential 4例<br>全例無症候・構造的心疾患なし・高PVC負荷</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">MDI（Maximum Deflection Index）</div>
+      <div class="kpi-value">0.65 vs 0.51</div>
+      <div class="kpi-sub"><span class="badge badge-sig">p = 0.013</span> 範囲 0.55–0.68 vs 0.43–0.55<br>MDI &ge; 0.55 はすべて Prepotential 群</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">PDI（Peak Deflection Index）</div>
+      <div class="kpi-value">0.70 vs 0.64</div>
+      <div class="kpi-sub"><span class="badge badge-sig">p = 0.010</span> 範囲 0.66–0.77 vs 0.62–0.67<br>下壁誘導で計測</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">QRS onset &rarr; Unipolar −dV/dTmax</div>
+      <div class="kpi-value">20.5 vs 9 ms</div>
+      <div class="kpi-sub"><span class="badge badge-sig">p = 0.005</span> 範囲 12–39 ms vs 7–14 ms<br>深部・壁内基質を示唆</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">1回通電成功 / 術後再発</div>
+      <div class="kpi-value">7/8例 &middot; 再発0</div>
+      <div class="kpi-sub">Prepotential群: 単回成功 87.5%、再発 0/8<br>Nonprepotential群: 単回成功 2/4、再発 1/4（1か月後）</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">タイトル（英語）</th><td>Electrocardiographic and electrophysiological characteristics of paediatric ventricular arrhythmias successfully ablated at the left coronary cusp with and without prepotentials</td></tr>
+      <tr><th>タイトル（日本語訳）</th><td>左冠尖でのアブレーションに成功した小児心室性不整脈における先行電位（prepotential）の有無による心電図学的・電気生理学的特徴</td></tr>
+      <tr><th>著者（全名）</th><td>Ryo Nakagawa<sup>1</sup>, Kazuhisa Suzuki<sup>1</sup>, Yoko Yoshida<sup>1</sup>, Tsugutoshi Suzuki<sup>1</sup>, Yoshihide Nakamura<sup>2</sup></td></tr>
+      <tr><th>所属施設</th><td><sup>1</sup> Pediatric Electrophysiology, Osaka City General Hospital, Japan（大阪市立総合医療センター 小児不整脈科）<br><sup>2</sup> Pediatric Cardiology, Osaka Women’s and Children’s Hospital, Japan（大阪母子医療センター 小児循環器科）</td></tr>
+      <tr><th>発表国</th><td>Japan（日本）</td></tr>
+      <tr><th>掲載誌・年</th><td><em>Cardiology in the Young</em>, 2026, pp. 1–6 (Cambridge University Press)</td></tr>
+      <tr><th>DOI</th><td><a href="https://doi.org/10.1017/S1047951126124986" target="_blank" rel="noopener">10.1017/S1047951126124986</a></td></tr>
+      <tr><th>責任著者</th><td>Ryo Nakagawa (Email: nryo_0722@yahoo.co.jp)</td></tr>
+      <tr><th>キーワード</th><td>catheter ablation; electrocardiogram; prepotential; ventricular arrhythmia</td></tr>
+      <tr><th>利益相反・助成</th><td>Financial support: なし / Competing interests: なし</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景と目的（Introduction）</h2>
+  <p>左室流出路（LVOT）は器質的心疾患の有無にかかわらず心室性不整脈（VA）の重要な起源であり、大動脈弁尖（左冠尖 LCC、右冠尖 RCC、無冠尖 NCC）および LV summit 付近の心室筋から発生する。大動脈弁尖の中では <strong>LCC が最も高頻度の焼灼部位</strong>である。</p>
+  <p>LCC での VA アブレーションでは、優先伝導（preferential conduction）を反映しうる<strong>先行電位（prepotential）</strong>が通電指標として用いられることがある（Yamada et al., 2007）。しかし prepotential は全例に認められるわけではなく、認められない症例では最早期興奮部位（earliest activation site）を指標に通電が行われる。</p>
+  <p>Prepotential の有無による臨床的・電気生理学的特徴の違いに関する報告、特に<strong>小児症例に焦点を当てた報告は極めて限られている</strong>。そこで本研究では、LCC でのアブレーションに成功した小児 VA 患者において、成功通電部位における prepotential の有無で心電図所見・心内電位所見・アブレーション成績を比較し、その特徴を明らかにすることを目的とした。</p>
+</section>
+
+<section id="methods">
+  <h2>4. 対象と方法（Materials and Methods）</h2>
+
+  <h3>対象（Subjects）</h3>
+  <ul>
+    <li><strong>デザイン:</strong> 単施設・後方視的診療録レビュー（2007年4月〜2023年12月）</li>
+    <li><strong>症例数:</strong> LCC でのアブレーションに成功した小児 VA 患者 <strong>12例</strong></li>
+    <li><strong>群分け:</strong> 成功通電部位の心内電位所見に基づき <strong>Prepotential 群（n = 8）</strong> と <strong>Nonprepotential 群（n = 4）</strong> に分類</li>
+    <li><strong>臨床背景:</strong> 全例無症候、器質的心疾患なし、突然死家族歴なし</li>
+    <li><strong>アブレーション適応:</strong> 全例、24時間ホルター心電図で記録された<strong>高 PVC 負荷（19.0%〜48.6%）</strong></li>
+    <li><strong>同意:</strong> LCC と冠動脈の近接リスクを含め、本人・保護者へ十分説明のうえインフォームドコンセントを取得</li>
+  </ul>
+
+  <h3>体表面12誘導心電図の評価（Electrocardiogram）</h3>
+  <ul>
+    <li><strong>移行帯（Transitional zone）:</strong> 胸部誘導 V1〜V6 における R/S 移行位置</li>
+    <li><strong>QRS 幅（QRS duration）:</strong> VA 波形の QRS 持続時間（ms）</li>
+    <li><strong>MDI（Maximum Deflection Index）:</strong> Daniels ら（2006）の定義に基づき、胸部誘導で QRS 開始から R 波頂点までの時間を QRS 幅で除した値</li>
+    <li><strong>PDI（Peak Deflection Index）:</strong> Hachiya ら（2010）の定義に基づき、下壁誘導（II, III, aVF）で同様に計測した値</li>
+  </ul>
+
+  <h3>カテーテルアブレーションおよび心内電位解析（Catheter ablation）</h3>
+  <div class="box">
+    <ul>
+      <li><strong>麻酔・薬剤:</strong> 全身麻酔下で施行。抗不整脈薬は半減期の5倍以上の期間休薬。</li>
+      <li><strong>システム・カテーテル:</strong> 3D マッピングは 11例で <strong>CARTO</strong>、Prepotential 群 1例で <strong>EnSite</strong> を使用。アブレーションカテーテルは<strong>全例非イリゲーション（nonirrigated）カテーテル</strong>。</li>
+      <li><strong>マッピング手順:</strong> まず全例で RVOT をマッピングし、続いて大動脈弓経由で LVOT へアプローチ。LCC・RCC・NCC を均等にマッピングし、必要に応じて大動脈弁下（subaortic）も検索。prepotential が検出された部位を徹底的に探索。</li>
+      <li><strong>通電指標:</strong> Prepotential が確認された場合は同部位を通電標的とし、確認されない場合は最早期興奮部位を標的とした。</li>
+      <li><strong>安全性対策:</strong> 冠動脈損傷リスクに配慮し、<strong>全例で通電前に大動脈造影（aortic angiography）</strong>を実施。低出力通電を基本とした。心腔内エコー（ICE）は未使用。術後の心筋虚血合併例はなし。</li>
+      <li><strong>エンドポイント:</strong> 不整脈消失後 30 分間再発がないことをもって手技終了。</li>
+    </ul>
+  </div>
+
+  <h3>本研究における重要定義（心内電位）</h3>
+  <div class="box-blue">
+    <p style="margin-top:0"><strong>1. Prepotential の定義（単一の電気生理医が後方視的に全例レビュー）</strong><br>
+    「等電位線（isoelectric line）の有無にかかわらず、心室電位とは独立した明瞭な低電位・高周波信号（a distinct low-amplitude, high-frequency signal independent of the ventricular electrogram, regardless of the presence of an isoelectric line）」</p>
+    <p style="margin-bottom:0"><strong>2. QRS onset to unipolar −dV/dTmax（Higuchi K et al., 2022 準拠）</strong><br>
+    体表面心電図の QRS 開始点から、アブレーションカテーテルで記録された単極電位（unipolar electrogram）Q 波の最大陰性微分（maximal negative deflection / −dV/dTmax）位置までの時間間隔（ms）。</p>
+  </div>
+
+  <h3>統計解析（Statistical analysis）</h3>
+  <p>JMP 11 を使用。名義変数は例数（%）で表記し Fisher の正確検定、連続変数は中央値（範囲）で表記し Mann–Whitney U 検定で比較。有意水準は <em>p</em> &lt; 0.05（多重比較の補正なし）。</p>
+</section>
+
+<section id="results">
+  <h2>5. 結果（Results）</h2>
+
+  <h3>患者背景・心電図所見・アブレーション成績の比較（Table 1 + 本文データ統合）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%">項目</th>
+        <th style="width:24%">Prepotential 群 (n = 8)</th>
+        <th style="width:24%">Nonprepotential 群 (n = 4)</th>
+        <th style="width:18%"><em>p</em> 値</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>男児</td>
+        <td>5例 (63%<sup>※</sup>)</td>
+        <td>3例 (75%)</td>
+        <td>1.000 <span class="badge badge-ns">NS</span></td>
+      </tr>
+      <tr>
+        <td>年齢（歳）</td>
+        <td>12 (6–16)</td>
+        <td>12 (7–14)</td>
+        <td>1.000 <span class="badge badge-ns">NS</span></td>
+      </tr>
+      <tr>
+        <td>身長（cm）</td>
+        <td>139.7 (120.0–172.3)</td>
+        <td>137.7 (128.8–164.2)</td>
+        <td>0.933 <span class="badge badge-ns">NS</span></td>
+      </tr>
+      <tr>
+        <td>体重（kg）</td>
+        <td>32.2 (20.4–52.2)</td>
+        <td>33.2 (27.6–47.9)</td>
+        <td>1.000 <span class="badge badge-ns">NS</span></td>
+      </tr>
+      <tr>
+        <td>PVC 負荷（%）</td>
+        <td>36.5 (19.0–46.9)</td>
+        <td>38.6 (27.0–48.6)</td>
+        <td>0.686 <span class="badge badge-ns">NS</span></td>
+      </tr>
+      <tr>
+        <td>追跡期間（か月）</td>
+        <td>43.5 (20–178)</td>
+        <td>67.0 (42–187)</td>
+        <td>0.786 <span class="badge badge-ns">NS</span></td>
+      </tr>
+      <tr>
+        <td>VA 波形</td>
+        <td>全例 LBBB + 下方軸</td>
+        <td>全例 LBBB + 下方軸</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>移行帯（V1–V3 vs V4–V5）</td>
+        <td>V1–V3: 5例 (62.5%)<br>V4–V5: 3例 (37.5%)</td>
+        <td>V1–V3: 4例 (100%)<br>V4–V5: 0例 (0%)</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>QRS 幅（ms）</td>
+        <td>132 (120–149)</td>
+        <td>136 (131–139)</td>
+        <td>0.879 <span class="badge badge-ns">NS</span></td>
+      </tr>
+      <tr class="sig">
+        <td>MDI（Maximum Deflection Index）</td>
+        <td>0.65 (0.55–0.68)</td>
+        <td>0.51 (0.43–0.55)</td>
+        <td><strong>0.013</strong> <span class="badge badge-sig">有意</span></td>
+      </tr>
+      <tr class="sig">
+        <td>PDI（Peak Deflection Index）</td>
+        <td>0.70 (0.66–0.77)</td>
+        <td>0.64 (0.62–0.67)</td>
+        <td><strong>0.010</strong> <span class="badge badge-sig">有意</span></td>
+      </tr>
+      <tr class="sig">
+        <td>QRS onset &rarr; unipolar −dV/dTmax（ms）</td>
+        <td>20.5 (12–39<sup>※</sup>)</td>
+        <td>9 (7–14)</td>
+        <td><strong>0.005</strong> <span class="badge badge-sig">有意</span></td>
+      </tr>
+      <tr>
+        <td>RVOT での先行通電</td>
+        <td>0例</td>
+        <td>1例</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>LCC 通電出力（W）</td>
+        <td>20W: 2例 / 25W: 3例<br>30W: 2例 / 40W: 1例</td>
+        <td>20W: 1例 / 25W: 3例</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>LCC 単回通電での成功</td>
+        <td><strong>7/8例 (87.5%)</strong>（残1例は2回）</td>
+        <td>2/4例 (50.0%)（残2例は2回・4回）</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td>術後再発（抗不整脈薬なし）</td>
+        <td><strong>0/8例 (0%)</strong></td>
+        <td>1/4例 (25.0%)（術後1か月）</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">※ Table 1 原表では Prepotential 群男児を「5 (60%)」と記載（本文は 63%；5/8 = 62.5%）。また QRS onset &rarr; unipolar −dV/dTmax の範囲は本文で「12–39 ms」、Figure 2d 図中ラベルで「12–30」と差異あり（詳細は第9節）。</p>
+
+  <h3>主要指標の視覚化（Figure 2 データ再現）</h3>
+  <div class="chart-grid">
+    <!-- Chart 1: Transitional Zone -->
+    <div class="chart-card">
+      <div class="chart-title">(a) 移行帯（Transitional Zone）の分布</div>
+      <svg viewBox="0 0 380 205" width="100%" aria-label="Transitional zone distribution">
+        <rect x="0" y="0" width="380" height="205" fill="transparent"/>
+        <!-- Grid lines -->
+        <g stroke="#d8cfc4" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="42" y1="30" x2="365" y2="30"/>
+          <line x1="42" y1="65" x2="365" y2="65"/>
+          <line x1="42" y1="100" x2="365" y2="100"/>
+          <line x1="42" y1="135" x2="365" y2="135"/>
+        </g>
+        <line x1="42" y1="170" x2="365" y2="170" stroke="#8a8177" stroke-width="1.2"/>
+        <!-- Y labels -->
+        <g fill="#6b645c" font-size="11" text-anchor="end">
+          <text x="36" y="34">4</text>
+          <text x="36" y="69">3</text>
+          <text x="36" y="104">2</text>
+          <text x="36" y="139">1</text>
+          <text x="36" y="174">0</text>
+        </g>
+        <!-- Legend -->
+        <rect x="145" y="6" width="12" height="10" fill="#b5541a" rx="2"/>
+        <text x="162" y="15" font-size="11" fill="#6b645c">Prepotential (n=8)</text>
+        <rect x="265" y="6" width="12" height="10" fill="#8b9aa8" rx="2"/>
+        <text x="282" y="15" font-size="11" fill="#6b645c">Non (n=4)</text>
+
+        <!-- Bars: V1 (2, 2), V2 (0, 1), V3 (3, 1), V4 (2, 0), V5 (1, 0), V6 (0, 0) -->
+        <!-- V1 -->
+        <rect x="52" y="100" width="18" height="70" fill="#b5541a" rx="2"/>
+        <rect x="72" y="100" width="18" height="70" fill="#8b9aa8" rx="2"/>
+        <text x="71" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">V1</text>
+        <!-- V2 -->
+        <rect x="126" y="135" width="18" height="35" fill="#8b9aa8" rx="2"/>
+        <text x="125" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">V2</text>
+        <!-- V3 -->
+        <rect x="160" y="65" width="18" height="105" fill="#b5541a" rx="2"/>
+        <rect x="180" y="135" width="18" height="35" fill="#8b9aa8" rx="2"/>
+        <text x="179" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">V3</text>
+        <!-- V4 -->
+        <rect x="214" y="100" width="18" height="70" fill="#b5541a" rx="2"/>
+        <text x="233" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">V4</text>
+        <!-- V5 -->
+        <rect x="268" y="135" width="18" height="35" fill="#b5541a" rx="2"/>
+        <text x="287" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">V5</text>
+        <!-- V6 -->
+        <text x="341" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">V6</text>
+      </svg>
+      <div class="chart-caption">Nonprepotential 群は全例 V1–V3（V1:2, V2:1, V3:1）。Prepotential 群は V1–V3 が 5例（V1:2, V3:3）、V4–V5 が 3例（V4:2, V5:1）と RVOT 側出口を示唆する遅い移行帯を含む。</div>
+    </div>
+
+    <!-- Chart 2: Median & Range Comparison -->
+    <div class="chart-card">
+      <div class="chart-title">(b–d) 3つの有意差指標（中央値と範囲の対比）</div>
+      <svg viewBox="0 0 380 205" width="100%" aria-label="Comparison of MDI, PDI, and unipolar dV/dTmax">
+        <!-- Row 1: MDI (scale 0.40 - 0.80 -> x 105 to 355) -->
+        <text x="8" y="34" font-size="11.5" font-weight="700" fill="#b5541a">MDI</text>
+        <text x="8" y="48" font-size="10" fill="#6b645c">p = 0.013</text>
+        <!-- Pre: 0.55 - 0.68, med 0.65 -->
+        <line x1="199" y1="28" x2="280" y2="28" stroke="#b5541a" stroke-width="3"/>
+        <circle cx="261" cy="28" r="5" fill="#b5541a"/>
+        <text x="287" y="32" font-size="10.5" fill="#b5541a" font-weight="700">0.65 (0.55–0.68)</text>
+        <!-- Non: 0.43 - 0.55, med 0.51 -->
+        <line x1="124" y1="48" x2="199" y2="48" stroke="#6c7d8c" stroke-width="3"/>
+        <circle cx="174" cy="48" r="5" fill="#6c7d8c"/>
+        <text x="206" y="52" font-size="10.5" fill="#6b645c">0.51 (0.43–0.55)</text>
+        <!-- Cutoff 0.55 dashed -->
+        <line x1="199" y1="18" x2="199" y2="60" stroke="#b5541a" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <line x1="8" y1="68" x2="370" y2="68" stroke="#e6ded3" stroke-width="1"/>
+
+        <!-- Row 2: PDI (scale 0.55 - 0.85 -> x 105 to 355) -->
+        <text x="8" y="96" font-size="11.5" font-weight="700" fill="#b5541a">PDI</text>
+        <text x="8" y="110" font-size="10" fill="#6b645c">p = 0.010</text>
+        <!-- Pre: 0.66 - 0.77, med 0.70 -->
+        <line x1="197" y1="90" x2="288" y2="90" stroke="#b5541a" stroke-width="3"/>
+        <circle cx="230" cy="90" r="5" fill="#b5541a"/>
+        <text x="294" y="94" font-size="10.5" fill="#b5541a" font-weight="700">0.70 (0.66–0.77)</text>
+        <!-- Non: 0.62 - 0.67, med 0.64 -->
+        <line x1="163" y1="110" x2="205" y2="110" stroke="#6c7d8c" stroke-width="3"/>
+        <circle cx="180" cy="110" r="5" fill="#6c7d8c"/>
+        <text x="212" y="114" font-size="10.5" fill="#6b645c">0.64 (0.62–0.67)</text>
+
+        <line x1="8" y1="130" x2="370" y2="130" stroke="#e6ded3" stroke-width="1"/>
+
+        <!-- Row 3: QRS to -dV/dTmax (scale 0 - 45 ms -> x 105 to 330) -->
+        <text x="8" y="156" font-size="11" font-weight="700" fill="#2b5b84">QRS&rarr;−dV/dTmax</text>
+        <text x="8" y="170" font-size="10" fill="#6b645c">p = 0.005 (ms)</text>
+        <!-- Pre: 12 - 39, med 20.5 -->
+        <line x1="165" y1="152" x2="300" y2="152" stroke="#2b5b84" stroke-width="3"/>
+        <circle cx="207.5" cy="152" r="5" fill="#2b5b84"/>
+        <text x="305" y="156" font-size="10.5" fill="#2b5b84" font-weight="700">20.5 (12–39)</text>
+        <!-- Non: 7 - 14, med 9 -->
+        <line x1="140" y1="172" x2="175" y2="172" stroke="#6c7d8c" stroke-width="3"/>
+        <circle cx="150" cy="172" r="5" fill="#6c7d8c"/>
+        <text x="182" y="176" font-size="10.5" fill="#6b645c">9 (7–14)</text>
+
+        <!-- Bottom note -->
+        <text x="8" y="198" font-size="10" fill="#6b645c">● 中央値　━━ 最小–最大範囲（上段：Prepotential 群、下段：Nonprepotential 群）</text>
+      </svg>
+      <div class="chart-caption">3指標すべてで Prepotential 群が統計学的に有意に高値。特に MDI &ge; 0.55 の症例は全例が Prepotential 群に属した。</div>
+    </div>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>6. Figure・Table の個別解説と精査</h2>
+
+  <h3>Table 1. Patient demographics</h3>
+  <ul>
+    <li><strong>内容:</strong> Prepotential 群（n = 8）と Nonprepotential 群（n = 4）の性別・年齢・身長・体重・PVC 負荷・追跡期間を比較。</li>
+    <li><strong>所見:</strong> 全項目で両群に有意差なし（<em>p</em> = 0.686〜1.000）。中央値年齢はいずれも 12 歳、PVC 負荷は 36.5% vs 38.6% と極めて高い。</li>
+    <li><strong>精査メモ:</strong> 1行目の「Male」で Prepotential 群が <code>5 (60%)</code> と記載されているが、本文では <code>five male patients (63%)</code>（5/8 = 62.5%）。また <code>N</code> の列配置がやや詰まって見える。</li>
+  </ul>
+
+  <h3>Figure 1. 12-lead surface electrocardiograms of ventricular arrhythmias in all patients</h3>
+  <ul>
+    <li><strong>内容:</strong> 全12例（Prepotential 群 No.1〜8、Nonprepotential 群 No.9〜12）の VA 時の12誘導心電図と年齢を並列表示。</li>
+    <li><strong>所見:</strong> 全例で左脚ブロック型（LBBB）・下方軸（II, III, aVF 陽性）。I 誘導は陰性〜平坦〜rS 調の症例が多く、aVL・aVR は全例陰性。Prepotential 群の No.1 (8y), No.3 (12y), No.4 (14y) などで胸部誘導の移行帯が V4–V5 へ遅延していることが視覚的に確認できる。</li>
+    <li><strong>精査メモ:</strong> 全症例を並べて比較できる点は非常に優れている。一方、ペーパースピード（25 mm/s）やゲイン（10 mm/mV）の記載、およびスケールバーは図・legend ともに省略されている。</li>
+  </ul>
+
+  <h3>Figure 2. Transitional zones, MDI, PDI, and QRS onset to unipolar −dV/dTmax</h3>
+  <ul>
+    <li><strong>(a) 移行帯の棒グラフ:</strong> Prepotential 群（濃灰）と Nonprepotential 群（薄灰）の V1〜V6 分布。V4・V5 に分布するのは Prepotential 群のみ（3例）。</li>
+    <li><strong>(b) MDI のドットプロット:</strong> Prepotential 群 0.65 (0.55–0.68) vs Nonprepotential 群 0.51 (0.43–0.55), <em>p</em> = 0.013。0.55 を境にほぼ綺麗に分離している。</li>
+    <li><strong>(c) PDI のドットプロット:</strong> Prepotential 群 0.70 (0.66–0.77) vs Nonprepotential 群 0.64 (0.62–0.67), <em>p</em> = 0.010。Prepotential 群の下限（0.66）と Nonprepotential 群の上限（0.67）にわずかな重なりのみ。</li>
+    <li><strong>(d) QRS onset to unipolar −dV/dTmax のドットプロット:</strong> Prepotential 群 20.5 ms vs Nonprepotential 群 9 ms (7–14), <em>p</em> = 0.005。</li>
+    <li><strong>精査メモ:</strong> Figure 2d のプロット上で Prepotential 群の最高値ドットは約 39 ms に位置し本文の <code>12–39 ms</code> と一致しているが、図中テキスト表記が <code>(12-30)</code> となっており転記ミスと考えられる。</li>
+  </ul>
+
+  <h3>Supplementary Material（本文参照のみ）</h3>
+  <ul>
+    <li><strong>Supplementary material 1:</strong> 再発あり・なし症例の12誘導心電図。</li>
+    <li><strong>Supplementary material 2:</strong> Prepotential あり・なし症例の代表的な心内電位記録。</li>
+  </ul>
+</section>
+
+<section id="discussion">
+  <h2>7. ディスカッション・メカニズムの考察</h2>
+
+  <h3>① Prepotential の定義と臨床的価値（先行研究との位置づけ）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%">研究</th>
+        <th style="width:42%">Prepotential の定義</th>
+        <th style="width:36%">検出率・特徴</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Higuchi H et al. (2013)</strong> [Ref 6]</td>
+        <td>心室電位と<strong>等電位線（isoelectric line）で明瞭に分離された</strong>離散電位（厳格な定義）</td>
+        <td>35例中 9例（25.7%）のみと低頻度だが特異度が高い</td>
+      </tr>
+      <tr class="sig">
+        <td><strong>本研究 Nakagawa et al. (2026)</strong></td>
+        <td><strong>等電位線の有無を問わず</strong>、心室電位と独立した明瞭な低電位・高周波信号（実用的・中間的定義）</td>
+        <td>12例中 8例（66.7%）。そのうち <strong>7/8例（87.5%）が単回通電で成功</strong>、再発なし</td>
+      </tr>
+      <tr>
+        <td><strong>Tada et al. (2004)</strong> [Ref 7]</td>
+        <td>QRS 開始に先行するあらゆる電位（広義の定義）</td>
+        <td>成功部位 90%、不成功部位 79% と特異度が低い</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>著者らは、等電位線のない prepotential が早期興奮電位と重なりうる点や術者依存性による誤分類の可能性を率直に認めつつも、実臨床において高い単回成功率につながる実用的な基準になりうることを示唆している。</p>
+
+  <h3>② 心電図指標（移行帯・MDI・PDI）が示す電気生理学的背景</h3>
+  <p>流出路 VA では一般に移行帯が V2 以下なら LVOT 起源、V4 以降なら RVOT 起源が示唆される。しかし本研究の Prepotential 群では LCC での焼灼に成功したにもかかわらず 3/8例（37.5%）で移行帯が V4–V5 であった。これは <strong>LCC 側（あるいは深部）の起源から優先伝導路（preferential conduction）を介して RVOT 側へ出口（exit）が形成された</strong>可能性と整合する。</p>
+  <p>さらに MDI と PDI は心外膜（epicardial）または壁内（intramural）起源の VA で増大することが知られており（Daniels 2006; Hachiya 2010）、Prepotential 群で両指標が有意に大きかった事実は、より深部・壁内の不整脈基質を支持する。</p>
+
+  <h3>③ 単極電位 −dV/dTmax の遅延と解剖学的基盤</h3>
+  <p>Higuchi K ら（2022）は、心内膜起源では双極電位の最早期興奮と単極 −dV/dTmax がともに QRS 開始より先行するのに対し、<strong>壁内起源や冠尖起源では双極電位は QRS に先行しても単極 −dV/dTmax が QRS 開始より遅延する</strong>ことを報告している。本研究で Prepotential 群の QRS onset &rarr; unipolar −dV/dTmax が有意に長かった（20.5 ms vs 9 ms）ことは、壁内・深部基質の仮説をさらに裏付ける。</p>
+  <p>解剖学的には、Gami ら（2011）の603心臓剖検研究で大動脈弁上への心室筋伸展（myocardial extension）が全体の 57%（LCC 24%、RCC 55%）に認められており、Yamada ら（2007）が提唱した流出路中隔を横断する優先伝導路とともに、LCC 起源 VA における prepotential 発生の解剖学的基盤となりうる。</p>
+
+  <h3>④ 臨床的示唆（通電戦略）</h3>
+  <p>Prepotential が同定された場合は有力な追加指標となり、少ない通電回数・低い再発率につながる傾向がある。一方、十分にマッピングしても prepotential が認められない場合は、最早期興奮部位を指標としつつ、大動脈弁下（subaortic）や心外膜など他部位の可能性も考慮する戦略が妥当と考察されている（ただし仮説生成段階であり大規模検証が必要）。</p>
+</section>
+
+<section id="limitations">
+  <h2>8. リミテーション（限界と注意点）</h2>
+  <ol>
+    <li><strong>症例数が少ない（n = 12）:</strong> 冠尖起源小児 VA の希少性ゆえ長期単施設でも症例数が限られ、多重比較の補正を行っていない（偽陽性リスクおよび検出力低下）。多変量解析（ロジスティック回帰など）も未実施。</li>
+    <li><strong>選択バイアス:</strong> LCC での焼灼に<strong>成功した症例のみ</strong>を対象としているため、「prepotential の有無が LCC 起源の同定精度や手技成功率を前向きに高めるか」は証明できない。あくまで仮説生成的（hypothesis-generating）な研究である。</li>
+    <li><strong>単施設・小児限定・長期研究期間（2007–2023年）:</strong> 16年間にわたるマッピングシステム・カテーテル技術・術者経験の進歩が prepotential 検出や手技成績に影響した可能性がある。</li>
+    <li><strong>全例非イリゲーションカテーテルを使用:</strong> 現代のイリゲーションカテーテルとは焼灼深度・温度制御・電位記録特性が異なるため、現行臨床への直接的な外挿には注意が必要。</li>
+    <li><strong>高度画像モダリティの欠如:</strong> 心臓 MRI や心腔内エコー（ICE）を用いておらず、壁内基質という解釈の直接的な構造的裏付けはない。</li>
+    <li><strong>Prepotential 判定の再現性と後方視評価:</strong> 定義が先行研究より広めで術者依存性が残り、また後方視的評価のため優先伝導に伴う電位が心室電位と重なって Nonprepotential 群に分類された（見逃し）可能性を完全には除外できない。</li>
+  </ol>
+</section>
+
+<section id="audit">
+  <h2>9. 精読上の細部確認・編集上の留意点</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">論文全文・図表を精査した際に確認された細部の不整合（引用・参照時の注意点）：</p>
+    <ul style="margin-bottom:0">
+      <li><strong>Table 1 男児比率の誤植:</strong> Prepotential 群の男児数は 5/8 例（62.5%）であり、本文では <code>63%</code> と正しく丸められているが、Table 1 では <code>5 (60%)</code> と記載されている。</li>
+      <li><strong>Figure 2d 範囲表記の不一致:</strong> Prepotential 群の QRS onset &rarr; unipolar −dV/dTmax の範囲は本文では <code>12–39 ms</code>、プロット上の最大値ドットも約 39 ms に描かれているが、Figure 2d の図中テキストでは <code>(12-30)</code> と記載されている。</li>
+      <li><strong>Introduction 本文の脱字（p.1）:</strong> <code>In ventricular arrhythmias ablation at the, prepotentials may reflect...</code> と “left coronary cusp” 相当の語が抜けている。</li>
+      <li><strong>Discussion 内の引用番号ズレ（p.3, p.5）:</strong> p.5 で単極 −dV/dTmax に関する Higuchi らの論文を <code>Ref 6</code>（Higuchi H, 2013: discrete prepotential）として引用しているが、内容的には <code>Ref 4</code>（Higuchi K, 2022: bipolar and unipolar electrograms）に該当する。また p.3 第1段落の <code>Ref 4</code> は <code>Ref 5</code>（Li XM, 2016: pediatric outflow tract RFCA）の誤記と推察される。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>10. 引用文献一覧（全9編）</h2>
+  <ol class="ref-list">
+    <li>Yamada T, Murakami Y, Yoshida N, et al. Preferential conduction across the ventricular outflow septum in ventricular arrhythmias originating from the aortic sinus cusp. <em>J Am Coll Cardiol</em>. 2007; 50: 884–891.</li>
+    <li>Daniels DV, Lu YY, Morton JB, et al. Idiopathic epicardial left ventricular tachycardia originating remote from the sinus of Valsalva: electrophysiological characteristics, catheter ablation, and identification from the 12-lead electrocardiogram. <em>Circulation</em>. 2006; 113: 1659–1666.</li>
+    <li>Hachiya H, Hirano K, Sasaki T, et al. Novel ECG predictor of difficult cases of outflow tract ventricular tachycardia: peak deflection index on an inferior lead. <em>Circ J</em>. 2010; 74: 256–261.</li>
+    <li>Higuchi K, Yavin HD, Sroubek J, Younis A, Zilberman I, Anter E. How to use bipolar and unipolar electrograms for selecting successful ablation sites of ventricular premature contractions. <em>Heart Rhythm</em>. 2022; 19: 1067–1073.</li>
+    <li>Li XM, Jiang H, Li YH, et al. Effectiveness of radiofrequency catheter ablation of outflow tract ventricular arrhythmias in children and adolescents. <em>Pediatr Cardiol</em>. 2016; 37: 1475–1481.</li>
+    <li>Higuchi H, Yamauchi Y, Iesaka Y, et al. Discrete prepotential as an indicator of successful ablation in patients with coronary cusp ventricular arrhythmia. <em>Circ Arrhythm Electrophysiol</em>. 2013; 6: 898–904.</li>
+    <li>Tada H, Naito S, Ito S, et al. Significance of two potentials for predicting successful catheter ablation from the left sinus of Valsalva for left ventricular epicardial tachycardia. <em>Pacing Clin Electrophysiol</em>. 2004; 27: 1053–1059.</li>
+    <li>Gami AS, Noheria A, Lachman N, et al. Anatomical correlates relevant to ablation above the semilunar valves for the cardiac electrophysiologist: a study of 603 hearts. <em>J Interv Card Electrophysiol</em>. 2011; 30: 5–15.</li>
+    <li>Cheung JW, Anderson RH, Markowitz SM, Lerman BB. Catheter ablation of arrhythmias originating from the left ventricular outflow tract. <em>JACC Clin Electrophysiol</em>. 2019; 5: 1–12.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDF全文（6ページ・Figure 1–2・Table 1）を精読して作成
+</footer>
+
+</div>
+</body>
+</html>
