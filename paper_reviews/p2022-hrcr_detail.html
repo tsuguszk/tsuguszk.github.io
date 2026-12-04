@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fukudome K et al., HeartRhythm Case Reports (2022) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">HeartRhythm Case Reports &middot; Case Report（症例報告）&middot; 2022</div>
+  <h1>小児の心房細動に対する肺静脈隔離術後、長期の経過観察中に片側の肺静脈が閉塞した1例</h1>
+  <p class="title-en">A case of pediatric atrial fibrillation ablation resulting in unilateral pulmonary vein occlusion during long-term follow-up</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Keisuke Fukudome, Tsugutoshi Suzuki, Kenji Shimeno, Yoko Yoshida, Eiko Terashi, Yoshihide Nakamura</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科 / 同 循環器内科</span>
+    <span><strong>掲載:</strong> HeartRhythm Case Rep 2022;8(3):222&ndash;226</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1016/j.hrcr.2021.12.017" target="_blank" rel="noopener">10.1016/j.hrcr.2021.12.017</a></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景・目的</a></li>
+    <li><a href="#case">4. 症例</a></li>
+    <li><a href="#course">5. 経過</a></li>
+    <li><a href="#discussion">6. 考察</a></li>
+    <li><a href="#conclusion">7. 結論</a></li>
+    <li><a href="#limitations">8. 限界</a></li>
+    <li><a href="#refs">9. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本症例報告の核心）</strong><br>
+    発作性心房細動（AF）の10歳男児に対し、<strong>左肺静脈（LPV）のみの隔離術</strong>を行い、AFは消失した。術後<strong>1年9か月</strong>に運動後の血痰を機に造影CTで<strong>左肺静脈の完全閉塞と気管支周囲の側副血管</strong>が判明した。肺血流シンチでは右肺89.8%・左肺10.2%、心臓カテーテル検査では安静時の肺高血圧は認められず、介入なしの経過観察となった（報告時は術後2年9か月、無症状）。
+    著者らは、<strong>小児の孤立性AFでは抗不整脈薬を第一選択とし、肺静脈隔離は可能な限り避ける</strong>こと、行う場合は<strong>より短い間隔での長期フォロー</strong>が妥当と結論している。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">患者</div>
+      <div class="kpi-value">10歳 男児</div>
+      <div class="kpi-sub">身長 136.0 cm・体重 37.3 kg・BMI 20.2<br>無症状・CHADS<sub>2</sub> スコア 0</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Holter での AF burden</div>
+      <div class="kpi-value">71% → 74%/日</div>
+      <div class="kpi-sub">紹介医 71%/日、当院 74%/日（最長5.5時間持続）<br>アプリンジン＋ビソプロロールで反応不良</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">術前 左房容積（CT）</div>
+      <div class="kpi-value">59 mL</div>
+      <div class="kpi-sub">2019年当院の成人女性AF 35例の中央値は 120 mL（72&ndash;215）<br>本例は &minus;3 SD</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">LPV 完全閉塞の確認</div>
+      <div class="kpi-value">術後 1年9か月</div>
+      <div class="kpi-sub">造影CTで完全閉塞＋側副血管<br>報告時（術後2年9か月）は無症状</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">肺血流シンチ（閉塞後）</div>
+      <div class="kpi-value">右 89.8% / 左 10.2%</div>
+      <div class="kpi-sub">安静時の肺動脈圧は左 30/10/16、右 25/9/16 mmHg</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%"><strong>タイトル（英語）</strong></th><td style="text-align:left">A case of pediatric atrial fibrillation ablation resulting in unilateral pulmonary vein occlusion during long-term follow-up</td></tr>
+      <tr><th style="width:24%"><strong>タイトル（日本語訳）</strong></th><td style="text-align:left">小児の心房細動に対する肺静脈隔離術後、長期の経過観察中に片側の肺静脈が閉塞した1例</td></tr>
+      <tr><th style="width:24%"><strong>論文の種類</strong></th><td style="text-align:left">症例報告（Case report）</td></tr>
+      <tr><th style="width:24%"><strong>著者（全名）</strong></th><td style="text-align:left">Keisuke Fukudome<sup>1</sup>, Tsugutoshi Suzuki<sup>1</sup>, Kenji Shimeno<sup>2</sup>, Yoko Yoshida<sup>1</sup>, Eiko Terashi<sup>1</sup>, Yoshihide Nakamura<sup>1</sup></td></tr>
+      <tr><th style="width:24%"><strong>所属施設</strong></th><td style="text-align:left"><sup>1</sup> Department of Pediatric Electrophysiology, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 小児不整脈科）<br><sup>2</sup> Department of Cardiology, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 循環器内科）</td></tr>
+      <tr><th style="width:24%"><strong>掲載誌・年</strong></th><td style="text-align:left"><em>HeartRhythm Case Reports</em>, 2022;8(3):222&ndash;226（Vol 8, No 3, March 2022。Heart Rhythm Society / Elsevier、CC BY-NC-ND のオープンアクセス）</td></tr>
+      <tr><th style="width:24%"><strong>DOI</strong></th><td style="text-align:left"><a href="https://doi.org/10.1016/j.hrcr.2021.12.017" target="_blank" rel="noopener">10.1016/j.hrcr.2021.12.017</a></td></tr>
+      <tr><th style="width:24%"><strong>PMID</strong></th><td style="text-align:left">35492850（papers.html の記載。PDF中には記載なし）</td></tr>
+      <tr><th style="width:24%"><strong>キーワード</strong></th><td style="text-align:left">Children; Paroxysmal atrial fibrillation; Pulmonary vein isolation; Complication; Pulmonary vein occlusion</td></tr>
+      <tr><th style="width:24%"><strong>利益相反・助成</strong></th><td style="text-align:left">Funding: 公的・商業・非営利のいずれの助成機関からも特定の助成なし / Conflict of interest: 「The authors have no conflicts to disclose.」（開示すべき利益相反なし）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景と目的（Introduction）</h2>
+  <p>成人では、薬剤抵抗性の心房細動（AF）に対して肺静脈（PV）隔離が第一選択の治療であり、PV 閉塞は 1.0% 未満の患者に起こりうる合併症の一つとされている（Ref 1）。</p>
+  <p>小児では AF が稀であるため、PV 隔離の報告は少なく、その合併症は報告されていない。本報告では、他に基礎疾患のない小児の発作性 AF に対する PV 隔離後、<strong>長期合併症として PV 閉塞を来した1例</strong>を報告する。</p>
+</section>
+
+<section id="case">
+  <h2>4. 症例（Case report）</h2>
+
+  <h3>患者背景と術前評価</h3>
+  <ul>
+    <li><strong>患者:</strong> 10歳男児（身長 136.0 cm、体重 37.3 kg、BMI 20.2）。発作性 AF の治療目的で紹介された。</li>
+    <li><strong>経緯:</strong> 既往は、小学5年時の学校健診で検出された不整脈（紹介医が発作性 AF と診断）のみ。自覚症状はなく、CHADS<sub>2</sub> スコアは 0。</li>
+    <li><strong>Holter 心電図:</strong> 紹介医の記録で AF burden 71%/日。当院初診時の心電図は AF で、アプリンジン 20 mg とビソプロロール 5 mg を処方した。</li>
+    <li><strong>二次性 AF の除外:</strong> 高血圧や甲状腺機能異常など、二次性 AF を示唆する所見はなかった。</li>
+    <li><strong>経過中の評価:</strong> トレッドミル負荷試験で AF の反復バーストを認めた。Holter では AF burden 74%/日、最長5.5時間持続し、薬物療法への反応は不良であった。初診から1か月後にアブレーション目的で入院。</li>
+    <li><strong>入院時検査:</strong> BNP 18.7 pg/mL（軽度上昇）。心エコーで器質的・機能的異常なし、左房径 29.3 mm（正常の113%）。造影胸部 CT で左房容積 59 mL、PV の構造は正常、左上肺静脈（LSPV）の最長径 11.2 mm、左下肺静脈（LIPV）の最長径 10.4 mm。</li>
+  </ul>
+
+  <h3>アブレーション手技</h3>
+  <ul>
+    <li><strong>麻酔・アクセス:</strong> 麻酔科医による調節呼吸下、プロポフォールによる全身麻酔。8.5F ロングシース（Agilis）と 8F ロングシース（SL1）を右大腿静脈から心房中隔経由で左房へ挿入。除細動カテーテル（BeeAT）を右内頸静脈（7F ショートシース）から、食道温モニタカテーテル（Esophastar、39 &deg;C でアラーム）を食道内に留置。</li>
+    <li><strong>電位記録:</strong> リング状電気生理カテーテル（Inquiry Optima）を左 PV に留置。LSPV・LIPV 内に周期長 120&ndash;200 ms の不規則電位を認めた（Figure 1）。</li>
+    <li><strong>通電:</strong> SmartTouch Surround Flow カテーテルを使用。後壁側を左房側へ広げる形で、LPV 下部から広範囲の囲い込み隔離を行った。出力は LPV 前壁 25&ndash;30 W、後壁 15&ndash;20 W、通電は 10&ndash;30 秒（Figure 2：tag radius 2 mm、AI indicator を使用、<strong>左 PV のみ隔離</strong>）。</li>
+    <li><strong>食道側の配慮:</strong> 造影 CT で判断した食道近傍の左房後壁では、食道温が 39 &deg;C に達した時点で通電を中止。後壁は計5か所、15&ndash;20 W、平均 13.65 秒（10.05&ndash;18.6 秒）、total lesion size 13.6 mm。</li>
+    <li><strong>結果:</strong> 持続していた AF は通電開始時に消失し、LPV 隔離完了までに洞調律が維持された。LPV 隔離の完了後に AF・心房期外収縮が検出されなくなったため、<strong>右 PV の隔離は行わなかった</strong>。</li>
+  </ul>
+</section>
+
+<section id="course">
+  <h2>5. 経過（Follow-up）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">時期</th>
+        <th style="width:76%">所見・対応</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>術直後・術翌日</td><td style="text-align:left">経胸壁心エコーで術後浮腫に合致する高エコー域。PV 血流速の上昇なし。</td></tr>
+      <tr><td>術後3日</td><td style="text-align:left">退院。エドキサバンとボノプラザンを2か月間内服。</td></tr>
+      <tr><td>術後30日</td><td style="text-align:left">心電図・胸部X線に特記所見なし。</td></tr>
+      <tr><td>術後99日</td><td style="text-align:left">左胸部背側の時折の痛みで紹介医を受診。胸部X線で左肺うっ血なし。</td></tr>
+      <tr><td>術後135日</td><td style="text-align:left">当院で経胸壁心エコー（PV 狭窄の評価目的）。その時点では PV 狭窄は認めなかったが、<strong>後方視的に画像を見直すと LPV 狭窄を示唆する所見</strong>があった。以後は紹介医が経過観察。</td></tr>
+      <tr><td>術後1年9か月</td><td style="text-align:left">運動後の血痰で紹介医を受診。造影 CT で LPV 閉塞と気管支周囲の側副血管を認め、当院へ紹介。バイタルは正常。少量の血痰がその後数回あったが2日で消失。心エコーで肺高血圧所見なし。造影 CT で LPV の完全閉塞を確認（Figure 3）。肺シンチで血流は右肺 89.8%・左肺 10.2% の非対称。</td></tr>
+      <tr><td>心臓カテーテル検査</td><td style="text-align:left">全身麻酔（プロポフォール・調節呼吸）下で実施。下表参照。</td></tr>
+      <tr><td>報告時（血痰初発から1年、術後2年9か月）</td><td style="text-align:left">介入・薬物治療なしで経過観察。軽度の運動制限（徐々に緩和中）。血痰などの症状、安静時の肺高血圧、AF の再発はなし。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>心臓カテーテル検査の結果</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:36%">項目</th>
+        <th style="width:32%">安静時</th>
+        <th style="width:32%">ドブタミン負荷時</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>肺動脈圧（収縮期/拡張期/平均, mmHg）</td><td>左 30/10/16、右 25/9/16<br>（肺高血圧なし）</td><td>平均肺動脈圧 25 mmHg（軽度肺高血圧）</td></tr>
+      <tr><td>肺動脈楔入圧（mmHg）</td><td>左 15（右側 8 より高値）</td><td>論文中の記載なし</td></tr>
+      <tr><td>肺血管抵抗（Unit&middot;m&sup2;）</td><td>1.91</td><td>2.31</td></tr>
+      <tr><td>肺/体血管抵抗比（Rp/Rs）</td><td>0.12</td><td>0.08</td></tr>
+      <tr><td>体血圧（収縮期, mmHg）</td><td>論文中の記載なし</td><td>192</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>血管造影:</strong> LPV の完全閉塞と、気管支動脈への側副血管を確認。後者が血痰の原因と考えられた。</li>
+    <li><strong>方針:</strong> カテーテル検査後は血痰などの合併症なし。バルーン拡張・ステント・外科的介入は、PV の完全閉塞のため困難と考えられた。症状の消失と安静時の肺高血圧がないことから、介入や薬物治療なしで厳重に経過観察を継続。</li>
+  </ul>
+</section>
+
+<section id="discussion">
+  <h2>6. 考察（Discussion）</h2>
+
+  <h3>① 小児の孤立性 AF に対するアブレーションの先行報告</h3>
+  <p>小児の孤立性 AF に対する PV 隔離の報告は少なく、合併症のデータはない。Furst らは小児孤立性 AF 16例にアブレーションを行い、うち10例（14&ndash;19歳、BMI 21.9&ndash;26.5）で PV 隔離を施行、5例で再発したが合併症の報告はなかった（Ref 2）。Mills らの後方視研究では、孤立性 AF 42例中6例（14.6&ndash;16.1歳）がアブレーションを受け、合併症の報告はなかった（Ref 3）。</p>
+  <p>自施設の2020年の報告（Ref 4）では、先天性心疾患のない小児 AF 3例（10歳、13歳、16歳）に PV 隔離を行っており、<strong>本例はその1例</strong>である。当時は再発も合併症もなかったが、その後血痰を来した。他の2例で合併症の報告はなく、13歳の1例は再発して2回目のアブレーションを受けた。</p>
+
+  <h3>② 成人での PV 狭窄・閉塞と、本例の体格・左房容積</h3>
+  <ul>
+    <li>成人では PV 狭窄の発生率は、ostial PV isolation より wide circumferential ablation で低く、全体で 1% 未満まで低下した。PV 内への通電を避けることで予防できる（Refs 5&ndash;7）。術前の予測因子として、体格や左房容積は報告されていない（Refs 8, 9）。</li>
+    <li>本例は10歳だが、体格（136 cm、37.3 kg、BMI 20.2）が小柄な成人女性に近いことから PV 隔離を選択肢とした。左房容積は 59 mL であった。</li>
+    <li>比較のため、2019年に当院で AF アブレーションを受けた成人女性連続35例のデータを抽出した（下表）。</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">項目</th>
+        <th style="width:36%">本例</th>
+        <th style="width:40%">成人女性 35例（2019年・当院）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>年齢</td><td>10歳</td><td>中央値 75歳（47&ndash;87）</td></tr>
+      <tr><td>身長</td><td>136.0 cm（&minus;0.7 SD）</td><td>中央値 151.7 cm（142&ndash;167.3）</td></tr>
+      <tr><td>体重</td><td>37.3 kg（+0.3 SD）</td><td>中央値 56 kg（35&ndash;86.4）</td></tr>
+      <tr><td>BMI</td><td>20.2（+1.2 SD）</td><td>中央値 24.2（14.8&ndash;33.4）</td></tr>
+      <tr><td>左房容積</td><td>59 mL（&minus;3 SD）</td><td>中央値 120 mL（72&ndash;215）</td></tr>
+    </tbody>
+  </table>
+  <p>本例の身長・体重・BMI は成人女性の平均内または平均に近い（SD は上表の括弧内）が、左房容積は成人女性より大幅に小さかった。著者らは「左房容積が PV 狭窄の発症に関与した可能性がある（may have played a part）」と述べている。</p>
+
+  <h3>③ 薬物療法という選択肢</h3>
+  <p>本例はアプリンジンとビソプロロールの内服前後で AF burden が変わらなかったためアブレーションを選択したが、<strong>アミオダロンやフレカイニドも検討すべき選択肢であった</strong>。これらの薬物療法の選択肢を踏まえ、著者らは現在、小児では PV 隔離を可能な限り避けるべきと考えている。</p>
+
+  <h3>④ PV 狭窄の症状と、本例での見逃しの可能性</h3>
+  <p>PV 狭窄の症状は、呼吸困難、咳、胸痛、血痰、反復する肺感染である。本例では、<strong>術後99日の胸痛の時点で既に PV 狭窄が生じていた可能性</strong>がある。症状は軽く自然に消失したが、PV 狭窄・閉塞を評価するために、より徹底した検査を行うべきであった。</p>
+
+  <h3>⑤ PV 狭窄・閉塞の治療方針</h3>
+  <ul>
+    <li>成人では、PV 狭窄の治療は臨床徴候に基づいて決められる。Arentz らは、1&ndash;2本の PV に有意な狭窄または閉塞を認めた11例が、術後 50 &plusmn; 15 か月の追跡で安静時の肺高血圧を来さなかったと報告した（Ref 10）。うち7例は運動時に肺動脈圧が上昇したが、無治療でも病変の進行はなかった。ただし運動誘発性肺高血圧が肺血管系に及ぼす影響は未解明であり、緊密なモニタリングが不可欠と考えられる。</li>
+    <li>症状のある狭窄では、経皮的治療（バルーン拡張・ステント留置）または外科的介入が必要になることが多い。再狭窄率がバルーン血管形成より低く長期成績も良好なため、<strong>ステント留置が第一選択</strong>と考えられる（Refs 11, 12）。外科的介入は、経皮的治療が不成功の場合や、不可逆的な肺血管リモデリングが生じた場合に検討される。ただし外科的介入のデータは乏しく、経皮的介入に対する優位性は未確定である（Refs 7, 13）。</li>
+    <li>本例は完全閉塞であり、長期間が経過していることもあって、カテーテル治療も外科的血行再建も適用できない。肺全摘は別の選択肢として考えうる。報告時点（PV 閉塞の発症から1年）では、無症状で安静時の肺動脈圧が正常なため無治療で厳重にモニタリングしており、運動制限は徐々に緩和している。</li>
+  </ul>
+</section>
+
+<section id="conclusion">
+  <h2>7. 結論（Conclusion）</h2>
+  <p>PV 隔離の<strong>21か月後に確認された、小児の稀な PV 閉塞</strong>の1例を報告した。小児の孤立性 AF では抗不整脈薬を第一選択とし、PV 隔離は可能な限り避けるべきである。PV 隔離を行う場合は、PV 狭窄の兆候を注意深く観察するため、より短い間隔での長期フォローが妥当と考えられる。</p>
+  <div class="box">
+    <strong>Key Teaching Points（著者による）</strong>
+    <ul style="margin-bottom:0">
+      <li>小児の孤立性 AF では、抗不整脈薬を第一選択とし、PV 隔離は可能な限り避けるべきである。</li>
+      <li>PV 隔離を選択する場合は、PV 狭窄の兆候を綿密にモニタリングするため、より短い間隔での長期フォローが妥当と考えられる。</li>
+      <li>合併症が疑われる場合は、PV 狭窄・閉塞を評価するため、より徹底した検査を積極的に行うべきである。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limitations">
+  <h2>8. 限界</h2>
+  <p>論文中に「Limitations」の節や限界の記載はなし。症例報告であり、単一症例の経験である。なお著者は考察中で、左房容積の小ささが狭窄の発症に関与した可能性を「may have played a part」と述べるにとどめている。</p>
+</section>
+
+<section id="refs">
+  <h2>9. 引用文献一覧（全13編）</h2>
+  <ol class="ref-list">
+    <li>Cappato R, Calkins H, Chen S-A, et al. Updated worldwide survey on the methods, efficacy, and safety of catheter ablation for human atrial fibrillation. <em>Circ Arrhythm Electrophysiol</em>. 2010; 3: 32&ndash;38.</li>
+    <li>Furst ML, Saarel EV, Hussein AA, et al. Medical and interventional outcomes in pediatric lone atrial fibrillation. <em>JACC Clin Electrophysiol</em>. 2018; 4: 638&ndash;648.</li>
+    <li>Mills LC, Gow RM, Myers K, et al. Lone atrial fibrillation in the pediatric population. <em>Can J Cardiol</em>. 2013; 29: 1227&ndash;1233.</li>
+    <li>Kato Y, Suzuki T, Yoshida Y, et al. Catheter ablation in children and patients with congenital heart disease: review of 1021 procedures at a high-volume single center in Japan. <em>Heart Rhythm</em>. 2020; 17: 49&ndash;55.</li>
+    <li>Taylor GW, Kay GN, Zheng X, Bishop S, Ideker RE. Pathological effects of extensive radiofrequency energy applications in the pulmonary veins in dogs. <em>Circulation</em>. 2000; 101: 1736&ndash;1742.</li>
+    <li>Rostamian A, Narayan SM, Thomson L, Fishbein M, Siegel RJ. The incidence, diagnosis, and management of pulmonary vein stenosis as a complication of atrial fibrillation ablation. <em>J Interv Card Electrophysiol</em>. 2014; 40: 63&ndash;74.</li>
+    <li>Kumar N, Aksoy I, Pison L, Timmermans C, Maessen J, Crijns H. Management of pulmonary vein stenosis following catheter ablation of atrial fibrillation. <em>J Atr Fibrillation</em>. 2014; 7: 1060.</li>
+    <li>De Greef Y, Str&ouml;ker E, Schwagten B, et al. Complications of pulmonary vein isolation in atrial fibrillation: predictors and comparison between four different ablation techniques: results from the MIddelheim PVI-registry. <em>Europace</em>. 2018; 20: 1279&ndash;1286.</li>
+    <li>Calkins H, Hindricks G, Cappato R, et al. 2017 HRS/EHRA/ECAS/APHRS/SOLAECE expert consensus statement on catheter and surgical ablation of atrial fibrillation. <em>Heart Rhythm</em>. 2017; 14: e275&ndash;e444.</li>
+    <li>Arentz T, Weber R, Jander N, et al. Pulmonary haemodynamics at rest and during exercise in patients with significant pulmonary vein stenosis after radiofrequency catheter ablation for drug resistant atrial fibrillation. <em>Eur Heart J</em>. 2005; 26: 1410&ndash;1414.</li>
+    <li>Schoene K, Arya A, Jahnke C, et al. Acquired pulmonary vein stenosis after radiofrequency ablation for atrial fibrillation: single-center experience in catheter interventional treatment. <em>JACC Cardiovasc Interv</em>. 2018; 11: 1626&ndash;1632.</li>
+    <li>Iversen E, Packer EJS, Sandberg SM, Bleie &Oslash;, Hoff PI, Schuster P. Long-term follow-up in patients treated by stent implantation for post-ablation pulmonary vein stenosis. <em>J Interv Card Electrophysiol</em>. 2018; 53: 309&ndash;315.</li>
+    <li>Cheng S, Lu X, Wang J, Liu T, Zhang X. Thoracoscopic lobectomy for massive hemoptysis caused by complete pulmonary vein occlusion after radiofrequency ablation for atrial fibrillation. <em>J Thorac Dis</em>. 2018; 10: E296&ndash;E300.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

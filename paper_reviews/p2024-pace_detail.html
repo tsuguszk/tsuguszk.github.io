@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terashi E et al., Pacing and Clinical Electrophysiology (2024) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Pacing and Clinical Electrophysiology &middot; Original Article &middot; 2024</div>
+  <h1>右側相同（右房アイソメリズム）患者における、2つ／1つの房室結節が関わる頻拍のカテーテルアブレーション</h1>
+  <p class="title-en">Catheter Ablation of Tachycardia Involving Twin/Single Atrioventricular Node in Patients With Right Isomerism</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Eiko Terashi, Tsugutoshi Suzuki, Yoko Yoshida, Keisuke Fukudome, Yoshihide Nakamura</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈部門</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1111/pace.15091" target="_blank" rel="noopener">10.1111/pace.15091</a></span>
+    <span><strong>受付/改訂/受理:</strong> 2024-03-04 / 2024-08-27 / 2024-10-01</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景・目的</a></li>
+    <li><a href="#methods">4. 対象と方法</a></li>
+    <li><a href="#results">5. 結果</a></li>
+    <li><a href="#figures">6. 図表の確認</a></li>
+    <li><a href="#discussion">7. 考察</a></li>
+    <li><a href="#limitations">8. 限界</a></li>
+    <li><a href="#audit">9. 精読上の細部確認</a></li>
+    <li><a href="#refs">10. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本研究の核心）</strong><br>
+    右房アイソメリズム（RAI）の患者16例（2006年4月〜2020年3月、単施設・後方視）で、<strong>2つの房室結節（twin AVN）が関わる頻拍</strong>に加え、<strong>1つの結節だけが関わる頻拍</strong>が多い（16例中9例）ことを示し、頻拍を4つの回路パターンに分類した。
+    アブレーションの急性成功は<strong>15/16例（93.8%）</strong>、<strong>再発は7/16例（44%）</strong>（追跡期間中央値96.5か月）。<strong>術後に心室の非同期（ventricular asynchrony）や房室伝導障害をきたした例はなく</strong>、心機能の悪化はまれであった。
+    著者の結論は、RAIで2つまたは1つの房室結節が関わる頻拍に対する高周波カテーテルアブレーションは安全で、成功にはどの結節を焼灼するかを電気生理学的所見に基づいて慎重に決める必要がある、というものである。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">対象（単施設・後方視）</div>
+      <div class="kpi-value">16例</div>
+      <div class="kpi-sub">RAI、アブレーション 22回（抄録）<br>年齢中央値 2歳（20か月〜31歳）・体重 11.2 kg</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">急性成功</div>
+      <div class="kpi-value">15/16例（93.8%）</div>
+      <div class="kpi-sub">1例は、カテーテル留置で一過性房室ブロックを生じ<br>アブレーションを中止</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">再発（追跡中央値 96.5か月）</div>
+      <div class="kpi-value">7/16例（44%）</div>
+      <div class="kpi-sub">追跡範囲 9〜158か月<br>5例が再アブレーション、うち3/5例で頻拍消失</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">術後QRS幅</div>
+      <div class="kpi-value">88.5 vs 88.7 ms</div>
+      <div class="kpi-sub">術前 88.5 ± 9.97 / 術後 88.7 ± 10.1<br>心室非同期・房室伝導障害の発生なし</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">頻拍の回路パターン（A / B / C / D）</div>
+      <div class="kpi-value">3 / 4 / 3 / 6例</div>
+      <div class="kpi-sub">A, B: 2結節間のリエントリー（7例）<br>C: 前方結節のみ、D: 後方結節のみ（9例）</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">タイトル（英語）</th><td>Catheter Ablation of Tachycardia Involving Twin/Single Atrioventricular Node in Patients With Right Isomerism</td></tr>
+      <tr><th>タイトル（日本語訳）</th><td>右側相同（右房アイソメリズム）患者における、2つ／1つの房室結節が関わる頻拍のカテーテルアブレーション</td></tr>
+      <tr><th>論文の種類</th><td>原著（Original Article）。単施設・後方視的診療録レビュー</td></tr>
+      <tr><th>著者（全名）</th><td>Eiko Terashi, Tsugutoshi Suzuki, Yoko Yoshida, Keisuke Fukudome, Yoshihide Nakamura</td></tr>
+      <tr><th>所属施設</th><td>Department of Pediatric Electrophysiology, Osaka City General Hospital, Miyakojima-ku, Osaka, Japan（大阪市立総合医療センター 小児不整脈部門）。著者全員が同一施設</td></tr>
+      <tr><th>掲載誌・年</th><td><em>Pacing and Clinical Electrophysiology</em>, 2024（PDF表記: 2024; 0:1–10、© 2024 Wiley Periodicals LLC。巻号頁・PMIDは papers.html の記載: 47(12):1660–1669, PMID 39428712）</td></tr>
+      <tr><th>DOI</th><td><a href="https://doi.org/10.1111/pace.15091" target="_blank" rel="noopener">10.1111/pace.15091</a></td></tr>
+      <tr><th>受付/改訂/受理</th><td>2024-03-04 / 2024-08-27 / 2024-10-01</td></tr>
+      <tr><th>責任著者</th><td>Eiko Terashi</td></tr>
+      <tr><th>キーワード</th><td>catheter ablation; congenital heart disease; pediatric; right atrial isomerism; tachycardia involving twin atrioventricular nodes</td></tr>
+      <tr><th>倫理・同意</th><td>施設の倫理委員会の承認（番号 2106043）。手技は保護者の同意を得て実施。論文公表については匿名化情報について口頭での同意を取得</td></tr>
+      <tr><th>利益相反・助成</th><td>Funding: 特定の助成なし / Conflicts of Interest: なし</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景と目的（Introduction）</h2>
+  <p>正常な胎児心臓には2つの房室（AV）結節（AV弁輪の前方と後方）があり、前方の結節は発生の過程で退縮する。共通房室弁口をもつ修正大血管転位、多脾症、無脾症では両方の結節が残存することがあり、2つのAV結節が関わる頻拍（tachycardias involving twin AV nodes）の原因となりうる（文献1）。</p>
+  <p>無脾症またはRAIでは、ほぼ全例が最終的にFontan手術を必要とする。Fontan循環では、周術期の上室頻拍（SVT）は血行動態の悪化と予後不良に関連するため予防が重要である（文献2, 3）。2つのAV結節の機能的意義や頻拍の電気生理学的特徴は報告されているが（文献4, 5）、長期転帰への影響は記載されていない。</p>
+  <p>さらに、RAIでは<strong>1つのAV結節だけが関わる頻拍</strong>も臨床で経験され、そのアブレーションはより困難で、これまで報告がない。そこで本研究は、2つまたは1つのAV結節が関わる頻拍をもつRAI患者16例のアブレーションを後方視的に評価することを目的とした。</p>
+</section>
+
+<section id="methods">
+  <h2>4. 対象と方法（Methods）</h2>
+
+  <h3>対象（Subjects）</h3>
+  <ul>
+    <li><strong>デザイン:</strong> 単施設・後方視的診療録レビュー。</li>
+    <li><strong>対象:</strong> 2006年4月〜2020年3月に、電気生理学的検査（EPS）と高周波カテーテルアブレーション（RFCA）を受けたRAI患者。抄録では16例。</li>
+    <li><strong>RAIの診断:</strong> 気管支分岐と心耳の形態、胸部X線での心尖と胃泡の位置、正中肝に基づく。</li>
+    <li><strong>倫理・同意:</strong> 手技は保護者のインフォームドコンセントを得て実施。研究は施設の倫理委員会で承認。</li>
+  </ul>
+
+  <h3>EPSとRFCA</h3>
+  <ul>
+    <li>全EPSは二方向透視下、プロポフォール静脈麻酔で実施。抗不整脈薬はEPSの1週間前に全て中止。</li>
+    <li>心房造影でAV輪の位置を確認後、大腿静脈または内頸静脈から2〜3本のマッピングカテーテルを挿入（心房に4極または10極、右室に多極固定カーブカテーテル）。</li>
+    <li>アブレーションカテーテルは、NaviStar（Johnson &amp; Johnson）12例（50–60°C, 20–40 W, 60秒）、Ablaze Fantasista（5-F, Japan Lifeline）4例（55–60°C, 25–40 W, 60秒）。</li>
+    <li>プログラム刺激・期外刺激で不整脈の誘発性を全例で評価。誘発されない場合はイソプロテレノールを使用。AV輪全周で心室刺激による逆行性心室心房（VA）伝導の有無を調べた。</li>
+    <li>3次元電気解剖学マッピングは、CARTOを13例、Ensite NavXを1例で使用。</li>
+  </ul>
+
+  <h3>定義</h3>
+  <div class="box-blue">
+    <ul style="margin-bottom:0">
+      <li><strong>2つのAV結節の順行性伝導:</strong> 心房の自然調律や心房刺激の部位に応じて、2種類の離散的な非前興奮QRS（典型的にはII, III, aVFで陽性QRSと陰性QRS）が確認されること。</li>
+      <li><strong>2つのAV結節の逆行性伝導:</strong> 前方・後方の両結節に減衰伝導を示すVA伝導が2つあること。</li>
+      <li><strong>1つのAV結節:</strong> 上記のいずれも満たさない場合。2つのHis電位があっても2種類のQRSがなければ、2つのAV結節の根拠とはしない。</li>
+      <li><strong>主結節（major）:</strong> 洞調律の伝導の50%超を担う結節。もう一方を副結節（minor）とした。</li>
+      <li><strong>2つのAV結節が関わる頻拍:</strong> 2つの結節の間を旋回する頻拍。<strong>1つのAV結節が関わる頻拍:</strong> 1つの結節を使う旋回性頻拍（一般にAV結節リエントリー性頻拍と呼ばれるもの）。2種類のQRSが確認されても、1つの結節が関わる頻拍はありうる。</li>
+    </ul>
+  </div>
+
+  <h3>アブレーション標的の決め方と通電条件</h3>
+  <ul>
+    <li>Epsteinら（文献6）は、2つの結節が関わる頻拍では、頻拍中に逆行性伝導をもつ結節、または順行性有効不応期が長い結節のRFCAを推奨している。本研究はこれに加え、(1) ホルター心電図で主結節がどちら側か、(2) EPSでの結節の機能とVA伝導の有無、(3) 精密な焼灼のためのカテーテルの安定性、を総合して標的を決めた。</li>
+    <li>その結果、全例で、頻拍中または心室ペーシング中に逆行性伝導をもつAV結節を標的とした。</li>
+    <li><strong>1つの結節が関わる頻拍:</strong> 最早期心房興奮部位を標的。その部位がHis記録部位に近い場合は、AV伝導を確認するためクライオアブレーションを行った。クライオが導入される2016年より前は、RFで少し離れた部位を焼灼し、頻拍の誘発性消失をエンドポイントとした。</li>
+    <li><strong>2つの結節が関わる頻拍:</strong> 一方の結節の遮断でQRS形態が変わると予測された。その場合、残る結節の順行性伝導が、QRS幅100 ms以下の narrow QRS であり、そのQRSで心室非同期がないことを確認した。RFCAは洞調律中に温度制御モード55°C、40 Wで施行。</li>
+    <li>1つの結節が関わる頻拍では、洞調律中に55°C、20〜25 Wで通電し、順行性伝導が障害されないことを確認した。</li>
+    <li><strong>エンドポイント:</strong> 頻拍の非誘発性と、逆行性伝導の消失または修飾。</li>
+    <li>術中はヘパリン投与、術後1か月間、アスピリン 3〜5 mg/kg/日を投与。</li>
+  </ul>
+
+  <h3>統計解析</h3>
+  <p>統計解析の方法の節は、PDFから読み取れず（論文中に記載なし）。再発率の比較にp値が示されているが、検定法の記載は確認できなかった。</p>
+</section>
+
+<section id="results">
+  <h2>5. 結果（Results）</h2>
+
+  <h3>5.1 患者背景（Table 1）</h3>
+  <ul>
+    <li>RAI 16例にRFCA。4例が2回、1例が3回受けた。年齢と体重の中央値は2歳（範囲20か月〜31歳）、11.2 kg（範囲7.4〜42 kg）。EPS前の12誘導心電図で13/16例に頻拍が確認されていた。</li>
+    <li>Fontan術がEPS・RFCA前に済んでいたのは2例で、これらは導管の開窓部から標的部位にアプローチした。</li>
+    <li>全例が複合的な心形態異常（単心室／単心房を伴う房室中隔欠損、肺動脈閉鎖／狭窄、大血管起始異常、総肺静脈還流異常）をもっていた。</li>
+    <li>10例がRFCA後に全大静脈肺動脈接合（TCPC: total cavo-pulmonary connection）を受け、生存した。1例は最終的なFontan術の前に、AV弁逆流の悪化による心不全で死亡した。この患者ではアブレーションによるQRS形態の変化はなく、追跡中にAV伝導障害も認めなかった。</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:62%">項目</th>
+        <th style="width:38%">値</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>患者数</td><td>16</td></tr>
+      <tr><td>性別（男/女）</td><td>6/10</td></tr>
+      <tr><td>EPS前に心電図で確認された臨床的頻拍</td><td>13（81.3%）</td></tr>
+      <tr><td>EPS時の年齢（歳）、中央値（範囲）</td><td>2（1.6–31）</td></tr>
+      <tr><td>EPS時の体重（kg）、中央値（範囲）</td><td>11.2（7.4–42）</td></tr>
+      <tr><td>EPS時の手術歴: Fontan術後</td><td>2（12.5%）</td></tr>
+      <tr><td>EPS時の手術歴: Fontan術前</td><td>14（87.5%）</td></tr>
+      <tr><td>最終的にFontan術を完了</td><td>12（75%）</td></tr>
+      <tr><td>Fontan術時の年齢（歳）</td><td>2（1.6–36）</td></tr>
+      <tr><td>心電図パターン: 2つのnarrow QRS</td><td>6（37.5%）</td></tr>
+      <tr><td>EPSの適応: 臨床的に確認された頻拍</td><td>13（81.3%）</td></tr>
+      <tr><td>EPSの適応: 術前評価</td><td>3（18.8%）</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted);">※ Table 1を転記。</p>
+
+  <h3>5.2 EPS所見と頻拍パターン（Table 2, 3）</h3>
+  <ul>
+    <li>2種類のQRSにより2つのAV結節が確認されたのは11/16例（68.7%）。うち6例（37.5%）はEPS前から2つのQRSが示されており、5例（31.3%）はEPSで初めて確認された。主結節は、前方が5/11例、後方が6/11例。</li>
+    <li>1つのQRSのみは5/16例（31.3%）。この5例全てで、反対側に第2のAV結節を示唆するHis束様電位が記録されたが、同部位での心房ペーシングでQRS形態は変わらなかった。</li>
+    <li>頻拍は13/16例（81.3%）で誘発された。回路は4パターン（Figure 2）。
+      <ul>
+        <li><strong>A:</strong> 2結節が関わり、前方結節で逆行性、後方結節で順行性伝導 &mdash; 3/16例</li>
+        <li><strong>B:</strong> 2結節が関わり、後方結節で逆行性、前方結節で順行性伝導 &mdash; 4/16例</li>
+        <li><strong>C:</strong> 前方AV結節のみ &mdash; 3/16例</li>
+        <li><strong>D:</strong> 後方AV結節のみ &mdash; 6/16例</li>
+      </ul>
+    </li>
+    <li>2つのQRSをもつが1つのAV結節が関わる頻拍だった例が5例（前方2、後方3）。2つの結節が関わる頻拍7例のうち、6例が2つのQRSで、1例（Case 6）は1つのQRSであった。Case 6は順行性伝導が前方結節のみで確認され、逆行性伝導は後方結節で検出された。His束様の鋭い電位と減衰性の逆行性伝導から、副伝導路は関与しないと判断し、Figure 2Bのパターンとして2つの結節が関わる頻拍に分類した。</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:62%">項目</th>
+        <th style="width:38%">値</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>心房ペーシング時の心電図パターン: 2つのnarrow QRS</td><td>11（68.7%）</td></tr>
+      <tr><td>心房ペーシング時の心電図パターン: 1つのnarrow QRS</td><td>5（31.3%）</td></tr>
+      <tr><td>誘発された頻拍</td><td>13（81.3%）</td></tr>
+      <tr><td>AV結節の有効不応期: 前方（ms）</td><td>220（170–270）</td></tr>
+      <tr><td>AV結節の有効不応期: 後方（ms）</td><td>240（180–310）</td></tr>
+      <tr><td>アブレーション標的: 前方</td><td>6（37.5%）</td></tr>
+      <tr><td>アブレーション標的: 後方</td><td>10（62.5%）</td></tr>
+      <tr><td>アブレーション成功</td><td>15（93.8%）</td></tr>
+      <tr><td>SVT再発</td><td>7（43.8%）</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted);">※ Table 2を転記。</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:40%">順行性伝導（QRS）</th>
+        <th style="width:30%">1つのAV結節が関わる頻拍</th>
+        <th style="width:30%">2つのAV結節が関わる頻拍</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1つのQRS</td><td>3</td><td>2</td></tr>
+      <tr><td>2つのQRS</td><td>5</td><td>6</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted);">※ Table 3（QRSパターンと頻拍回路パターン）を転記。この表の数値は本文・Table 4と合わない点がある（9. 精読上の細部確認を参照）。</p>
+
+  <h3>5.3 アブレーション成績と追跡</h3>
+  <ul>
+    <li><strong>急性成功:</strong> 15/16例（93.8%）。1例は、カテーテル留置で一過性のAVブロックを生じたためアブレーションを中止した。</li>
+    <li><strong>標的:</strong> 頻拍中または心室ペーシング中に逆行性伝導をもつAV結節。2本の順行性伝導路をもつ患者では、両方の順行性伝導が良好だったため、逆行性伝導をもつ結節を標的とした。</li>
+    <li><strong>再発:</strong> 追跡期間中央値96.5か月（範囲9〜158か月）で7/16例（44%）。2つのQRSと1つのQRSの間（54.5% vs 20%, <em>p</em> = 0.20）、2つの結節が関わる頻拍と1つの結節が関わる頻拍の間（57.1% vs 33.3%, <em>p</em> = 0.34）で有意差なし。</li>
+    <li><strong>再アブレーション:</strong> 再発7例のうち5例が2回目を受け、3/5例で頻拍が消失。1例は3回目を受けた。</li>
+    <li><strong>AV伝導:</strong> 2つのQRSをもつ11例のうち3例で、焼灼部位で順行性・逆行性の両伝導が消失した。1つのQRSの5例は、アブレーションによるAV伝導障害を生じなかった。</li>
+    <li><strong>QRS・非同期:</strong> 15/16例でアブレーション後もQRS形態と幅は不変で、心室非同期は認めなかった。残る1例（Case 5）は次項。</li>
+  </ul>
+
+  <h3>5.4 Case 5（アブレーション後にQRS形態が変化した1例）</h3>
+  <ul>
+    <li><strong>背景:</strong> 1歳8か月の男児。右胸心、無脾症候群、単心房・単心室、共通房室弁口、両側上大静脈。生後22日で右Blalock-Taussigシャント、5か月でGlenn手術。生後13日に初めて頻拍（250 bpm）が検出され、Fontan術前の詳細評価と頻拍治療のため紹介。</li>
+    <li><strong>ECG:</strong> 安静時にII・aVfで陰性QRS（後方QRS）と陽性QRS（前方QRS）の2種類を記録（Figure 3）。臨床的頻拍中のII誘導QRSは陰性で、安静時の後方QRSと一致した。</li>
+    <li><strong>EPS:</strong> 4-Fカテーテルを心房、5-Fを心室、4-Fを食道に留置。His束信号は共通AV輪の前方と後方の2か所で記録された。心房ペーシング中にII誘導で陰性QRS（後方）と陽性QRS（前方）が記録された。心室ペーシング下のCARTOマッピングで最早期心房興奮部位は後方結節、逆行性伝導は後方結節のみ。頻拍は誘発されなかったが、これらの所見は、後方結節での順行性・逆行性伝導を使う往復（reciprocating）性頻拍と考えられた。</li>
+    <li><strong>機能:</strong> 順行性の有効不応期は、前方結節200 ms、後方結節200 ms以下（基本周期500 msでの心房期外刺激）。逆行性伝導は後方結節のみで、前方・後方の両結節とも機能は正常。前方結節の順行性伝導は86 msのnarrow QRSとなり、心室非同期は生じなかった。</li>
+    <li><strong>アブレーション:</strong> 後方結節の最早期逆行性心房興奮部位に通電。通電開始2.9秒後に、II誘導の陰性QRSが陽性QRSに変化した（Figure 4）。洞調律中はII, III, aVFのみで陽性QRS（前方QRS）が記録された。逆行性伝導は完全には消失しなかったが、頻拍は誘発されなくなった。</li>
+    <li><strong>経過:</strong> RFCAの2か月後にFontan術。報告時点（RFCAの12.6年後）で、頻拍の再発やAV伝導障害は報告されておらず、心室非同期や心不全の悪化も認めない。</li>
+  </ul>
+
+  <h3>頻拍パターンとアブレーション標的の視覚化（本文・表の数値から作図）</h3>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">(a) 頻拍の回路パターン（n = 16）</div>
+      <svg viewBox="0 0 380 205" width="100%" aria-label="頻拍の回路パターン">
+        <rect x="0" y="0" width="380" height="205" fill="transparent"/>
+        <g stroke="#d8cfc4" stroke-width="1" stroke-dasharray="3,3"><line x1="42" y1="127" x2="365" y2="127"/><line x1="42" y1="83" x2="365" y2="83"/><line x1="42" y1="40" x2="365" y2="40"/></g>
+        <line x1="42" y1="170" x2="365" y2="170" stroke="#8a8177" stroke-width="1.2"/>
+        <g fill="#6b645c" font-size="11" text-anchor="end"><text x="36" y="174">0</text><text x="36" y="131">2</text><text x="36" y="87">4</text><text x="36" y="44">6</text></g>
+        <rect x="60" y="105" width="44" height="65" fill="#b5541a" rx="2"/><text x="82" y="100" font-size="12" fill="#3a352f" text-anchor="middle">3</text><text x="82" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">A</text><rect x="141" y="83" width="44" height="87" fill="#b5541a" rx="2"/><text x="163" y="78" font-size="12" fill="#3a352f" text-anchor="middle">4</text><text x="163" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">B</text><rect x="222" y="105" width="44" height="65" fill="#b5541a" rx="2"/><text x="244" y="100" font-size="12" fill="#3a352f" text-anchor="middle">3</text><text x="244" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">C</text><rect x="303" y="40" width="44" height="130" fill="#b5541a" rx="2"/><text x="325" y="35" font-size="12" fill="#3a352f" text-anchor="middle">6</text><text x="325" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">D</text>
+      </svg>
+      <div class="chart-caption">A: 2結節間、逆行性は前方結節（3例）／B: 2結節間、逆行性は後方結節（4例）／C: 前方結節のみ（3例）／D: 後方結節のみ（6例）。13例で頻拍が誘発され、残り3例はVA伝導部位とQRS形態の変化から回路を推定（Figure 2の記載）。</div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">(b) アブレーション標的（n = 16）</div>
+      <svg viewBox="0 0 380 205" width="100%" aria-label="アブレーション標的">
+        <rect x="0" y="0" width="380" height="205" fill="transparent"/>
+        <g stroke="#d8cfc4" stroke-width="1" stroke-dasharray="3,3"><line x1="42" y1="105" x2="365" y2="105"/><line x1="42" y1="40" x2="365" y2="40"/></g>
+        <line x1="42" y1="170" x2="365" y2="170" stroke="#8a8177" stroke-width="1.2"/>
+        <g fill="#6b645c" font-size="11" text-anchor="end"><text x="36" y="174">0</text><text x="36" y="109">5</text><text x="36" y="44">10</text></g>
+        <rect x="101" y="92" width="44" height="78" fill="#8b9aa8" rx="2"/><text x="123" y="87" font-size="12" fill="#3a352f" text-anchor="middle">6</text><text x="123" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">前方結節</text><rect x="262" y="40" width="44" height="130" fill="#8b9aa8" rx="2"/><text x="284" y="35" font-size="12" fill="#3a352f" text-anchor="middle">10</text><text x="284" y="188" font-size="11.5" fill="#6b645c" text-anchor="middle">後方結節</text>
+      </svg>
+      <div class="chart-caption">標的は前方6例（37.5%）、後方10例（62.5%）（Table 2）。全例で、頻拍中または心室ペーシング中に逆行性伝導をもつ結節を標的とした。</div>
+    </div>
+  </div>
+</section>
+
+<section id="figures">
+  <h2>6. 図表の確認（Table 1–4, Figure 1–4）</h2>
+  <p style="font-size:0.85rem; color:var(--muted);">※ 論文の図表の画像は掲載せず、数値とキャプションの記載内容のみをまとめた。</p>
+
+  <h3>Table 1〜3</h3>
+  <ul>
+    <li>5節に数値を転記した。Table 1は患者背景、Table 2はEPS所見・アブレーション成績、Table 3はQRSパターンと頻拍回路パターンの関係。</li>
+  </ul>
+
+  <h3>Table 4. 患者別の一覧（16例）</h3>
+  <ul>
+    <li>性別、年齢、QRSパターン、洞調律時のQRS、関与した結節、臨床的・誘発頻拍、頻拍周期長、VA伝導、アブレーション標的、アブレーション後の洞調律・頻拍誘発性・VA伝導、再発、転帰を16例分並べた表。患者別の詳細は本レポートでは転記していない。</li>
+    <li>本レポートの記述のうち、Table 4を数え直して確認した箇所は、9. 精読上の細部確認に示した。</li>
+  </ul>
+
+  <h3>Figure 1. 順行性伝導パターン（洞調律・ペーシング時）</h3>
+  <ul>
+    <li><strong>A（n = 5）:</strong> 主結節が前方、副結節が後方で、2種類の離散的な非前興奮QRS。アブレーション標的は前方2、後方3。</li>
+    <li><strong>B（n = 6）:</strong> 主結節が後方、副結節が前方で、2種類のQRS。標的は前方3、後方3。</li>
+    <li><strong>C（n = 2）:</strong> 前方結節のみが1つのQRSを生じる。標的は前方1、後方1。</li>
+    <li><strong>D（n = 3）:</strong> 後方結節が1つのQRSを生じる。標的は後方3。</li>
+  </ul>
+
+  <h3>Figure 2. 頻拍パターン</h3>
+  <ul>
+    <li><strong>A（n = 3）:</strong> 後方結節で順行性、前方結節で逆行性。標的は前方3。<strong>B（n = 4）:</strong> 前方結節で順行性、後方結節で逆行性。標的は後方4。</li>
+    <li><strong>C（n = 3）:</strong> 前方結節のみのリエントリー（2つの結節の存在が確認されたのが2例、1つの結節が1例）。標的は前方3。<strong>D（n = 6）:</strong> 後方結節のみ（2つの結節の存在が確認されたのが3例、1つの結節が3例）。標的は後方6。</li>
+    <li>頻拍は13例で誘発され、残る3例はVA伝導部位とQRS形態の変化から予測した回路で分類した。</li>
+  </ul>
+
+  <h3>Figure 3・4（Case 5）</h3>
+  <ul>
+    <li><strong>Figure 3:</strong> 安静時の2種類のQRS極性を示す12誘導心電図（A: II・aVfで陰性QRS＝後方QRS、B: 陽性QRS＝前方QRSと心内電位、C: 頻拍中のQRS。陰性で後方QRSと一致）。</li>
+    <li><strong>Figure 4:</strong> 後方結節への高周波通電開始2.9秒後に、後方QRSから前方QRSへ移行した心電図・心内電位の変化。</li>
+    <li>補足資料にFigure S1–S2（前方・後方AV結節のHis電位記録部位と心内電位）、Figure S3（Case 5の心内記録）がある。本レポートでは内容を確認していない。</li>
+  </ul>
+</section>
+
+<section id="discussion">
+  <h2>7. 考察（Discussion）</h2>
+
+  <h3>① RAIでの2つのAV結節とSVT</h3>
+  <ul>
+    <li>Loombaらのヘテロタキシーのメタ解析（文献7）では、RAIでSVTは85%、2つのAV結節は82%に認められた。RAI 257例の大規模コホート（文献8）では、SVTを経験したのは26%、心電図で2つのAV結節が確認されたのは64%であった。</li>
+    <li>解剖学的検討では、2つのAV結節と、それらを結ぶ伝導組織の「sling」がRAI心でしばしば認められる（文献9, 10）。2つのAV結節があっても房室リエントリー性頻拍が常に生じるわけではないが、他の先天性心疾患より頻度は高い。</li>
+  </ul>
+
+  <h3>② 1つのAV結節が関わる頻拍</h3>
+  <ul>
+    <li>RAIでは、2つのAV結節が関わる頻拍の報告が多い一方、1つのAV結節が関わる頻拍も頻繁にみられるが、その治療は確立していない。本研究では16例中9例（56%）が1つのAV結節が関わる頻拍であった。</li>
+    <li>本研究は、1つのQRSしか検出できない場合でもRFCAが安全であることを示した。1つのQRSの5例は順行性伝導路が1本の患者として分類された。AV輪でのペーシングで2つのQRSが得られる場合もあるが、2本の順行性伝導路があっても常に得られるわけではない。また2本の順行性伝導路があっても、心室への出口が1つなら1つのQRSになりうるが、リエントリー回路は存在しうる。したがって、2つのQRSが同定されなくても、AV結節性の頻拍をもつ患者にはRFCAが必要な場合がある。</li>
+    <li>1つのQRSの全5例で、反対側にHis束様電位が記録された。2つのAV結節が1つのQRSを生じていることを示唆する所見かもしれない。</li>
+    <li>単一AV結節のRAIでは、逆行性伝導が速伝導路か遅伝導路かの診断は困難。最早期心房興奮部位がHis記録部位に近い場合、速伝導路を標的にしたアブレーションとなる。その場合、順行性伝導が障害されないことを確かめるためクライオアブレーションで治療すべきである。本研究ではRFを用い、最早期興奮部位を直接通電せず、少し離れた部位から通電してAV結節が障害されないようにした。</li>
+  </ul>
+
+  <h3>③ 心室非同期とAV伝導</h3>
+  <ul>
+    <li>11例の2つのQRSをもつ患者では、2種類の伝導が同定された。4例は両方のAV結節で順行性・逆行性伝導をもち、7例は一方のAV結節でのみ順行性伝導が検出された（Table 4）。</li>
+    <li>どのAV結節を標的とするかを決めるには、結節の生理学的な機能と優位性が重要である。頻拍が誘発されない場合は、AV結節が障害されないよう、VA伝導の最早期心房興奮部位を標的として修飾する（唯一のマーカーであるため）。</li>
+    <li>主結節の順行性伝導の消失が予想される場合は、副結節の順行性伝導がnarrow QRS（100 ms以下）を生じ、そのQRSで心室非同期が起きないことの確認が重要だった。Sakaguchiら（文献11）は、2つのAV結節をもつRAI患者で、一方の結節のアブレーション後に重度の心室非同期が生じ、心臓再同期療法を要したと報告している。</li>
+    <li>本研究では、アブレーション後にQRS幅が有意に延長した患者はなく（術前88.5 ± 9.97 ms vs 術後88.7 ± 10.1 ms）、長期追跡中に心室非同期による心不全を発症した患者もいなかった。アブレーション後のQRS延長が予想される場合は、慎重に行うべきである。</li>
+    <li>アブレーション後のQRS形態の変化は1/16例（6.3%）。一方の結節の修飾や消失でQRS形態が変化しても、もう一方のQRSが狭く心室非同期が生じなければ、必ずしも心不全には至らない。</li>
+    <li>残存したAV結節の長期転帰はこれまで報告がない。本研究では、追跡期間中央値96.5か月（範囲9〜158か月）で、AV伝導障害を生じた患者はいなかった。</li>
+  </ul>
+
+  <h3>④ 成功率・再発率とアブレーション戦略</h3>
+  <ul>
+    <li>RFCAは2つ／1つのAV結節が関わる頻拍の大部分で成功した（93.8%）が、再発率は比較的高かった（44%）。1つのQRSと2つのQRSの間に再発率の有意差はなく、頻拍の機序は再発に影響しないようにみえた。</li>
+    <li>RAIの乳児ではRFで、AV結節伝導が完全には消失しなくても頻拍が誘発されなくなることをエンドポイントとした。これが高い再発率の一因かもしれない。再発率を下げる可能性のある方法として、逆行性伝導が消失するまでの焼灼や、クライオアブレーションの使用を挙げている。</li>
+    <li>著者のアブレーション戦略のまとめ：(1) 頻拍中と洞調律中で2つの異なるQRS形態が観察される場合は、頻拍中の順行性伝導を消失まで焼灼する。(2) 洞調律中にAV結節とは異なる場所で逆行性伝導が検出される場合は、逆行性伝導を消失まで焼灼する。(3) それ以外の全ての場合は、頻拍に関わるAV結節を修飾する。可能な限り、臨床的QRS形態を保つことも重要である。</li>
+  </ul>
+
+  <h3>結論（Conclusions）</h3>
+  <ul>
+    <li>RAIで2つまたは1つのAV結節が関わる頻拍に対するRFCAは安全であった。成功のためには、どのAV結節を焼灼するかを電気生理学的所見に基づいて慎重に決める必要がある。</li>
+  </ul>
+</section>
+
+<section id="limitations">
+  <h2>8. 限界（Limitations、著者の記載）</h2>
+  <ol>
+    <li><strong>アブレーション後のQRS形態の変化が1例のみ:</strong> アブレーション後に順行性AV伝導のQRS形態が変化したのは1例だけで、心室非同期に関連した心不全のリスクを評価するにはより多くの症例が必要。</li>
+    <li><strong>クライオアブレーションを含まない:</strong> 本研究にクライオアブレーションは含まれていない（著者の国では2016年以降にしか利用できなかったため）。クライオアブレーションは順行性伝導をより良く温存でき、より安全な選択肢である可能性が高い。</li>
+  </ol>
+  <p style="font-size:0.85rem; color:var(--muted);">上記2点が論文中の「Limitations」の節の全記載である。単施設・後方視デザインであることを限界として述べた記載は、PDFにはない。</p>
+</section>
+
+<section id="audit">
+  <h2>9. 精読上の細部確認</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDFで確認できた、論文内の数値・表記の不一致（引用・参照時の注意点）：</p>
+    <ul style="margin-bottom:0">
+      <li><strong>アブレーション回数:</strong> 抄録は「22 ablation procedures」だが、結果の冒頭は「A total of 21 RFCA procedures」。同じ文に「4例が2回、1例が3回」とあり、16 + 4 + 2 = 22 となる。</li>
+      <li><strong>最年少の年齢:</strong> 抄録・結果本文は年齢範囲の下限を「20か月」、Table 1は「1.6歳」とするが、Table 4には1歳5か月（Case 2）、1歳6か月（Case 4）、1歳7か月（Case 16）が掲載されている。</li>
+      <li><strong>Table 3と本文・Table 4の不一致:</strong> Table 3は「1つのAV結節が関わる頻拍」「2つのAV結節が関わる頻拍」を1つのQRS: 3と2、2つのQRS: 5と6とし、列合計は8と8になる。一方、本文とFigure 2は2つの結節が関わる頻拍7例（パターンA 3 + B 4）、1つの結節が関わる頻拍9例（C 3 + D 6）で、本文は「2つの結節が関わる頻拍7例のうち6例が2つのQRS、1例が1つのQRS（Case 6）」とする。Table 4を数え直すと、2つの結節が関わる頻拍は7例（Case 1, 3, 6, 7, 8, 12, 16）で、うち1つのQRSがCase 3とCase 6の2例、2つのQRSが5例となる。また、2つのQRSをもつが1つの結節が関わる頻拍は本文で5例だが、Table 4では6例（Case 4, 5, 9, 10, 11, 15）となる。</li>
+      <li><strong>参考文献の雑誌名:</strong> 文献3, 8, 11の雑誌名が「Hear Rhythm」と印字されている（Heart Rhythm の誤記と思われる。本レポートの引用文献一覧では Heart Rhythm と記載した）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>10. 引用文献一覧（全11編）</h2>
+  <ol class="ref-list">
+    <li>Wu MH, Lin JL, Wang JK, Chiu IS, Young ML. Electrophysiological properties of dual atrioventricular nodes in patients with right atrial isomerism. <em>Heart</em>. 1995; 74(5): 553–555.</li>
+    <li>Diller GP, Giardini A, Dimopoulos K, et al. Predictors of morbidity and mortality in contemporary Fontan patients: results from a multicenter study including cardiopulmonary exercise testing in 321 patients. <em>Eur Heart J</em>. 2010; 31(24): 3073–3083.</li>
+    <li>Takeuchi D, Toyohara K, Kudo Y, Nishimura T, Shoda M. Impact of preoperative electrophysiological intervention on occurrence of peri/postoperative supraventricular tachycardia following Fontan surgery. <em>Heart Rhythm</em>. 2021; 18(1): 34–40.</li>
+    <li>Chiu S, Wang J, Lu C, Wu K, Tseng W, Wu M. Electrophysiology study for complex supraventricular tachycardia in congenital heart disease patients with single-ventricle physiology. <em>J Am Heart Assoc</em>. 2016; 5(11): 1–9.</li>
+    <li>Wu MH, Wang JK, Lin JL, et al. Supraventricular tachycardia in patients with right atrial isomerism. <em>J Am Coll Cardiol</em>. 1998; 32(3): 773–779.</li>
+    <li>Epstein MR, Saul JP, Weindling SN, Triedman JK, Walsh EP. Atrioventricular reciprocating tachycardia involving twin atrioventricular nodes in patients with complex congenital heart disease. <em>J Cardiovasc Electrophysiol</em>. 2001; 12(6): 671–679.</li>
+    <li>Loomba RS, Willes RJ, Kovach JR, Anderson RH. Chronic arrhythmias in the setting of heterotaxy: differences between right and left isomerism. <em>Congenit Heart Dis</em>. 2016; 11(1): 7–18.</li>
+    <li>Wu MH, Wang JK, Lin JL, Lin MT, Chiu SN, Chen CA. Long-term outcome of twin atrioventricular node and supraventricular tachycardia in patients with right isomerism of the atrial appendage. <em>Heart Rhythm</em>. 2008; 5(2): 224–229.</li>
+    <li>Dickinson DF, Wilkinson JL, Anderson KR, Smith A, Ho SY, Anderson RH. The cardiac conduction system in situs ambiguus. <em>Circulation</em>. 1979; 59(5): 879–885.</li>
+    <li>Smith A, Yen Ho S, Anderson RH, et al. The diverse cardiac morphology seen in hearts with isomerism of the atrial appendages with reference to the disposition of the specialised conduction system. <em>Cardiol Young</em>. 2006; 16(5): 437–454.</li>
+    <li>Sakaguchi H, Miyazaki A, Ohuchi H, Kagisaki K. Interventricular dyssynchrony due to unilateral atrioventricular conduction block in a patient with right atrial isomerism and twin atrioventricular nodes. <em>Heart Rhythm</em>. 2011; 8(7): 1072–1075.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

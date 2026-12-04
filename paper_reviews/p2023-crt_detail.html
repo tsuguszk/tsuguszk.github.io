@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鈴木嗣敏, Pediatr Cardiol Card Surg (2023) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Pediatric Cardiology and Cardiac Surgery &middot; Review（総説）&middot; 2023</div>
+  <h1>小児・先天性心疾患の心臓再同期療法 CRT について</h1>
+  <p class="title-en">Cardiac Resynchronization Therapy in Pediatrics</p>
+  <div class="meta">
+    <span><strong>著者:</strong> 鈴木 嗣敏（Tsugutoshi Suzuki）</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科</span>
+    <span><strong>掲載:</strong> 日小児循環器会誌 39(3): 144-152 (2023)</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.9794/jspccs.39.144" target="_blank" rel="noopener">10.9794/jspccs.39.144</a></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. はじめに</a></li>
+    <li><a href="#adult">4. 成人の CRT</a></li>
+    <li><a href="#pediatric">5. 小児の CRT</a></li>
+    <li><a href="#assess">6. 心室非同期の評価方法</a></li>
+    <li><a href="#lead">7. リード植込みの問題点</a></li>
+    <li><a href="#pmcm">8. ペースメーカ誘発性心筋症に対する CRT</a></li>
+    <li><a href="#dcm">9. 小児の拡張型心筋症に対する CRT</a></li>
+    <li><a href="#chd">10. CHD に対する CRT</a></li>
+    <li><a href="#cases">11. 症例呈示</a></li>
+    <li><a href="#conclusion">12. おわりに</a></li>
+    <li><a href="#audit">13. 精読上の細部確認</a></li>
+    <li><a href="#refs">14. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本稿の核心）</strong><br>
+    日本小児循環器学会 第19回教育セミナー〈不整脈〉の内容を中心にまとめた総説。心臓再同期療法（CRT）は成人の心不全治療として確立しているが、<strong>小児の拡張型心筋症（DCM）に対する CRT の効果は確立していない</strong>。<br>
+    小児の完全房室ブロックに対するペースメーカ治療で、心室リードが右室自由壁や右室流出路にあることが原因で起こる<strong>ペースメーカ誘発性心筋症に対する CRT の効果は確立されている</strong>。<br>
+    それ以外の小児・先天性心疾患（CHD）に対する CRT も有効という報告は散見されるが、小児や CHD は特殊性・多様性から<strong>CRT のガイドライン化は困難</strong>であり、<strong>症例ごとに適応を十分検討する必要がある</strong>。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Dubin らの報告（文献4）</div>
+      <div class="kpi-value">103例 &middot; 不応 11%</div>
+      <div class="kpi-sub">年齢中央値12.8歳。CHD 71%、心筋症15%、先天性完全房室ブロック13%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Janou&scaron;ek らの報告（文献7）</div>
+      <div class="kpi-value">109例 &middot; 不応 19%</div>
+      <div class="kpi-sub">CHD 80%。右室ペーシングに伴う心室非同期が77%</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">ペースメーカ誘発性心筋症に対する CRT</div>
+      <div class="kpi-value">EF 16〜23%改善</div>
+      <div class="kpi-sub">QRS 時間は37〜40 ms 改善（文献4, 7）。CRT 不応例は16%</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">体心室右室（Jacquemart ら、文献26）</div>
+      <div class="kpi-value">約80%に効果</div>
+      <div class="kpi-sub">体心室右室31例 vs 体心室左室49例。両群に差なし</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">自験例1（11歳男児、経静脈 CRTP）</div>
+      <div class="kpi-value">LVEF 31% &rarr; 54%</div>
+      <div class="kpi-sub">Simpson 法。QRS 170 &rarr; 150 ms、生活管理指導区分 C &rarr; D</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">題名</th><td>小児・先天性心疾患の心臓再同期療法 CRT について</td></tr>
+      <tr><th>題名（英語）</th><td>Cardiac Resynchronization Therapy in Pediatrics</td></tr>
+      <tr><th>種別</th><td>Review【特集：第19回教育セミナー〈不整脈〉】</td></tr>
+      <tr><th>著者</th><td>鈴木 嗣敏（Tsugutoshi Suzuki）</td></tr>
+      <tr><th>所属</th><td>大阪市立総合医療センター 小児不整脈科（Department of Pediatric Electrophysiology, Osaka City General Hospital, Osaka, Japan）</td></tr>
+      <tr><th>掲載誌・年・巻号頁</th><td><em>Pediatric Cardiology and Cardiac Surgery</em>（日本小児循環器学会雑誌）, 2023; 39(3): 144-152</td></tr>
+      <tr><th>DOI</th><td><a href="https://doi.org/10.9794/jspccs.39.144" target="_blank" rel="noopener">10.9794/jspccs.39.144</a></td></tr>
+      <tr><th>キーワード</th><td>cardiac resynchronization therapy, congenital heart disease, pediatric</td></tr>
+      <tr><th>利益相反</th><td>本稿について申告すべき利益相反はありません</td></tr>
+      <tr><th>付記</th><td>本稿は小児循環器学会第19回教育セミナーの内容を中心に執筆した</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. はじめに</h2>
+  <ul>
+    <li>CRT は、デバイスを用いて心不全を治療する方法。心不全に対しては2000年までは薬物療法が主流で、症状が改善しない重症心不全に対する次の治療手段は心臓移植しかなかった。CRT は、薬物療法以外の選択肢の一つとして重要な役割を果たすようになった。</li>
+    <li>CRT が日本で保険償還されたのは<strong>2004年</strong>。</li>
+    <li><strong>治療概念:</strong> これまでの通常のペースメーカ治療（右心房と右心室のペーシング）に加え、左心室にリードを留置してペーシングすることにより、心室の同期性を改善する。</li>
+    <li>成人では主に、左脚ブロック（LBBB）を伴う拡張型心筋症（DCM）の病態に効果が報告され、約7割で心機能の改善が期待できるとされてきた。</li>
+    <li>小児患者は心不全の原因が先天性心疾患（CHD）など多岐にわたり、成人の典型的な CRT の基準は適合しない。小児の心不全症例の多様性は、小児に対する CRT の効果を議論するときに常に大きな問題となる。</li>
+    <li><strong>本稿の目的:</strong> 小児および CHD における CRT についてこれまでの報告を概説し、自験例を呈示する。</li>
+  </ul>
+</section>
+
+<section id="adult">
+  <h2>4. 成人の CRT</h2>
+  <ul>
+    <li>CRT は、重度の収縮機能障害を認める LBBB の DCM 患者に最も多く用いられており、効果は多数報告されている。</li>
+    <li><strong>CARE-HF 試験:</strong> 3か月以内に LVEF が4%向上（文献1）。<strong>MIRACLE 試験:</strong> CRT 導入後6か月以内に5%の向上（文献2）。</li>
+    <li>しかし CRT が反応しない症例が<strong>約3割</strong>あり、CRT 不応症例の層別化が問題となっている。QRS 時間、LBBB の有無、症状の重症度（NYHA）による層別化が図られている。</li>
+    <li>成人の CRT 適応基準の概略を Table 1 に示す（文献3）。</li>
+  </ul>
+
+  <h3>Table 1　成人の CRT 適応基準のガイドライン</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>NYHA 心機能分類</th>
+        <th>最適な薬物治療</th>
+        <th>LVEF (%)</th>
+        <th>QRS 波形</th>
+        <th>QRS 幅 (ms)</th>
+        <th>調律</th>
+        <th>推奨クラス</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="3">III〜IV</td><td>○</td><td>&le; 35</td><td>LBBB</td><td>&ge; 120</td><td>洞調律</td><td>I</td></tr>
+      <tr><td>○</td><td>&le; 35</td><td>非 LBBB</td><td>&ge; 150</td><td>洞調律</td><td>IIa</td></tr>
+      <tr><td>○</td><td>&le; 35</td><td>非 LBBB</td><td>120〜149</td><td>洞調律</td><td>IIb</td></tr>
+      <tr><td rowspan="4">II</td><td>○</td><td>&le; 30</td><td>LBBB</td><td>&ge; 150</td><td>洞調律</td><td>I</td></tr>
+      <tr><td>○</td><td>&le; 30</td><td>非 LBBB</td><td>&ge; 150</td><td>洞調律</td><td>IIa</td></tr>
+      <tr><td>○</td><td>&le; 30</td><td>LBBB</td><td>120〜149</td><td>洞調律</td><td>IIa</td></tr>
+      <tr><td>○</td><td>&le; 30</td><td>非 LBBB</td><td>120〜149</td><td>洞調律</td><td>IIb</td></tr>
+      <tr><td rowspan="2">III〜IV</td><td>○</td><td>&le; 35</td><td>LBBB</td><td>&ge; 120</td><td>AF</td><td>IIa*</td></tr>
+      <tr><td>○</td><td>&le; 35</td><td>非 LBBB</td><td>&ge; 150</td><td>AF</td><td>IIa*</td></tr>
+      <tr><td>I〜IV</td><td colspan="5">慢性疾患による身体機能の制限、または1年以上の余命が期待できない場合</td><td>III</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">* 高頻度で両室ペーシングが可能な場合。出典（原文の表示）: 日本循環器学会/日本不整脈心電学会合同ガイドライン 不整脈非薬物治療ガイドライン 2018年改訂版, 表37。</p>
+</section>
+
+<section id="pediatric">
+  <h2>5. 小児の CRT</h2>
+  <ul>
+    <li>成人に対する CRT 適応を小児症例に応用することが試みられてきたが、小児の心不全症例は解剖学的にも病因も多彩であり、単純に成人の経験を小児に適応することはできない。</li>
+    <li>成人は DCM や虚血性心疾患が主な適応だが、小児を対象とした研究のレビューでは、<strong>CHD が大半、次いで心筋症、完全房室ブロック</strong>が多く、LBBB 等の伝導障害は少数であった（Table 2, 文献4-8）。</li>
+  </ul>
+
+  <h3>Dubin らの報告（文献4）</h3>
+  <ul>
+    <li>103人の小児および成人の CHD 患者（年齢中央値12.8歳）の大規模コホート。CHD 患者73人（71%）、心筋症患者16人（15%）、先天性完全房室ブロック患者14人（13%）の3群を比較。</li>
+    <li>ほぼ半数（45%）は、CRT デバイスを装着する前にペースメーカを装着していた。</li>
+    <li>追跡期間中（平均4.5か月）、QRS 時間は38 ms（166 ms から126 ms）、EF は14%（26%から40%）改善。QRS 期間と EF の改善は3群すべてで認められ、3群間の予後に有意差はなかった。</li>
+    <li>11%が CRT 不応例。CRT 不応例は「CRT 留置後に EF が悪化した、または変化がなかった症例」と定義された。CRT 不応症例はベースラインの EF が高かった（32% vs 24%; <em>p</em> = 0.04）が、改善症例群との間にほかの有意差はなかった。</li>
+  </ul>
+
+  <h3>Janou&scaron;ek らの報告（文献7）</h3>
+  <ul>
+    <li>Dubin らの研究に比べ CHD 患者の割合が高い（80%）109人の CRT 症例の多施設コホート。</li>
+    <li>77%は右心室ペーシングに伴う心室非同期、23%は脚や心室の伝導障害による心室非同期。23%の内訳は、9%が体心室左室を伴う LBBB、5%が体心室右室を伴う右脚ブロック（RBBB）、9%が心室の伝導障害による QRS 延長。</li>
+    <li>追跡期間中（中央値7か月）、QRS 時間（CRT 前160 ms から CRT 後120 ms）と EF（CRT 前27%から CRT 後39%）に同様の改善。</li>
+    <li>Dubin らと比較して、より多くの患者（19%）が CRT に不応。不応の予測因子は、NYHA 機能分類が高値であることと DCM であったこと。CRT 後の心機能改善の予測因子は、体心室が左心室形態であること。</li>
+  </ul>
+
+  <div class="box-blue">
+    <strong>著者のまとめ:</strong> これら2つの報告は、小児心不全患者の解剖学的多様性、心不全の原因の多様性を示しており、成人の CRT データをそのまま小児患者に適応することは適切ではない。
+  </div>
+
+  <h3>Table 2　先天性心疾患症例と小児症例の過去の報告（文献8, p. 1581 より転載）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:25%">項目</th>
+        <th>Dubin et al (2005)</th>
+        <th>Khairy et al (2006)</th>
+        <th>Cecchin et al (2009)</th>
+        <th>Janou&scaron;ek et al (2009)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>n</td><td>103</td><td>13</td><td>60</td><td>109</td></tr>
+      <tr><td>年齢, 歳, 中央値（範囲）</td><td>12.8 (0.25-55.4)</td><td>6.5 (0.8-15.5)</td><td>15.0 (0.42-47)</td><td>16.9 (0.24-73.8)</td></tr>
+      <tr><td><strong>心疾患の診断</strong></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>CHD, n (%)</td><td>73 (71)</td><td>10 (77)</td><td>46 (77)</td><td>87 (80)</td></tr>
+      <tr><td>&nbsp;&nbsp;体心室左室</td><td>49</td><td>6</td><td>26</td><td>47</td></tr>
+      <tr><td>&nbsp;&nbsp;体心室右室</td><td>17</td><td>4</td><td>7</td><td>36</td></tr>
+      <tr><td>&nbsp;&nbsp;単心室</td><td>7</td><td>0</td><td>13</td><td>4</td></tr>
+      <tr><td>心筋症, n (%)</td><td>16 (16)</td><td>3 (23)</td><td>10 (17)</td><td>10 (9)</td></tr>
+      <tr><td>CHB, n (%)</td><td>14 (13)</td><td>1 (7)</td><td>4 (7)</td><td>12 (11)</td></tr>
+      <tr><td><strong>伝導障害, n (%)</strong></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;&nbsp;AVB</td><td>ND</td><td>10 (77)</td><td>41 (68)</td><td>84 (77)</td></tr>
+      <tr><td>&nbsp;&nbsp;LBBB</td><td>ND</td><td>ND</td><td>10 (17)</td><td>10 (9)</td></tr>
+      <tr><td>&nbsp;&nbsp;RBBB</td><td>ND</td><td>ND</td><td>4 (7)</td><td>5 (5)</td></tr>
+      <tr><td>&nbsp;&nbsp;非特異的 IVCD</td><td>ND</td><td>3 (23)</td><td>5 (8)</td><td>10 (9)</td></tr>
+      <tr><td><strong>QRS 時間 (ms)</strong></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;&nbsp;CRT 前</td><td>166&plusmn;33</td><td>ND</td><td>Mean 149</td><td>Median 160</td></tr>
+      <tr><td>&nbsp;&nbsp;CRT 後</td><td>126&plusmn;24</td><td>ND</td><td>Mean 120</td><td>Median 130</td></tr>
+      <tr><td><strong>体心室 EF (%)</strong></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;&nbsp;CRT 前</td><td>26.2&plusmn;11.6</td><td>31.4&plusmn;13.5</td><td>Median 35, 8-57</td><td>Median 27</td></tr>
+      <tr><td>&nbsp;&nbsp;CRT 後</td><td>39.9&plusmn;14.8</td><td>50.6&plusmn;15.2</td><td>Median 44, 13-73</td><td>Median 38.5</td></tr>
+      <tr><td><strong>NYHA</strong></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td>&nbsp;&nbsp;CRT 前</td><td>Class III or IV in 39 (38%)</td><td>ND</td><td>Class II (42%), III (25%), IV (7%)</td><td>Median Class 2.5</td></tr>
+      <tr><td>&nbsp;&nbsp;CRT 後</td><td>ND</td><td>ND</td><td>Improved in 39/45 (87%)</td><td>Median Class 1.5</td></tr>
+      <tr class="sig"><td>CRT 不応例, n (%)</td><td>11/89 (12)</td><td>ND</td><td>6/45 (13)</td><td>15/94 (16)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">AVB: 房室ブロック, CHB: 先天性完全房室ブロック, CHD: 先天性心疾患, IVCD: 心室内伝導遅延, ND: 記載なし。原表の見出しは Table. Retrospective Studies of CRT in CHD and Pediatric Patients。</p>
+</section>
+
+<section id="assess">
+  <h2>6. 心室非同期の評価方法</h2>
+  <ul>
+    <li>小児の CRT を議論するとき、心室非同期をどのように評価するかという技術的な課題もある。</li>
+    <li>小児の DCM では、電気的非同期と機械的非同期が共存していない症例が多いと報告されている（文献9, 10）。この問題は「小児の DCM」の節で解説されている。</li>
+    <li><strong>機械的非同期の評価の一つ:</strong> カテーテル心室圧波形の dP/dt max が CRT により<strong>15%以上増加</strong>することが NYHA 分類の改善と相関する（文献11）。</li>
+    <li><strong>心エコー:</strong> 機械的左室非同期の評価にも用いられ多くのパラメータが提案されているが、日本の多施設共同前向き研究（J-CRT 研究, 文献12）では、CRT の反応を有意に予測できる単一の心エコー基準は見つからなかった。この報告では CRT の反応は ECG の LBBB と強く相関していた。</li>
+    <li>著者の解釈: これは、LBBB ではなく RBBB が QRS 時間を広くする原因であることが多い小児症例や、様々な心室形態が含まれる CHD 症例では、CRT の反応を予測することが困難であることを示している。</li>
+    <li><strong>Seo らの報告（文献13）:</strong> 電気的非同期の指標として CARTO 3D mapping system による activation map、機械的非同期の指標として心エコーの speckle tracking を使い、両者を比較して有用性を報告。単心室を含む様々な心室形態を有する CHD 患者においても有用である可能性がある。</li>
+  </ul>
+</section>
+
+<section id="lead">
+  <h2>7. リード植込みの問題点</h2>
+  <p>小児、CHD における CRT は、様々な要因により制限される。</p>
+  <ul>
+    <li><strong>経静脈リード:</strong> 成人で使用される経静脈リードは、右左シャントを有する CHD 症例では禁忌。細い静脈、小さい体格も経静脈リードの使用を困難にする。CHD 症例では左室リード留置に使用する冠静脈洞の形態異常も多い。</li>
+    <li><strong>心筋リード:</strong> 2014年の全国調査では、15歳以下の小児症例の<strong>約90%</strong>で心筋リードを用いた CRT が施行されていた（文献14）。</li>
+    <li><strong>心筋リードの留置部位:</strong> 両心室のもっとも遅れて興奮している場所を造影所見やエコー所見から同定し、その場所とその対側の心室に留置するのが基本。QRS 時間がもっとも狭くなる場所も電気的非同期を改善させる一つの指標だが、最終的には機械的非同期が改善する場所を優先してペーシング部位を決めることが重要。</li>
+  </ul>
+
+  <h3>Miyazaki らの報告（文献15）</h3>
+  <ul>
+    <li>CRT を施行した24症例、27手技について報告。CRT が有効だったのは<strong>27手技中17手技（63%）</strong>。</li>
+    <li>CRT 不応例10例の理由: CRT のリード位置が適切ではなかった症例が4例、心室内伝導遅延がない症例・心不全症状がなかった症例が5例。この9例を除くと、CRT の有効率は<strong>16手技中14手技（88%）</strong>になる。</li>
+    <li>特に体心室右室では、短軸方向だけでなく長軸方向の非同期にも配慮してリード位置を検討する必要がある、と考察している。</li>
+  </ul>
+</section>
+
+<section id="pmcm">
+  <h2>8. ペースメーカ誘発性心筋症に対する CRT</h2>
+  <ul>
+    <li>左室非同期による心不全を有する小児患者の重要な疾患群の一つ。</li>
+    <li><strong>Gebauer らの報告（文献18）:</strong> 恒久的ペースメーカで心室ペーシングしている小児患者の<strong>約13%</strong>が、右心室に留置したリードによる左室非同期により心不全を来す。</li>
+    <li>別の報告（文献19）: 右室流出路ペーシングや右室心外膜ペーシングは、左室収縮能の低下（EF &lt; 45%）のオッズ比が<strong>10.7</strong>。左室心尖部や左室中側壁のペーシングは、左室収縮能維持（EF &ge; 55%）のオッズ比が<strong>8.3</strong>。</li>
+    <li>ペースメーカ誘発性心筋症患者では、CRT による QRS 時間の有意な改善（37〜40 ms）が報告されている（文献4, 7）。QRS 時間がかなり延長する傾向（中央値155 ms）があることも関連している。EF も16〜23%改善。</li>
+    <li>小児のペースメーカ誘発性心筋症は、CRT を受けた小児症例の約半数以上（<strong>45〜78%</strong>）と報告されている（文献7, 20）。</li>
+    <li>Janou&scaron;ek らの報告（文献7）では、DCM 患者とは対照的に、ペースメーカ誘発性心筋症患者は CRT により安定した臨床状態の改善を示した。NYHA 機能クラスの中央値がクラス II から1レベル改善、CRT 不応例は<strong>16%</strong>。</li>
+    <li>反応が良い理由について、ペースメーカ誘発性心筋症の心室筋の機能は比較的正常であることが原因かもしれない、と考察している。</li>
+  </ul>
+</section>
+
+<section id="dcm">
+  <h2>9. 小児の拡張型心筋症に対する CRT</h2>
+  <ul>
+    <li><strong>Friedberg らの報告（文献9）:</strong> 小児 DCM 症例の<strong>約65%</strong>が機械的非同期を示したが、機械的非同期の有無で QRS 時間に差を認めなかった（平均87 ms vs 85 ms）。</li>
+    <li><strong>Chen らの報告（文献16）:</strong> 小児の DCM 89例の平均 QRS 時間は93 ms で、120 ms を越える症例は18%のみ。</li>
+    <li>小児患者における機械的左室非同期と電気的左室非同期に相関がないことは、成人で CRT がもっともよい適応とされる DCM について、小児では CRT 不応例が多いことの理由の一つとして挙げられている。</li>
+    <li><strong>Schiller らの報告（文献17）:</strong> 52症例の DCM の検討で、小児の DCM 症例は LBBB が少なく QRS 時間が短い症例が多く、<strong>CRT の成人クラス I 基準を満たした患者はいなかった</strong>。</li>
+    <li>小児 DCM 症例の CRT 適応を検討する場合は、機械的非同期と電気的非同期の違いを考慮しながら、留置する場所について十分検討することが重要だが、CRT の適応となるかどうかについても症例ごとに十分検討して判断する必要がある。</li>
+  </ul>
+</section>
+
+<section id="chd">
+  <h2>10. CHD に対する CRT</h2>
+
+  <h3>10-1. CHD の CRT 適応のガイドライン</h3>
+  <ul>
+    <li>CHD に対する CRT は、CHD の多様性により個別の評価・判断が必要で、ガイドライン化は難しい。</li>
+    <li><strong>2014年 PACES/HRS expert consensus statement（文献21）:</strong> 成人先天性心疾患（ACHD）に対して CRT の適応を初めて記載。ACHD を体心室左室、体心室右室、単心室に分け、EF 35%以下、QRS 時間150 ms 以上、120〜149 ms、心室ペーシング率40%以上の項目で層別化している。</li>
+    <li><strong>2020年 ESC の ACHD ガイドライン（文献22）:</strong> 体心室左室症例について、EF &lt; 35%、narrow QRS に対して CRT が推奨されると記載されているが、CRT に関してそれ以上の記載はなく、表も記載されていない。</li>
+    <li><strong>2021年 PACES expert consensus（小児のデバイス治療, 文献23）:</strong> CRT の記載はない。今後 cardiac physiological pacing に関する HRS expert consensus statement で小児の CRT について言及すると記載されており、今後の報告が待たれる。</li>
+    <li><strong>2018年 不整脈非薬物治療ガイドライン（文献3）:</strong> CHD の CRT の適応を記載（Table 3）。成人の CRT 基準に準じて、体心室左室、体心室右室、単心室に分け、EF 35%、QRS 時間120 ms、心室ペーシング率40%を基準として層別化している。</li>
+  </ul>
+
+  <h3>Table 3　先天性心疾患症例の CRT の適応基準のガイドライン</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:60%">適応</th>
+        <th>推奨クラス</th>
+        <th>エビデンスレベル</th>
+        <th>Minds 推奨グレード</th>
+        <th>Minds エビデンス分類</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>体心室左室で、NYHA 心機能分類 II〜IV の慢性心不全を呈し、左室駆出率35%以下、QRS 幅120 ms 以上の完全左脚ブロックで洞調律の場合</td><td>I</td><td>B</td><td>A</td><td>II</td></tr>
+      <tr><td>体心室右室で、NYHA 心機能分類 II〜IV の慢性心不全を呈し、右室駆出率35%以下、右室拡大、QRS 幅120 ms 以上の完全右脚ブロックの場合</td><td>IIa</td><td>C</td><td>B</td><td>IVb</td></tr>
+      <tr><td>NYHA 心機能分類 I〜IV で、体心室駆出率35%以下、自己 QRS 幅の増大がなく、40%以上の心室ペーシングが必要で、デバイスの新規植込みまたは電池交換を予定している場合（体心室心尖または中側壁からの single site pacing は CRT の代替としうる）</td><td>IIa</td><td>C</td><td>C1</td><td>IVb</td></tr>
+      <tr><td>単心室血行動態で、NYHA 心機能分類 II〜IV の慢性心不全を呈し、体心室駆出率35%以下、心室拡大、QRS 幅120 ms 以上の単心室内伝導遅延（完全右脚または左脚ブロック）がある場合</td><td>IIa</td><td>C</td><td>B</td><td>IVb</td></tr>
+      <tr><td>NYHA 心機能分類 I〜IV で、体心室駆出率35%以上、自己 QRS 幅の増大がなく、40%以上の心室ペーシングが必要で、デバイスの新規植込みまたは電池交換を予定している場合（体心室心尖または中側壁からの single site pacing は CRT の代替としうる）</td><td>IIb</td><td>C</td><td>C2</td><td>IVb</td></tr>
+      <tr><td>NYHA 心機能分類 I〜IV で、QRS 幅120 ms 以上の体心室と同側の完全脚ブロックで、進行性の体心室機能不全または拡大があり、心臓手術を予定している場合（とくに CRT の際、心外膜リードが必要な場合）</td><td>IIb</td><td>B</td><td>C1</td><td>IVb</td></tr>
+      <tr><td>体心室右室で、NYHA 心機能分類 I〜IV、QRS 幅120 ms 以上の完全右脚ブロックで、三尖弁逆流に対する外科的介入を予定している場合</td><td>IIb</td><td>B</td><td>C1</td><td>IVb</td></tr>
+      <tr><td>肺動脈弁下右室の著明な拡大と機能不全があり、NYHA 心機能分類 II〜IV の慢性心不全を呈し、QRS 幅150 ms 以上の完全右脚ブロックがある場合</td><td>IIb</td><td>C</td><td>C2</td><td>V</td></tr>
+      <tr><td>NYHA 心機能分類 IV の慢性心不全を呈し、重度の体心室機能不全があり、心移植または人工心臓の装着を遅らせるまたは回避を検討しうる場合</td><td>IIb</td><td>C</td><td>C1</td><td>VI</td></tr>
+      <tr><td>心不全以外の慢性疾患により身体機能が制限されたり、12ヵ月以上の余命が期待できない場合</td><td>III</td><td>C</td><td>C2</td><td>VI</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">出典（原文の表示）: 日本循環器学会/日本不整脈心電学会合同ガイドライン 不整脈非薬物治療ガイドライン 2018年改訂版, 表43。</p>
+
+  <h3>10-2. 体心室右室に対する CRT</h3>
+  <ul>
+    <li>修正大血管転位（ccTGA）や double switch 手術（DSO）後の完全大血管転位（TGA）は、体心室が右室形態となり、成人後に体心室右室の心機能低下を来すことがある（文献24, 25）。</li>
+    <li>これらの疾患群は体心室右室の同期不全を合併していることがあり、CRT の適応が議論されている（文献4, 5, 7）。ccTGA は房室ブロックを併発することもあり、房室ブロックに対する治療介入の時に最初から CRT にしたほうがよいのか、心機能が良い症例では最初から CRT にしないで DDD ペーシングにするのがよいのかが議論されている。</li>
+    <li>これらの報告では CRT により QRS 時間は短縮し EF が増加するが、臨床状態が改善した症例の割合は<strong>25%から100%</strong>と幅がある。</li>
+  </ul>
+
+  <h3>Jacquemart らの報告（文献26）</h3>
+  <ul>
+    <li>CHD 85症例を、体心室右室31症例と体心室左室49症例で比較（原文の記載。数の整合は「精読上の細部確認」参照）。</li>
+    <li>CRT 後の QRS 時間の変化は、体心室左室35 ms&plusmn;32 ms vs 体心室右室46 ms&plusmn;26 ms（<em>p</em> = 0.16）でほぼ同等。</li>
+    <li>「EF 10%以上の改善、もしくは NYHA 1グレード以上の改善」を CRT による心不全改善と定義し、6か月・12か月・24か月後の改善症例を検討。</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>CRT による心不全改善の割合</th>
+        <th>6か月後</th>
+        <th>12か月後</th>
+        <th>24か月後</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>体心室左室</td><td>66.7%</td><td>64.3%</td><td>69.6%</td></tr>
+      <tr><td>体心室右室</td><td>82.6%</td><td>80.0%</td><td>77.8%</td></tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li>両群に差がないと報告。体心室右室の約80%に CRT の効果があり、体心室左室と比較して差を認めなかったと結論している。</li>
+    <li>体心室右室では体心室の房室弁逆流が問題となるが、CRT により体心室の房室弁逆流が改善するというデータはこれまで示されていない。</li>
+    <li>体心室右室に対する CRT の効果は報告により様々で、CRT の適応を決定する基準は今後も議論が必要。</li>
+  </ul>
+
+  <h3>10-3. 単心室に対する CRT</h3>
+  <ul>
+    <li>単心室は症例ごとに心室形態と病態が異なり、心筋線維化、容積負荷、容量負荷、房室弁逆流によって心不全の病態も異なるため、定型的なガイドラインの作成は困難。それでも単心室に対する CRT の報告の記載は散見される（文献4, 5, 7）。</li>
+    <li>CRT は QRS 時間を短縮させるが、臨床的な改善の割合は様々（<strong>26〜91%</strong>）。</li>
+    <li>単心室形態でも CRT の臨床効果が QRS 時間の短縮と必ずしも相関しない理由の一つとして、Motonaga らは電気的非同期と機械的非同期の相関がないことをあげている（文献10）。左心低形成症候群の11例では、心エコーで著明な機械的非同期を認めたが、電気的非同期の指標である QRS 時間は control 群と差を認めなかった。</li>
+    <li>単心室の CHD に対する CRT 適応の判断も、他の疾患群と同様に、個別の症例ごとの CRT 適応判断とリード位置の検討、植込み後の pacing 条件の設定を十分検討することが必要。</li>
+  </ul>
+</section>
+
+<section id="cases">
+  <h2>11. 症例呈示（本院での小児 CHD の CRT 自験例2例）</h2>
+
+  <h3>症例1: 11歳男児</h3>
+  <ul>
+    <li><strong>診断:</strong> 完全大血管転位、術後完全左脚ブロック。</li>
+    <li><strong>病歴:</strong> 生後2か月で肺動脈絞扼術、生後7か月で Jatene 手術。術後完全左脚ブロックとなった。術後の左室収縮能は60〜70%と正常範囲内だったが、その後徐々に低下。10年間、利尿剤、ACE 阻害薬、ベータブロッカーを投与。11歳時は運動時息切れがあり、生活管理指導区分は「C」。</li>
+    <li><strong>11歳時の所見:</strong> 心電図は洞調律の LBBB で QRS 時間170 ms。BNP 238 pg/mL、NTproBNP 2,296 pg/mL まで上昇。エコーは LVIDd 62 mm（155% of Normal）、LVEF は Teichholz 25%、Simpson 31%と低下（Fig. 1）。</li>
+    <li><strong>治療:</strong> LBBB の左室非同期による心不全症例で CRT の適応と判断。11歳、身長142 cm、体重38 kg の体格に対し、経静脈的に CRTP デバイスを植込んだ。</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%">項目</th>
+        <th style="width:33%">CRT 前（11歳時）</th>
+        <th style="width:33%">CRT 後</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>QRS 時間</td><td>170 ms</td><td>150 ms（Fig. 2）</td></tr>
+      <tr><td>胸部 X 線 CTR</td><td>68%</td><td>3か月後 56%、4年後 52%</td></tr>
+      <tr><td>LVIDd</td><td>62 mm（155% of N）</td><td>4年後 46 mm（93% of N）</td></tr>
+      <tr><td>LVEF（Teichholz）</td><td>25%</td><td>62%（4年後）</td></tr>
+      <tr><td>LVEF（Simpson）</td><td>31%</td><td>54%（4年後）</td></tr>
+      <tr><td>生活管理指導区分</td><td>C（運動時息切れあり）</td><td>D で管理中。運動時の息切れは消失</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">Fig. 3（臨床経過と胸部レントゲン）には BNP 238 の記載に加え、その後の低値（図中表記 16, 7）が示されているが、測定時点は PDF の図から正確には読み取れず。本文には CRT 後の BNP の数値の記載はない。</p>
+  <p>著者のまとめ: CHD 術後の LBBB、左室非同期による心不全症例で、CRT が著効した症例である。</p>
+
+  <h3>症例2: 16歳男児（CRT 植込み時2歳）</h3>
+  <ul>
+    <li><strong>診断:</strong> ファロー四徴症、術後完全房室ブロック。</li>
+    <li><strong>病歴:</strong> 生後14日、生後5か月で左右に BT シャント手術、1歳1か月で心内修復手術。術後完全房室ブロックを来し、1歳3か月で心筋リードによるペースメーカ留置手術。心室リードは右室流出路に装着された。</li>
+    <li><strong>2歳時の所見:</strong> 心不全症状は認めなかったが、胸部レントゲンで心内修復手術前54%の CTR が67%まで拡大。BNP 634 pg/mL、NTproBNP 5,384 pg/mL と上昇。心電図は QRS 時間180 ms の右室 pacing 波形で LBBB を呈していた。</li>
+    <li><strong>治療:</strong> CRT の適応と判断し、開胸して左室リード追加手術を施行。</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%">項目</th>
+        <th style="width:33%">左室リード追加前</th>
+        <th style="width:33%">追加後（2か月）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>LVEF（心臓カテーテル検査）</td><td>32%</td><td>50%</td></tr>
+      <tr><td>BNP</td><td>634 pg/mL</td><td>167 pg/mL</td></tr>
+      <tr><td>NTproBNP</td><td>5,384 pg/mL</td><td>1,578 pg/mL</td></tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li><strong>その後の経過:</strong> CRT 手術の1年後にリード感染のため CRT システムを全抜去せざるを得ず、その後もリード感染を繰り返した経過から、最終的に VVI の single pacing で管理された。しかし心不全の増悪は認めなかった。心室リードが<strong>左室心尖部</strong>に装着されていたことが、再度の心不全を惹起しなかった原因と考えられた。16歳で経静脈的アプローチによる CRT system に変更した。</li>
+    <li><strong>図4（臨床経過と胸部レントゲン写真の経過）の表記:</strong> BNP 634（CRT 前）、167、253（LV only pacing の時点付近）、44（5歳）の値。胸部 X 線 CTR は pre ICR 54%、RV pacing 67%、CRT 1年後 64%、LV only pacing 1年後 54%と図中に表記されている。</li>
+    <li><strong>Matsuhisa らの報告（文献27）:</strong> 右室心外膜ペーシングによる心不全が左室単独ペーシングにより改善すると報告している。症例2のように、左室非同期による心不全は、CRT だけでなく左室心尖部単独ペーシングでも改善する可能性があることを知っておくことは、治療の選択肢の幅を広げてくれる。</li>
+  </ul>
+</section>
+
+<section id="conclusion">
+  <h2>12. おわりに</h2>
+  <ul>
+    <li>CRT は成人の心不全患者において有効な治療法であることが証明されているが、EF が低く LBBB により QRS 時間が延長しているという従来の成人の CRT の基準を満たしている小児患者は少ない。</li>
+    <li>小児のペースメーカ誘発性心筋症における CRT の役割は明確であると思われる。</li>
+    <li>他の小児症例、CHD 症例に対する CRT の適応については、今後もさらなる検討が必要である。</li>
+  </ul>
+</section>
+
+<section id="audit">
+  <h2>13. 精読上の細部確認</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDF で確認できた、引用・参照時に注意が必要な点：</p>
+    <ul style="margin-bottom:0">
+      <li><strong>本文と Table 2 の数値の不一致:</strong> 本文では Dubin らの CRT 不応例を11%、Janou&scaron;ek らの不応例を19%、Janou&scaron;ek らの CRT 後 QRS 時間を120 ms としているが、文献8から転載された Table 2 では、不応例は Dubin 11/89 (12%)、Janou&scaron;ek 15/94 (16%)、CRT 後 QRS は Median 130 ms となっている。</li>
+      <li><strong>Miyazaki らの手技数の計算:</strong> 本文は27手技中、不応10例のうち9例を除くと「16手技中14手技（88%）」とするが、本文の数値（27手技、除外9例）からは27 &minus; 9 = 18手技となり、16手技とは一致しない。除外の内訳は PDF から確認できない。</li>
+      <li><strong>Jacquemart らの症例数:</strong> 本文は「CHD 85症例を体心室右室31症例と体心室左室49症例」と記載するが、31 + 49 = 80 で85とは一致しない。残り5例の扱いは PDF に記載がない。</li>
+      <li><strong>単位の表記:</strong> 2014年 PACES/HRS expert consensus の記載部分で「QRS 時間150 m 以上」と単位が「m」になっている（同じ文の他の箇所は ms）。本ページの 10-1 では ms と表記した。</li>
+      <li><strong>誤植・誤変換:</strong> 「mechanical dysshynchrony」（dyssynchrony）、「認めらた」、「もくしは NYHA 1グレード以上」、「単独 pacing での管理された」など。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>14. 引用文献（原文の文献リストのうち主要なもの、全27編中15編）</h2>
+  <ol class="ref-list">
+    <li value="1">Cleland JGF, Daubert J-C, Erdmann E, et al; CARE-HF Study Investigators. The effect of cardiac resynchronization on morbidity and mortality in heart failure. <em>N Engl J Med</em>. 2005; 352: 1539-1549.</li>
+    <li value="2">Abraham WT, Fisher WG, Smith AL, et al; MIRACLE Study Group. Cardiac resynchronization in chronic heart failure. <em>N Engl J Med</em>. 2002; 346: 1845-1853.</li>
+    <li value="3">栗田隆志, 野上昭彦, 草野研吾ほか. 日本循環器学会/日本不整脈心電学会合同ガイドライン: 不整脈非薬物治療ガイドライン（2018年改訂版）. （2022年12月閲覧）</li>
+    <li value="4">Dubin AM, Janousek J, Rhee E, et al. Resynchronization therapy in pediatric and congenital heart disease patients. <em>J Am Coll Cardiol</em>. 2005; 46: 2277-2283.</li>
+    <li value="7">Janousek J, Gebauer RA, Abdul-Khaliq H, et al. Cardiac resynchronisation therapy in paediatric and congenital heart disease: Differential effects in various anatomical and functional substrates. <em>Heart</em>. 2009; 95: 1165-1171.</li>
+    <li value="8">Horigome H. Current status and future direction of cardiac resynchronization therapy for congenital heart disease and pediatric patients. <em>Circ J</em>. 2014; 78: 1579-1581.</li>
+    <li value="12">Seo Y, Ito H, Nakatani S, et al; J-CRT investigators. The role of echocardiography in predicting responders to cardiac resynchronization therapy. <em>Circ J</em>. 2011; 75: 1156-1163.</li>
+    <li value="15">Miyazaki A, Negishi J, Hayama Y, et al. Evaluating the response to cardiac resynchronization therapy performed with a new ventricular morphology-based strategy for congenital heart disease. <em>Heart Vessels</em>. 2019; 34: 1340-1350.</li>
+    <li value="17">Schiller O, Dham N, Greene EA, et al. Pediatric dilated cardiomyopathy patients do not meet traditional cardiac resynchronization criteria. <em>J Cardiovasc Electrophysiol</em>. 2015; 26: 885-889.</li>
+    <li value="18">Gebauer RA, Tomek V, Salameh A, et al. Predictors of left ventricular remodelling and failure in right ventricular pacing in the young. <em>Eur Heart J</em>. 2009; 30: 1097-1104.</li>
+    <li value="19">Janousek J, van Geldorp IE, Krupickova S, et al. Permanent cardiac pacing in children: Choosing the optimal pacing site: A multicenter study. <em>Circulation</em>. 2013; 127: 613-623.</li>
+    <li value="20">Motonaga KS, Dubin AM. Cardiac resynchronization therapy for pediatric patients with heart failure and congenital heart disease: A reappraisal of results. <em>Circulation</em>. 2014; 129: 1879-1891.</li>
+    <li value="21">Khairy P, Van Hare GF, Balaji S, et al. PACES/HRS expert consensus statement on the recognition and management of arrhythmias in adult congenital heart disease. <em>Heart Rhythm</em>. 2014; 11: e102-e165.</li>
+    <li value="23">Shah MJ, Silka MJ, Silva JNA, et al. 2021 PACES expert consensus statement on the indications and management of cardiovascular implantable electronic devices in pediatric patients. <em>Heart Rhythm</em>. 2021; 18: 1888-1924.</li>
+    <li value="26">Jacquemart E, Combes N, Duthoit G, et al. Cardiac resynchronization therapy in patients with congenital heart disease and systemic right ventricle. <em>Heart Rhythm</em>. 2022; 19: 658-666.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzuki T et al., Circulation Journal (2014) 小児ICD・CRTの全国アンケート 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Circulation Journal &middot; Original Article &middot; 2014;78(7):1710&ndash;1716 &middot; Pediatric Cardiology and Adult Congenital Heart Disease</div>
+  <h1>日本の小児における植込み型除細動器（ICD）と、ペースメーカまたは除細動器を用いた心臓再同期療法（CRT）の使用の現状：全国アンケート調査の結果</h1>
+  <p class="title-en">Current Trends in Use of Implantable Cardioverter Defibrillators and Cardiac Resynchronization Therapy With a Pacemaker or Defibrillator in Japanese Pediatric Patients &ndash; Results From a Nationwide Questionnaire Survey &ndash;</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Tsugutoshi Suzuki, Naokata Sumitomo, Jun Yoshimoto, Aya Miyazaki, Kazuhiro Hinokiyama, Hiroya Ushinohama, Satoshi Yasukochi</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター / 埼玉医科大学国際医療センター / 静岡県立こども病院 / 国立循環器病研究センター / 福岡市立こども病院 / 長野県立こども病院</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1253/circj.CJ-13-1379" target="_blank" rel="noopener">10.1253/circj.CJ-13-1379</a></span>
+    <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/24758765/" target="_blank" rel="noopener">24758765</a></span>
+    <span><strong>受付/改訂/受理:</strong> 2013-11-08 / 2014-03-12 / 2014-03-24（オンライン公開 2014-04-24）</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景・目的</a></li>
+    <li><a href="#methods">4. 対象と方法</a></li>
+    <li><a href="#results">5. 結果</a></li>
+    <li><a href="#discussion">6. 考察</a></li>
+    <li><a href="#limitations">7. 限界（著者の記載）</a></li>
+    <li><a href="#audit">8. 精読上の細部確認</a></li>
+    <li><a href="#refs">9. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本研究の核心）</strong><br>
+    日本の16歳未満の小児に行われた植込みデバイス治療を、全国アンケートと日本不整脈デバイス工業会（JADIA）のデータで調べた初の疫学的研究。アンケートで報告された<strong>152例</strong>の内訳は、ICD 64例（42%）、CRT-DDD 47例（31%）、CRTP 34例（22%）、CRTD 7例（5%）。
+    CRTP・CRT-DDD 81例のうち<strong>DDDペースメーカを用いたCRTは、こども病院で96%（25/26）、一般病院で40%（22/55）</strong>（本文）で、CRTPの施設基準を満たしにくいこども病院でDDDが代用されていた。CRTの有効例は<strong>67例（83%）</strong>。ICD 64例では<strong>44%が適切作動、29%が不適切作動</strong>を経験した。
+    著者らは、2010年代の日本の小児のICD・CRTP・CRTDの需要を<strong>年間27〜40例</strong>と推定し、需要は小さいが小児には不可欠であるとして、こども病院でもCRTPを使えるよう制度面の対応を求めている。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">アンケート回答・症例数</div>
+      <div class="kpi-value">89施設 / 152例</div>
+      <div class="kpi-sub">128施設に送付、89施設（70%）が回答<br>こども病院15・一般病院74</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">CRTにDDDを用いた割合（本文）</div>
+      <div class="kpi-value">96% vs 40%</div>
+      <div class="kpi-sub">こども病院 25/26 vs 一般病院 22/55<br>CRTP・CRT-DDD 81例では47例（58%）がDDD</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">CRTP・CRT-DDDで病態が改善</div>
+      <div class="kpi-value">67 / 81（83%）</div>
+      <div class="kpi-sub">不変 6例（7%）、改善後の死亡 3例（4%）、死亡 5例（6%）</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">ICD 64例のショック作動</div>
+      <div class="kpi-value">適切 44% / 不適切 29%</div>
+      <div class="kpi-sub">適切 28例、不適切 19例（abstractの%）<br>作動なし 26例（41%）</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">JADIAデータ（2012年）</div>
+      <div class="kpi-value">小児 37 / 9,803（0.4%）</div>
+      <div class="kpi-sub">ICD・CRTP・CRTD全体に占める16歳未満<br>2010年代の推定需要は年間27〜40例</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">タイトル（英語）</th><td>Current Trends in Use of Implantable Cardioverter Defibrillators and Cardiac Resynchronization Therapy With a Pacemaker or Defibrillator in Japanese Pediatric Patients &ndash; Results From a Nationwide Questionnaire Survey &ndash;</td></tr>
+      <tr><th>タイトル（日本語訳）</th><td>日本の小児における植込み型除細動器（ICD）と、ペースメーカまたは除細動器を用いた心臓再同期療法（CRT）の使用の現状：全国アンケート調査の結果</td></tr>
+      <tr><th>著者（全名）</th><td>Tsugutoshi Suzuki, MD<sup>1</sup>; Naokata Sumitomo, MD, PhD<sup>2</sup>; Jun Yoshimoto, MD<sup>3</sup>; Aya Miyazaki, MD<sup>4</sup>; Kazuhiro Hinokiyama, MD, PhD<sup>5</sup>; Hiroya Ushinohama, MD, PhD<sup>6</sup>; Satoshi Yasukochi, MD<sup>7</sup></td></tr>
+      <tr><th>所属施設</th><td><sup>1</sup> Department of Pediatric Electrophysiology, Pediatric Medical Care Center, Osaka City General Hospital, Osaka（大阪市立総合医療センター 小児不整脈科）<br>
+        <sup>2</sup> Department of Pediatrics Cardiology, Saitama Medical University International Medical Hospital, Saitama（原文の表記どおり。埼玉医科大学国際医療センター）<br>
+        <sup>3</sup> Department of Pediatric Cardiology, Shizuoka Children&rsquo;s Hospital, Shizuoka（静岡県立こども病院）<br>
+        <sup>4</sup> Department of Pediatric Cardiology, National Cerebral and Cardiovascular Center, Suita（国立循環器病研究センター 小児循環器科）<br>
+        <sup>5</sup> Department of Cardiovascular Surgery, Fukuoka Children&rsquo;s Hospital, Fukuoka（福岡市立こども病院 心臓血管外科）<br>
+        <sup>6</sup> Department of Cardiology, Fukuoka Children&rsquo;s Hospital, Fukuoka（福岡市立こども病院 循環器科）<br>
+        <sup>7</sup> Department of Pediatric Cardiology, Nagano Children&rsquo;s Hospital, Nagano（長野県立こども病院 小児循環器科）<br>
+        著者の付記: Committee Members of Japanese Heart Rhythm Society, Device Implantation in Children（日本不整脈心電学会 小児のデバイス植込みに関する委員会）</td></tr>
+      <tr><th>論文の種類</th><td>Original Article（Pediatric Cardiology and Adult Congenital Heart Disease）。全国アンケート調査</td></tr>
+      <tr><th>掲載誌・年</th><td><em>Circulation Journal</em>, 2014; 78(7): 1710&ndash;1716（Vol.78, July 2014）。Editorial p 1579 が付随</td></tr>
+      <tr><th>DOI / PMID</th><td><a href="https://doi.org/10.1253/circj.CJ-13-1379" target="_blank" rel="noopener">10.1253/circj.CJ-13-1379</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/24758765/" target="_blank" rel="noopener">24758765</a>（PMIDは本サイト papers.html の記載。PDFには記載なし）</td></tr>
+      <tr><th>キーワード</th><td>Antiarrhythmic implantable device; Cardiac resynchronization therapy with a biventricular pacemaker (CRTP); Cardiac resynchronization therapy with a defibrillator (CRTD); Implantable cardioverter defibrillator (ICD); Pediatrics</td></tr>
+      <tr><th>利益相反・助成</th><td>Disclosures: 「Financial Support: None.」のみ記載（利益相反の別記なし）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景と目的（Introduction）</h2>
+  <p>日本の小児では植込み型のデバイスの大半はペースメーカで、ICD、両室ペーシングによるCRT（CRTP）、除細動器付きCRT（CRTD）の使用は少なく、疫学的な研究は記載されていなかった。また、厚生労働省が健康保険制度で定める両室ペースメーカ植込みの施設基準をこども病院が満たすことが難しいため、<strong>小児のCRTにDDDペースメーカを用いることが一般的な慣行</strong>になっているが、実際にどの程度かは分かっていなかった。</p>
+  <p><strong>目的:</strong> 16歳未満の日本の小児におけるICD、CRTP、CRT-DDD、CRTDの使用状況を把握すること。</p>
+</section>
+
+<section id="methods">
+  <h2>4. 対象と方法（Methods）</h2>
+  <ul>
+    <li><strong>研究の枠組み:</strong> 日本不整脈心電学会の小児デバイス植込み委員会が立案。Japanese Society of Pediatric Cardiology and Cardiac Surgery の評議員（council member）施設にアンケートを送付し、2012年までの小児（16歳未満）のICD、CRT-DDD、CRTP、CRTDの使用を調査した。質問項目は論文のTableに示されている。</li>
+    <li><strong>JADIAのデータ:</strong> 日本国内で使用された植込みデバイスの情報を集めているJADIA（製造販売業者による業界団体）から、2000〜2012年の小児のICD・CRTP・CRTDの症例数と、2012年の成人の症例数を得た。CRT-DDDはJADIAのデータに含まれず、CRTPは両室ペーシング用デバイスの症例のみ。DDDまたはVVIのペースメーカ治療は本研究では数えていない。</li>
+    <li><strong>倫理:</strong> 大阪市立総合医療センターの倫理委員会による審査・承認を受けた。</li>
+    <li><strong>統計:</strong> JMP（SAS Institute）を使用（個別の統計手法の記載なし）。</li>
+  </ul>
+</section>
+
+<section id="results">
+  <h2>5. 結果（Results）</h2>
+
+  <h3>回答施設</h3>
+  <ul>
+    <li>アンケートは計128施設に送付され、<strong>89施設（70%）</strong>が回答。内訳はこども病院15施設（17%）、一般病院74施設（83%）。</li>
+    <li>小児のデバイス植込みを行っていたのは48施設（38%）、行っていないのは41施設（32%）。一般病院では実施・非実施の施設数がほぼ同数（原文: equal numbers）で、こども病院15施設のうち10施設（67%）が実施しており、一般病院より需要が高いことを示すとしている。</li>
+  </ul>
+
+  <h3>症例の内訳（Table、n = 152）</h3>
+  <p>1999〜2012年に、ICD 64例（42%）、CRT-DDD 47例（31%）、CRTP 34例（22%）、CRTD 7例（5%）の計152例。主な基礎疾患は、ICDでは肥大型心筋症・QT延長症候群・カテコラミン誘発多形性心室頻拍、CRTP・CRT-DDDでは拡張型心筋症、先天性完全房室ブロックでの右室ペーシングによる心不全、多脾症、無脾症、Fallot四徴症、房室中隔欠損など。CRTDで最も多かったのは拡張型心筋症。</p>
+  <table>
+    <thead>
+      <tr><th style="width:36%">項目</th><th>ICD</th><th>CRTP and CRT-DDD</th><th>CRTD</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>症例数</td><td>64</td><td>81（DDD 47例、58%）</td><td>7</td></tr>
+      <tr><td>植込み時期</td><td>1999年10月&ndash;2012年11月</td><td>2001年11月&ndash;2012年11月</td><td>2007年11月&ndash;2011年8月</td></tr>
+      <tr><td>植込み時年齢（歳）（範囲）</td><td>12.6（0.3&ndash;15.5）</td><td>3.5（0.2&ndash;15.5）</td><td>13.1（1.8&ndash;15.3）</td></tr>
+      <tr><td>身長（cm）（範囲）</td><td>153（70&ndash;179）</td><td>90（51&ndash;166）</td><td>151（65&ndash;175）</td></tr>
+      <tr><td>体重（kg）（範囲）</td><td>43.8（5.8&ndash;110）</td><td>10.5（2.9&ndash;136）</td><td>35（5.1&ndash;55）</td></tr>
+      <tr><td colspan="4"><strong>到達法（例数）</strong></td></tr>
+      <tr><td>経静脈（Transvenous）</td><td>45</td><td>4</td><td>4</td></tr>
+      <tr><td>心外膜（Epicardial）</td><td>16</td><td>75</td><td>3</td></tr>
+      <tr><td>両方（Both）</td><td>3</td><td>2</td><td>0</td></tr>
+      <tr><td colspan="4"><strong>ショックリード・コイルの位置（例数）</strong></td></tr>
+      <tr><td>右室</td><td>48</td><td>N/A</td><td>4</td></tr>
+      <tr><td>左皮下</td><td>5</td><td>N/A</td><td>0</td></tr>
+      <tr><td>左胸腔</td><td>3</td><td>N/A</td><td>0</td></tr>
+      <tr><td>その他</td><td>8</td><td>N/A</td><td>3</td></tr>
+      <tr><td colspan="4"><strong>基礎心疾患（例数）</strong></td></tr>
+      <tr><td>ARVC</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>無脾症</td><td>0</td><td>6</td><td>0</td></tr>
+      <tr><td>先天性房室ブロック</td><td>0</td><td>11</td><td>0</td></tr>
+      <tr><td>CAVSD</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>CPVT</td><td>9</td><td>0</td><td>0</td></tr>
+      <tr><td>拡張型心筋症</td><td>0</td><td>18</td><td>4</td></tr>
+      <tr><td>両大血管右室起始症</td><td>0</td><td>6</td><td>0</td></tr>
+      <tr><td>肥大型心筋症</td><td>17</td><td>0</td><td>0</td></tr>
+      <tr><td>QT延長症候群</td><td>17</td><td>0</td><td>0</td></tr>
+      <tr><td>多脾症</td><td>0</td><td>7</td><td>0</td></tr>
+      <tr><td>Fallot四徴症</td><td>4</td><td>0</td><td>0</td></tr>
+      <tr><td>大血管転位症</td><td>0</td><td>0</td><td>1</td></tr>
+      <tr><td>心室頻拍</td><td>3</td><td>0</td><td>0</td></tr>
+      <tr><td>その他</td><td>14</td><td>33</td><td>0</td></tr>
+      <tr><td colspan="4"><strong>ショック作動 n（%）</strong></td></tr>
+      <tr><td>適切作動 あり（+）</td><td>28（44）</td><td>N/A</td><td>0</td></tr>
+      <tr><td>適切作動 なし（&minus;）</td><td>36（56）</td><td>N/A</td><td>1</td></tr>
+      <tr><td>不適切作動 あり（+）</td><td>19（30）</td><td>N/A</td><td>0</td></tr>
+      <tr><td>不適切作動 なし（&minus;）</td><td>45（70）</td><td>N/A</td><td>1</td></tr>
+      <tr><td>記載なし（Not reported）</td><td>0</td><td>N/A</td><td>6</td></tr>
+      <tr><td colspan="4"><strong>転帰 n（%）</strong></td></tr>
+      <tr><td>生存 / 死亡（ICD）</td><td>61（95）/ 3（5）</td><td>&ndash;</td><td>&ndash;</td></tr>
+      <tr><td colspan="4"><strong>心臓の転帰 n（%）</strong></td></tr>
+      <tr><td>改善（Improved）</td><td>N/A</td><td>67（83）</td><td>3（43）</td></tr>
+      <tr><td>不変（Unchanged）</td><td>N/A</td><td>6（7）</td><td>1（14）</td></tr>
+      <tr><td>改善後の死亡</td><td>N/A</td><td>3（4）</td><td>0</td></tr>
+      <tr><td>死亡</td><td>N/A</td><td>5（6）</td><td>1（14）</td></tr>
+      <tr><td>記載なし</td><td>N/A</td><td>0</td><td>2（29）</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">原表の転記。ARVC: 不整脈原性右室心筋症、CAVSD: 完全型房室中隔欠損、CPVT: カテコラミン誘発多形性心室頻拍。N/A: 該当なし（原表の表記）。</p>
+
+  <h3>CRT-DDDとCRTP（81例）</h3>
+  <ul>
+    <li>DDDペースメーカを用いたCRTは81例中47例（約60%）。<strong>CRT-DDDの割合はこども病院で96%（25/26）、一般病院で40%（22/55）</strong>（Figure 1B・1C）。</li>
+    <li>近年でもDDDはCRTP・CRT-DDDの約半数で使われ（Figure 2A）、全年齢で使用されたが、就学前の小児で特に多かった（Figure 2B）。</li>
+    <li>81例中67例（83%）で心臓の状態が改善し、小児心不全に対するCRTの有効性を示唆するとしている。</li>
+    <li>死亡は計8例で、うち5例は3歳未満の先天性心疾患に伴う心不全によるもの。</li>
+  </ul>
+
+  <h3>ICD（64例）</h3>
+  <ul>
+    <li>適切作動のみ 19例（30%）、適切＋不適切の両方 9例（14%）、不適切作動のみ 10例（16%）、作動なし 26例（41%）（Figure 3）。全体として、約1/3が不適切作動を経験し、成人のICD患者（文献1）より概して高率だった。</li>
+  </ul>
+
+  <h3>手術到達法</h3>
+  <ul>
+    <li>心外膜アプローチ 62%（94例）、経静脈 35%（53例）、両方 3%（5例）。心外膜アプローチは小児全体の約2/3を占め、9歳以下ではほぼ全例だった。この年齢を過ぎると経静脈が心外膜を上回った（Figure 4）。</li>
+    <li>CRTでは年齢・体重にかかわらず心外膜アプローチが大半。ICDでは8歳以上または体重30kg超で経静脈が増えた（data not shown）。ICDのコイル位置は心外膜が約1/3で、その多くが左皮下リードだった。</li>
+  </ul>
+
+  <h3>JADIAのデータ（Figures 5・6）</h3>
+  <ul>
+    <li>2012年のICD・CRTP・CRTDの植込みは計9,803例で、うち16歳未満は<strong>37例（0.4%）</strong>。その内訳はICD 24例、CRTP 12例、CRTD 1例。</li>
+    <li>デバイスの内訳は、成人（2012年）でICD 57%、CRTP 9%、CRTD 34%、小児（2000〜2012年）でICD 71%、CRTP 24%、CRTD 5%。<strong>CRTPは成人で最も少ないのに対し、小児では成人より多く用いられていた</strong>。</li>
+    <li>小児のデバイス植込み数は13年間で増加。2000年は4例のみだったが、2010年代には年27例以上、最多は2010年の40例（図説明: 2010年代はICD 24、CRTP 14、CRTD 2）。2003年まではICDのみ。2000〜2012年の小児症例は計280例。</li>
+    <li>年齢別では12〜15歳が最多で、0〜5歳にも小さなピークがあった。12〜15歳ではICDが約80%、就学前ではCRTPが最多。</li>
+  </ul>
+
+  <h3>主な数値の再作図（本文の数値から）</h3>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">(a) デバイスの種類別症例数（n = 152）</div>
+      <svg viewBox="0 0 380 136" width="100%" aria-label="デバイスの種類別症例数（n=152）">
+<rect x="0" y="0" width="380" height="136" fill="transparent"/>
+<line x1="150" y1="6" x2="150" y2="130" stroke="#8a8177" stroke-width="1.2"/>
+<text x="144" y="26" font-size="11" fill="#6b645c" text-anchor="end">ICD</text>
+<rect x="150" y="14" width="170.0" height="18" fill="#b5541a" rx="2"/>
+<text x="325.0" y="27" font-size="11" fill="#6b645c">64（42%）</text>
+<text x="144" y="56" font-size="11" fill="#6b645c" text-anchor="end">CRT with DDD</text>
+<rect x="150" y="44" width="124.8" height="18" fill="#2b5b84" rx="2"/>
+<text x="279.8" y="57" font-size="11" fill="#6b645c">47（31%）</text>
+<text x="144" y="86" font-size="11" fill="#6b645c" text-anchor="end">CRTP</text>
+<rect x="150" y="74" width="90.3" height="18" fill="#2d6a4f" rx="2"/>
+<text x="245.3" y="87" font-size="11" fill="#6b645c">34（22%）</text>
+<text x="144" y="116" font-size="11" fill="#6b645c" text-anchor="end">CRTD</text>
+<rect x="150" y="104" width="18.6" height="18" fill="#8b9aa8" rx="2"/>
+<text x="173.6" y="117" font-size="11" fill="#6b645c">7（5%）</text>
+</svg>
+      <div class="chart-caption">Figure 1A の数値（本文: 64 / 47 / 34 / 7例）。</div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">(b) ICD 64例のショック作動の内訳</div>
+      <svg viewBox="0 0 380 136" width="100%" aria-label="ICD 64例のショック作動の内訳">
+<rect x="0" y="0" width="380" height="136" fill="transparent"/>
+<line x1="130" y1="6" x2="130" y2="130" stroke="#8a8177" stroke-width="1.2"/>
+<text x="124" y="26" font-size="11" fill="#6b645c" text-anchor="end">適切作動のみ</text>
+<rect x="130" y="14" width="138.8" height="18" fill="#b5541a" rx="2"/>
+<text x="273.8" y="27" font-size="11" fill="#6b645c">19（30%）</text>
+<text x="124" y="56" font-size="11" fill="#6b645c" text-anchor="end">適切＋不適切の両方</text>
+<rect x="130" y="44" width="65.8" height="18" fill="#2b5b84" rx="2"/>
+<text x="200.8" y="57" font-size="11" fill="#6b645c">9（14%）</text>
+<text x="124" y="86" font-size="11" fill="#6b645c" text-anchor="end">不適切作動のみ</text>
+<rect x="130" y="74" width="73.1" height="18" fill="#2d6a4f" rx="2"/>
+<text x="208.1" y="87" font-size="11" fill="#6b645c">10（16%）</text>
+<text x="124" y="116" font-size="11" fill="#6b645c" text-anchor="end">作動なし</text>
+<rect x="130" y="104" width="190.0" height="18" fill="#8b9aa8" rx="2"/>
+<text x="325.0" y="117" font-size="11" fill="#6b645c">26（41%）</text>
+</svg>
+      <div class="chart-caption">本文の数値（19例 / 9例 / 10例 / 26例）。括弧内は原文のパーセント。</div>
+    </div>
+  </div>
+</section>
+
+<section id="discussion">
+  <h2>6. 考察（Discussion）</h2>
+
+  <h3>主な知見</h3>
+  <p>16歳未満の日本の小児のペースメーカ・除細動器の植込みについて、症例数を調べた初の疫学研究であると述べている。2010年代には年間27〜40例の小児がICD・CRTP・CRTDを受けていると推定され、日本の小児のデバイス治療の傾向は、<strong>就学前の小児でのCRTPの増加</strong>と、特にこども病院での<strong>CRTにDDDデバイスを用いること</strong>と特徴づけられるとした。</p>
+
+  <h3>CRTにDDDを使う問題</h3>
+  <ul>
+    <li>成人ではCRTP機器が使えるようになる前にDDDが使われたが、今は使われない（文献2）。小児では重症心不全と非同期を示す先天性心疾患術後に従来から使われてきた（文献3）。</li>
+    <li>CRTPの利点は、心室間遅延をプログラムできること（心室間非同期に有益）と、単極ペーシングが可能なこと（植込み後に閾値が上昇した場合）。DDDでCRTを行い左室に陰極、右室に陽極のリードを置くと、陽極刺激（anodal capture）により心機能が悪化し、右室単独ペーシングになりうる（文献6, 7）。</li>
+    <li>それでも2010年代にもDDDがCRTに年間5〜10例使われ、その大半はこども病院からの報告だった。</li>
+    <li>主な理由として、CRTPの本体が小さな小児には大きすぎることと、こども病院は政府の厳しい施設基準でCRTPの認定を一般に受けておらず、CRTPが健康保険で給付されないことを挙げている。先天性心疾患でのCRTの有望な役割（文献4）、CRTP・CRT-DDD後の改善率83%、就学前小児での需要増加（Figures 2B・6）から、<strong>小児にCRTPを使えるようにすることが重要</strong>で、回答者のコメントにもあった規制の変更が必要だと述べている。</li>
+  </ul>
+
+  <h3>手術到達法</h3>
+  <ul>
+    <li>成人のCRTPでは経静脈的な心腔内リード留置が一般的だが、本研究では心外膜アプローチの方が多かった。就学前児では当然だが、年長児でも多く、先天性心疾患では冠静脈洞経由のアクセスが難しいことが多いためと考えられるとしている。</li>
+    <li>ICDのコイル位置は心外膜が約1/3で、さまざまな位置への留置が試行錯誤的に行われていた。Radbillらは経静脈ICD 78例と非経静脈（心外膜）39例を比較し、非経静脈群は年齢が低く体格が小さく、ICDシステムの生存期間が短く、生命予後が悪かったと報告した（文献5）。それでも多くの小児では心外膜アプローチが唯一の選択肢であり、より安全で確実な方法の研究が必要としている。</li>
+  </ul>
+
+  <h3>ICD・CRTの需要</h3>
+  <p>先天性心疾患の術後には長期を経て突然死が起こりうること（文献8）、ICDによる予防効果が報告されていること（文献9, 10）、単心室でのCRTの適応や位置選択に心エコーが有効という報告（文献11）に触れている。日本の小児でのICD・CRTP・CRTDの必要性はまだ小さいが、効果は他国で報告されており（文献4）、人種を問わない（文献12, 13）。今後の需要増加に備え、こども病院でもこれらのデバイスを使えるようにする必要があるとした。</p>
+
+  <h3>結論（著者）</h3>
+  <p>2010年代の日本の小児のICD・CRTP・CRTDの需要は<strong>年間27〜40例</strong>と推定される。CRTPの政府の施設基準がこども病院に課題を課している。必要性は小さくてもデバイスは小児に不可欠であり、この問題を解決するため速やかな対応を推奨する。</p>
+</section>
+
+<section id="limitations">
+  <h2>7. 限界（著者の記載）</h2>
+  <p>論文中の記載なし（限界を述べる独立した節も、限界として明示した文もPDFには見当たらない）。</p>
+</section>
+
+<section id="audit">
+  <h2>8. 精読上の細部確認・編集上の留意点</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDFの本文・図説明を照合して確認できた不整合（引用時の注意点）:</p>
+    <ul style="margin-bottom:0">
+      <li><strong>CRT-DDDの割合（abstractと本文）:</strong> abstractは「DDDの使用は一般病院41%、こども病院89%」と記載。一方、結果の本文は「こども病院96%（25/26）、一般病院40%（22/55）」、Figure 1Bの円グラフも96%。Figure 1の図説明では「こども病院96%、一般病院41%」で、Figure 1Cの円グラフは40%、22/55 = 40.0%。</li>
+      <li><strong>引用著者名の綴り:</strong> 考察で「Cuo et al」（文献11）とあるが、文献リストの筆頭著者は Cua CL。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>9. 引用文献一覧（全13編）</h2>
+  <ol class="ref-list">
+    <li>van Rees JB, Borleffs CJW, de Bie MK, et al. Inappropriate implantable cardioverter-defibrillator shocks. <em>J Am Coll Cardiol</em>. 2011; 57: 556&ndash;562.</li>
+    <li>Alonso C, Leclercq C, Victor F, et al. Electrocardiographic predictive factors of long-term clinical improvement with multisite biventricular pacing in advanced heart failure. <em>Am J Cardiol</em>. 1999; 84: 1417&ndash;1421.</li>
+    <li>Buckingham TA, Candinas R, Duru F, et al. Acute hemodynamic effects of alternate and combined site pacing in patients after cardiac surgery. <em>Pacing Clin Electrophysiol</em>. 1999; 22: 887&ndash;893.</li>
+    <li>van der Hulst AE, Delgado V, Blom NA, et al. Cardiac resynchronization therapy in paediatric and congenital heart disease patients. <em>Eur Heart J</em>. 2011; 32: 2236&ndash;2246.</li>
+    <li>Radbill AE, Triedman JK, Berul CI, et al. System survival of nontransvenous implantable cardioverter-defibrillators compared to transvenous implantable cardioverter-defibrillators in pediatric and congenital heart disease patients. <em>Heart Rhythm</em>. 2010; 7: 193&ndash;198.</li>
+    <li>Dendy KF, Powell BD, Cha YM, et al. Anodal stimulation: An underrecognized cause of nonresponders to cardiac resynchronization therapy. <em>Indian Pacing Electrophysiol J</em>. 2011; 11: 64&ndash;72.</li>
+    <li>Swerdlow CD, Friedman PA. Advanced ICD troubleshooting: Part II. <em>Pacing Clin Electrophysiol</em>. 2006; 29: 70&ndash;96.</li>
+    <li>Mizuno A, Niwa K, Matsuo K, et al. Survey of reoperation indications in tetralogy of Fallot in Japan. <em>Circ J</em>. 2013; 77: 2942&ndash;2947.</li>
+    <li>Walsh EP, Cecchin F. Arrhythmias in adult patients with congenital heart disease. <em>Circulation</em>. 2007; 115: 534&ndash;545.</li>
+    <li>Berul CI, Van Hare GF, Kertesz NJ, et al. Results of a multicenter retrospective implantable cardioverter-defibrillator registry of pediatric and congenital heart disease patients. <em>J Am Coll Cardiol</em>. 2008; 51: 1685&ndash;1691.</li>
+    <li>Cua CL, Feltes TF. Echocardiographic evaluation of the single right ventricle in congenital heart disease: Results of new techniques. <em>Circ J</em>. 2012; 76: 22&ndash;31.</li>
+    <li>Momomura S, Tsutsui H, Sugawara Y, et al; MOMIJI Study Investigators. Clinical efficacy of cardiac resynchronization therapy with an implantable defibrillator in a Japanese population: Results of the MIRACLE-ICD outcome measured in Japanese indication (MOMIJI) study. <em>Circ J</em>. 2012; 76: 1911&ndash;1919.</li>
+    <li>Chan CP, Yu CM. Cardiac resynchronization therapy: Is there any racial difference? <em>Circ J</em>. 2012; 76: 1830&ndash;1831.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

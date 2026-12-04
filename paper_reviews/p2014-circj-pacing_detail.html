@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzuki T, Nishigaki K, Circulation Journal (2014) Editorial 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Circulation Journal &middot; Editorial（論説）&middot; 2014</div>
+  <h1>小児と先天性心疾患患者のペースメーカ治療</h1>
+  <p class="title-en">Pacing Therapy in Pediatric and Congenital Heart Disease Patients</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Tsugutoshi Suzuki, Kyoichi Nishigaki</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科 / 小児心臓血管外科</span>
+    <span><strong>掲載:</strong> Circ J 2014;78(12):2848&ndash;2850</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1253/circj.CJ-14-1137" target="_blank" rel="noopener">10.1253/circj.CJ-14-1137</a></span>
+    <span><strong>受付/受理/オンライン公開:</strong> 2014-10-19 / 2014-10-19 / 2014-10-31</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#background">3. 論説の背景</a></li>
+    <li><a href="#points">4. 本文の要点</a></li>
+    <li><a href="#example">5. 自験例</a></li>
+    <li><a href="#conclusion">6. 結語</a></li>
+    <li><a href="#limitations">7. 限界・未確定の点</a></li>
+    <li><a href="#refs">8. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本論説の核心）</strong><br>
+    小児や先天性心疾患（CHD）の患者では、体格や解剖学的な理由から<strong>心外膜リード</strong>によるペーシングが多く、耐久性の低さや刺激閾値の高さが問題になるが、<strong>ステロイド溶出リード</strong>が閾値の問題の解決策になりうる。
+    リードの留置部位も重要で、<strong>右室ペーシングは心不全を起こしうる</strong>ため、現在は<strong>左室自由壁から左室心尖部</strong>が推奨されている。著者らは、松久らの研究（Circ J 2014;78:2972&ndash;2978）を受けて、<strong>右室ペーシングを常に避けるよう努め、可能なときは左室にリードを留置すべき</strong>と述べている。
+    小児の心臓再同期療法（CRT）には少なからぬ不利な点があり、日本では保険上のハードルもある。松久らの左室ペーシング優先の戦略（右室ペーシング誘発性心不全へのリード再留置で心機能が改善）の良好な成績は有望で、今後の検討に値するとされた。ただしリードの再留置は、<strong>体循環右室や単心室では有効でなさそう</strong>とも述べられている。
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%"><strong>タイトル（英語）</strong></th><td style="text-align:left">Pacing Therapy in Pediatric and Congenital Heart Disease Patients</td></tr>
+      <tr><th style="width:24%"><strong>タイトル（日本語訳）</strong></th><td style="text-align:left">小児と先天性心疾患患者のペースメーカ治療</td></tr>
+      <tr><th style="width:24%"><strong>論文の種類</strong></th><td style="text-align:left">Editorial（論説）。同号掲載の松久らの原著論文（Article p 2972）に対する論評</td></tr>
+      <tr><th style="width:24%"><strong>著者（全名）</strong></th><td style="text-align:left">Tsugutoshi Suzuki, MD, PhD<sup>1</sup>, Kyoichi Nishigaki, MD, PhD<sup>2</sup></td></tr>
+      <tr><th style="width:24%"><strong>所属施設</strong></th><td style="text-align:left"><sup>1</sup> Department of Pediatric Electrophysiology, Pediatric Medical Care Center, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 小児不整脈科）<br><sup>2</sup> Department of Pediatric Cardiovascular Surgery, Pediatric Medical Care Center, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 小児心臓血管外科）</td></tr>
+      <tr><th style="width:24%"><strong>掲載誌・年</strong></th><td style="text-align:left"><em>Circulation Journal</em> Vol. 78, December 2014, pp. 2848&ndash;2850（Official Journal of the Japanese Circulation Society）</td></tr>
+      <tr><th style="width:24%"><strong>DOI</strong></th><td style="text-align:left"><a href="https://doi.org/10.1253/circj.CJ-14-1137" target="_blank" rel="noopener">10.1253/circj.CJ-14-1137</a></td></tr>
+      <tr><th style="width:24%"><strong>PMID</strong></th><td style="text-align:left">25366563（papers.html の記載。PDF中には記載なし）</td></tr>
+      <tr><th style="width:24%"><strong>キーワード</strong></th><td style="text-align:left">論文中の記載なし</td></tr>
+      <tr><th style="width:24%"><strong>利益相反・助成</strong></th><td style="text-align:left">論文中の記載なし（本文に「The opinions expressed in this article are not necessarily those of the editors or of the Japanese Circulation Society.」との注記あり）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="background">
+  <h2>3. 論説の背景（対象となった論文）</h2>
+  <p>成人のペースメーカ治療では心内膜リードが好まれるが、<strong>小児と成人の CHD 患者では、体格や解剖学的異常のために心外膜リードによるペーシングのほうが一般的</strong>である。一方で心外膜リードには、耐久性が低い、刺激閾値が高いといった欠点がある（Ref 1）。また、<strong>最適なペーシング部位の選択</strong>も重要である。</p>
+  <p>約20年前は、アクセスしやすいことから右室自由壁が心筋リードの好ましい留置部位だったが、現在では<strong>右室ペーシングが心不全を起こしうる</strong>ことが分かっており、左室自由壁から左室心尖部が推奨されている。松久らは、小児患者で左室ペーシングを優先する戦略を実践してその有益性を見いだし、後方視的解析として同号に報告した（Ref 2）。本論説はこの論文に対する論評である。</p>
+</section>
+
+<section id="points">
+  <h2>4. 本文の要点</h2>
+
+  <h3>① ステロイド溶出リードと双極心外膜リード</h3>
+  <ul>
+    <li><strong>ステロイド溶出リード:</strong> 松久らの知見は、ステロイド溶出リードが心外膜ペーシングの閾値の問題の解決策になるという蓄積されつつある証拠に加わるものである。植込み後の炎症を抑えることで刺激閾値を下げ、性能は心内膜リードと同等であることが示されている（Refs 3, 4）。</li>
+    <li><strong>長期成績（Papadopoulos らの報告、Ref 5）:</strong> ステロイド溶出心外膜リードを用いた小児45例、平均追跡5.7年。リード関連合併症は軽微（リード断線は計5例）で、心室・心房の刺激閾値は安定、6年時点の再手術回避率は 88.8%。</li>
+    <li><strong>双極リード:</strong> 陰極と陽極の2本のリードを別々に縫着する構成（CapSure Epi 4968, Medtronic）。心室の陽極捕捉が時に報告されているが（Ref 6）、通常、心室ペーシングは陰極で行われる。このため、<strong>心室機能をよりよく保つには、能動的な陰極を左室心尖部に置くべき</strong>である（後述の自験例参照）。通常のペースメーカでは、陰極・陽極の指定はプログラムで変更できない点にも留意が必要である。</li>
+    <li><strong>スクリュー式リード:</strong> 近年、スクリューイン式のステロイド溶出双極リード（MyoDex 1084T, St. Jude Medical）が使用可能になった（Ref 2）。Burger らは、このリードと縫着式（CapSure Epi 4968）を左室ペーシングで成人54例・76例について比較し、いずれも良好で同等の性能と低い合併症率を示した（Ref 7）。MyoDex は大型であり、左開胸の限られた視野では不利になりうるが、患者を慎重に選べばより単純なシステムになる。</li>
+  </ul>
+
+  <h3>② CRT と左室ペーシング</h3>
+  <ul>
+    <li>成人で右室ペーシング誘発性の心不全が起きた場合は、ペースメーカ型（CRTP）または除細動器型の CRT が選択される治療である。CRT は CHD 患者でも有益である（Ref 8）。</li>
+    <li>小児では、体格が小さいため冠静脈洞経由の経静脈的左室アクセスが困難なことが多く、CRT では左室自由壁に心外膜リードを追加する。小児の CRT は報告されているが、<strong>リード本数の増加による断線リスクの上昇、高出力と有限なジェネレータ寿命による数年ごとの再手術</strong>など、少なからぬ不利な点がある。</li>
+    <li>CHD では、右室が体循環心室として機能していることがあり、リード留置部位の選択が難しくなる。有意な心室中隔欠損があれば、右室・左室の非同期に加えて心室間の非同期も問題になる（Ref 9）。</li>
+    <li><strong>日本の保険制度:</strong> 現在の政府の基準では、小児病院が CRTP デバイスの施設基準を満たすことが難しいため、CRTP は保険の適用外である。一般病院でも、特に乳児では体格の問題から、小児の CRT に CRTP ではなく Y コネクタ付きの DDD ペースメーカを用いることが多い（Ref 10）。</li>
+    <li><strong>松久らの戦略:</strong> CRT の代わりに、右室ペーシング誘発性心不全の小児でリードを左室ペーシングに再留置し、心機能の改善が得られた（Ref 2）。左室ペーシングは、電池寿命が有意に長く、必要なリード本数が少ないため合併症のリスクが低い点で CRT より有利である。CRT には右室・左室のペーシングタイミングを調整して「微調整」できる利点があるが、左室優先戦略の良好な成績は有望であり、今後の検討に値する。</li>
+    <li><strong>体循環右室・単心室:</strong> 同研究からのもう一つの持ち帰りは、リードの再留置が体循環右室または単心室の患者では有効でなさそうだという点である。なお議論の余地があり、さらなる研究が必要で（Ref 9）、単心室の患者の CRT リード留置には心エコーによるガイドが有用と思われる（Ref 11）。</li>
+  </ul>
+</section>
+
+<section id="example">
+  <h2>5. 自験例（双極ステロイド溶出リードの留置例）</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%">項目</th>
+        <th style="width:82%">内容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>患者</td><td style="text-align:left">8歳男児（身長 125 cm、体重 25 kg）。急性心筋症による完全房室ブロック。</td></tr>
+      <tr><td>経過と適応</td><td style="text-align:left">心機能は改善したが、完全房室ブロックが持続したため、<strong>心筋症発症から30日後</strong>に心外膜ペースメーカ植込みを施行。経静脈的アプローチも検討したが、体格が小さいため採用しなかった。</td></tr>
+      <tr><td>手技</td><td style="text-align:left">左開胸。双極ステロイド溶出リード（CapSure Epi 4968）を<strong>左心耳と左室自由壁の心尖寄り</strong>に縫着（Figure 1）。ジェネレータは腹直筋内の上部後方鞘の下に留置。</td></tr>
+      <tr><td>植込み後</td><td style="text-align:left">心電図は右脚ブロックで QRS 幅 140 ms（Figure 2）。1年間の追跡で心不全の増悪の徴候なし。心不全症状は改善し、現在は薬物なしで通常の学校生活を送っている。</td></tr>
+    </tbody>
+  </table>
+  <p>CHD の患者では正中切開で行われることが多く、その場合は左室自由壁の心尖部にリードを置くのが難しい、と著者らは述べている。</p>
+</section>
+
+<section id="conclusion">
+  <h2>6. 結語</h2>
+  <p>松久らの研究は、心室機能を保つために<strong>常に右室ペーシングを避け、可能なときは左室にリードを留置することを試みるべきだ</strong>という重要な警告を与えている、と著者らは結んでいる。</p>
+</section>
+
+<section id="limitations">
+  <h2>7. 限界・未確定の点</h2>
+  <p>論文中に限界（Limitations）の節・記載はなし（Editorial のため）。著者が本文中で未確定・今後の課題として述べている点は次のとおり。</p>
+  <ul>
+    <li>左室優先戦略の良好な成績は有望であり、「今後の検討に値する（worth future investigation）」。</li>
+    <li>体循環右室・単心室での扱い（リード再留置の有効性、CRT リード留置における心エコーガイド）は「議論の余地があり、さらなる研究が必要（remains controversial and requires further research）」。</li>
+  </ul>
+</section>
+
+<section id="refs">
+  <h2>8. 引用文献一覧（全11編）</h2>
+  <ol class="ref-list">
+    <li>Cohen MI, Bush DM, Vetter VL, Tanel RE, Wieand TS, Gaynor JW, et al. Permanent epicardial pacing in pediatric patients: seventeen years of experience and 1200 outpatient visits. <em>Circulation</em>. 2001; 103: 2585&ndash;2590.</li>
+    <li>Matsuhisa H, Oshima Y, Maruo A, Hasegawa T, Tanaka A, Noda R, et al. Pacing therapy in children: repeat left ventricular pacing for preservation of ventricular function. <em>Circ J</em>. 2014; 78: 2972&ndash;2978.</li>
+    <li>Silvetti MS. Pacemaker and implantable cardioverter defibrillator implantation in pediatric patients. <em>Minerva Cardioangiol</em>. 2007; 55: 803&ndash;813.</li>
+    <li>Paech C, Kostelka M, D&auml;hnert I, Flosdorff P, Riede FT, Gebauer RA. Performance of steroid eluting bipolar epicardial leads in pediatric and congenital heart disease patients: 15 years of single center experience. <em>J Cardiothorac Surg</em>. 2014; 9: 84.</li>
+    <li>Papadopoulos N, Rouhollapour A, Kleine P, Moritz A, Bakhtiary F. Long-term follow-up after steroid-eluting epicardial pacemaker implantation in young children: a single centre experience. <em>Europace</em>. 2010; 12: 540&ndash;543.</li>
+    <li>Ranjan R, Chiamvimonvat N, Thakor NV, Tomaselli GF, Marban E. Mechanism of anode break stimulation in the heart. <em>Biophys J</em>. 1998; 74: 1850&ndash;1863.</li>
+    <li>Burger H, Kempfert J, van Linden A, Szalay Z, Schoenburg M, Walther T, et al. Endurance and performance of two different concepts for left ventricular stimulation with bipolar epicardial leads in long-term follow-up. <em>Thorac Cardiovasc Surg</em>. 2012; 60: 70&ndash;77.</li>
+    <li>van der Hulst AE, Delgado V, Blom NA, van de Veire NR, Schalij MJ, Bax JJ, et al. Cardiac resynchronization therapy in paediatric and congenital heart disease patients. <em>Eur Heart J</em>. 2011; 32: 2236&ndash;2246.</li>
+    <li>Motonaga KS, Dubin AM. Cardiac resynchronization therapy for pediatric patients with heart failure and congenital heart disease: a reappraisal of results. <em>Circulation</em>. 2014; 129: 1879&ndash;1891.</li>
+    <li>Suzuki T, Sumitomo N, Yoshimoto J, Miyazaki A, Hinokiyama K, Ushinohama H, et al. Current trends in use of implantable cardioverter defibrillators and cardiac resynchronization therapy with a pacemaker or defibrillator in Japanese pediatric patients: results from a nationwide questionnaire survey. <em>Circ J</em>. 2014; 78: 1710&ndash;1716.</li>
+    <li>Cua CL, Feltes TF. Echocardiographic evaluation of the single right ventricle in congenital heart disease. <em>Circ J</em>. 2012; 76: 22&ndash;31.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

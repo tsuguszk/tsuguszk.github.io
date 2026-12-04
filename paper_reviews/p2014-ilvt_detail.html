@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzuki T et al., Heart Rhythm (2014) IVT-LAF 小児アブレーション 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Heart Rhythm &middot; 2014;11(11):1948&ndash;1956 &middot; 小児・特発性左脚前枝起源心室頻拍のカテーテルアブレーション（6例の症例集積）</div>
+  <h1>小児の特発性左脚前枝起源心室頻拍に対する高周波カテーテルアブレーション</h1>
+  <p class="title-en">Radiofrequency catheter ablation of idiopathic left anterior fascicular ventricular tachycardia in children</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Tsugutoshi Suzuki, Yoshihide Nakamura, Shuichiro Yoshida, Yoko Yoshida, Kae Nakamura, Takeshi Sasaki, Mitsuhiro Fujino, Yuki Kawasaki, Eiji Ehara, Yosuke Murakami, Haruo Shintaku</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科・小児循環器科 / 大阪市立大学大学院 小児科学</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1016/j.hrthm.2014.06.024" target="_blank" rel="noopener">10.1016/j.hrthm.2014.06.024</a></span>
+    <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/24954241/" target="_blank" rel="noopener">24954241</a></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景・目的</a></li>
+    <li><a href="#methods">4. 対象と方法</a></li>
+    <li><a href="#results">5. 結果</a></li>
+    <li><a href="#cases">6. 個別症例（症例3・5・6）</a></li>
+    <li><a href="#discussion">7. 考察</a></li>
+    <li><a href="#limitations">8. 限界（著者の記載）</a></li>
+    <li><a href="#audit">9. 精読上の細部確認</a></li>
+    <li><a href="#refs">10. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本研究の核心）</strong><br>
+    2006年6月〜2012年5月に同一施設で高周波カテーテルアブレーション（RFCA）を受けた小児537例のうち、<strong>特発性左脚前枝起源心室頻拍（IVT-LAF）は6例</strong>で、小児での報告はこれまでなかった。
+    6例すべてで治療は成功したが、<strong>10セッション中5回（50%）で再発</strong>し、4例が追加治療を受けた。<strong>頻拍中の拡張期電位（DP）部位</strong>への通電が最も有効な標的と考えられ（7セッション。3回再発したが再通電後は再発なし）、洞調律中の孤立性遅延電位（IDP）部位も標的になりうるとした。
+    一方、<strong>完全房室ブロック1例（恒久ペースメーカ植込み）と完全左脚ブロック1例</strong>の主要合併症があり、著者らは「慎重に行えば治療選択肢になりうる」と結論している。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">対象（2006年6月〜2012年5月）</div>
+      <div class="kpi-value">6例 / 537例</div>
+      <div class="kpi-sub">小児RFCA 537例 &rarr; 特発性心室頻拍56例 &rarr; 左脚起源16例 &rarr; IVT-LAF 6例<br>年齢中央値 8.8歳（4.3&ndash;14.3）</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">再発（セッション単位）</div>
+      <div class="kpi-value">5 / 10（50%）</div>
+      <div class="kpi-sub">再発は4例で5回<br>全6例で（急性期の）治療は成功</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">成功通電部位（セッション数）</div>
+      <div class="kpi-value">DP 7 &middot; IDP 1 &middot; PM 2</div>
+      <div class="kpi-sub">DP: 7回中3回再発（再通電後は再発なし）<br>ペースマッピング: 2回とも再発</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">追跡期間</div>
+      <div class="kpi-value">中央値 33か月</div>
+      <div class="kpi-sub">範囲 22&ndash;49か月<br>10通電中5回が再発なし</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">主要合併症</div>
+      <div class="kpi-value">2例</div>
+      <div class="kpi-sub">完全房室ブロック1例（症例3、恒久ペースメーカ）<br>完全左脚ブロック1例（症例5）</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">タイトル（英語）</th><td>Radiofrequency catheter ablation of idiopathic left anterior fascicular ventricular tachycardia in children</td></tr>
+      <tr><th>タイトル（日本語訳）</th><td>小児の特発性左脚前枝起源心室頻拍に対する高周波カテーテルアブレーション</td></tr>
+      <tr><th>著者（全名）</th><td>Tsugutoshi Suzuki, MD, PhD<sup>1</sup>; Yoshihide Nakamura, MD<sup>1</sup>; Shuichiro Yoshida, MD<sup>1</sup>; Yoko Yoshida, MD<sup>1</sup>; Kae Nakamura, MD<sup>2</sup>; Takeshi Sasaki, MD<sup>2</sup>; Mitsuhiro Fujino, MD<sup>2</sup>; Yuki Kawasaki, MD<sup>2</sup>; Eiji Ehara, MD<sup>2</sup>; Yosuke Murakami, MD<sup>2</sup>; Haruo Shintaku, MD, PhD<sup>3</sup></td></tr>
+      <tr><th>所属施設</th><td><sup>1</sup> Department of Pediatric Electrophysiology, Pediatric Medical Care Center, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 小児医療センター 小児不整脈科）<br><sup>2</sup> Department of Pediatric Cardiology, Pediatric Medical Care Center, Osaka City General Hospital, Osaka, Japan（同 小児循環器科）<br><sup>3</sup> Department of Pediatrics, Osaka City University Graduate School of Medicine, Osaka, Japan（大阪市立大学大学院 小児科学）</td></tr>
+      <tr><th>論文の種類</th><td>臨床研究（単施設の症例集積、6例）。PDFに論文区分の表記なし</td></tr>
+      <tr><th>掲載誌・年</th><td><em>Heart Rhythm</em>, 2014; 11(11): 1948&ndash;1956</td></tr>
+      <tr><th>DOI / PMID</th><td><a href="https://doi.org/10.1016/j.hrthm.2014.06.024" target="_blank" rel="noopener">10.1016/j.hrthm.2014.06.024</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/24954241/" target="_blank" rel="noopener">24954241</a>（PMIDは本サイト papers.html の記載。PDFには記載なし）</td></tr>
+      <tr><th>キーワード</th><td>Idiopathic left ventricular tachycardia; Left anterior fascicular ventricular tachycardia; Pediatric; Radiofrequency catheter ablation</td></tr>
+      <tr><th>利益相反・助成</th><td>PDFに記載なし（読み取れず）</td></tr>
+      <tr><th>補足資料</th><td>Online Supplemental Figure 1（症例2のIDP）は本文で言及されるが、PDFには含まれない</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景と目的（Introduction）</h2>
+  <p>左室の特発性心室頻拍（IVT）は1979年に Zipes らが報告した。起源として最も多く報告されているのは<strong>左脚後枝（LPF）</strong>で、<strong>左脚前枝（LAF）</strong>起源の頻拍はまれにしか記載されていない。IVT-LAF は心電図で右脚ブロック型・右軸偏位のQRS形態を示す。IVT-LPF と同様に、Purkinje線維と緩徐伝導域を含むリエントリー回路が示唆されているが、回路構造がより複雑なため通電標的の決定が難しいとされる。</p>
+  <p>成人では、頻拍中の最早期心室興奮部位または拡張期電位（DP）部位、あるいは洞調律中の孤立性遅延電位（IDP）部位への通電で IVT-LAF の治療に成功している（文献5）。小児では、Collins らの多施設研究（左室頻拍152例、文献6）でも IVT-LAF は記載されていない。</p>
+  <p><strong>目的:</strong> 小児の IVT-LAF に対する RFCA の手技と成績を評価する（abstract）。本論文は、IVT-LAF 6例の RFCA を報告する。</p>
+</section>
+
+<section id="methods">
+  <h2>4. 対象と方法（Methods）</h2>
+
+  <h3>対象</h3>
+  <ul>
+    <li><strong>期間・施設:</strong> 2006年6月〜2012年5月（6年間）、大阪市立総合医療センター。IVT-LAF でカテーテルアブレーションを受けた小児例を対象とした（abstractに「reviewed」とある）。</li>
+    <li><strong>適応:</strong> 北米ペーシング・電気生理学会（NASPE）のコンセンサスガイドライン（文献7）に沿い、<strong>4歳超かつ薬剤抵抗性の持続性VT</strong>（本文は「&gt;4 years old」）。</li>
+    <li><strong>評価項目:</strong> 心電図、アブレーション手技、転帰、合併症。</li>
+    <li><strong>同意・倫理:</strong> 文書による同意取得の記載あり。倫理委員会承認の記載はPDFに見当たらない。</li>
+  </ul>
+
+  <h3>電気生理学的検査・マッピング・アブレーション</h3>
+  <div class="box">
+    <ul>
+      <li><strong>麻酔・カテーテル:</strong> 全身麻酔下。4〜7Fシース、4Fまたは5Fの電極カテーテルを2〜3本、体格に応じて右房・右室・His束部位に留置。</li>
+      <li><strong>VT誘発:</strong> 右房・右室・左室からの期外刺激とバースト刺激。イソプロテレノール（0.02 μg/(kg&middot;min)）およびピルジカイニド（0.1 mg/kgを5分で）による誘発を併用する場合あり（文献8）。</li>
+      <li><strong>標的:</strong> VTが誘発され血行動態が安定していれば、頻拍中にマッピングして<strong>最早期心室興奮部位またはDP</strong>を同定し通電。持続性頻拍が誘発できなければ、<strong>洞調律中のIDP</strong>またはペースマッピングで通電部位を決定。</li>
+      <li><strong>定義:</strong> DPは頻拍中にQRSの直前に記録される電位。IDPは洞調律中にQRSの後ろに、心室波と重ならずに出現する電位。</li>
+      <li><strong>アブレーションカテーテル:</strong> 5F Ablaze Kids（Japan Lifeline）または7F Carto NaviStar B-curve（Biosense Webster）。</li>
+    </ul>
+  </div>
+
+  <h3>追跡</h3>
+  <p>術後に心エコーで大動脈弁・僧帽弁逆流がないことを確認。心電図は術後1か月・3か月、以後6〜12か月ごと。必要に応じてトレッドミル検査とHolter心電図を実施。</p>
+
+  <h3>統計解析</h3>
+  <p>統計手法の記載はMethodsにない（本文に透視時間の群間比較で「not significantly different」との記述のみ）。</p>
+</section>
+
+<section id="results">
+  <h2>5. 結果（Results）</h2>
+
+  <h3>対象の絞り込み</h3>
+  <ul>
+    <li>2006年6月〜2012年5月に小児537例がRFCAを受け、IVTと診断されたのは<strong>56例</strong>（本文は「15.7%」と記載。第9節参照）。</li>
+    <li>56例中<strong>16例（28%）が左脚領域起源</strong>。うち10例（62%）が後枝型（LPF）で、P1・P2電位を標的とする標準的RFCAが全例で成功した。LPF型の発症年齢中央値は8.8歳、初回アブレーション時の年齢中央値は9.8歳（5.0&ndash;13.2歳）。2例（20%）が再発し2回目のRFCAを受け、その後再発なし。</li>
+    <li>16例中<strong>6例（男児4・女児2、37%）がIVT-LAF</strong>。4例は前枝のみ、2例は前枝と後枝の両方が関与（Table 1）。この6例を詳細に解析した。</li>
+  </ul>
+
+  <h3>Table 1　左室特発性心室頻拍の起源（原表の転記）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%">起源</th>
+        <th>例数</th>
+        <th>発症年齢 中央値（範囲）歳</th>
+        <th>RFCA時年齢 中央値（範囲）歳</th>
+        <th>男/女</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>左脚後枝（Left posterior fascicle）</td><td>10（62%）</td><td>8.8（0.9&ndash;12.8）</td><td>9.8（5.0&ndash;13.2）</td><td>5/5</td></tr>
+      <tr><td>左脚前枝（Left anterior fascicle）</td><td>4（25%）</td><td>7.7（4.3&ndash;12.6）</td><td>8.8（6.5&ndash;14.3）</td><td>2/2</td></tr>
+      <tr><td>左脚前枝と後枝（Left anterior and posterior fascicle）</td><td>2（12%）</td><td>8.4（4.0&ndash;12.8）</td><td>8.7（4.3&ndash;13.1）</td><td>2/0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>IVT-LAF 6例の背景・電気生理学的検査</h3>
+  <ul>
+    <li>全例で心エコー上、心機能低下は明らかでなく、経口ベラパミルではVTを完全には抑えられなかった。初回アブレーション時の年齢は中央値8.8歳（範囲4.3&ndash;14.3歳）。全例が4歳超で薬剤抵抗性の反復性VTのためガイドラインに沿って適応。</li>
+    <li><strong>VT誘発（Table 2）:</strong> 心房バースト刺激のみで誘発 1例（初回1・再発2部位）、イソプロテレノール投与後の心房バースト刺激 3例（初回3・再発1部位）、ピルジカイニドと心房バースト刺激 1例（初回1・再発1部位）。<strong>1例（症例1）は誘発不能</strong>。</li>
+    <li><strong>VT中の12誘導心電図（Figure 1）:</strong> 頻拍周期は145&ndash;210/分。症例6を除く全例で右脚ブロック型・右軸偏位。症例6は初回誘発VTが右脚ブロック型・左軸偏位（左脚後枝起源を示唆）で、セッション中に右軸偏位の狭いQRSへ変化し、再発時の臨床VTも同様の狭いQRS・右軸偏位であった。</li>
+  </ul>
+
+  <h3>Table 2　6例の電気生理学的特徴とRFCA成績（原表の転記）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>症例/性</th>
+        <th>RFCA時年齢（歳）</th>
+        <th>VT QRS幅（ms）</th>
+        <th>VT QRS軸</th>
+        <th>VT周期（/分）</th>
+        <th>VT誘発性</th>
+        <th>通電標的</th>
+        <th>通電回数/透視時間（分）</th>
+        <th>カテーテル</th>
+        <th>結果/合併症</th>
+        <th>追跡（月）</th>
+        <th>再発</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="12"><strong>左脚前枝のみの頻拍</strong></td></tr>
+      <tr><td>1/F</td><td>6.5</td><td>100</td><td>+150°</td><td>205</td><td>誘発不能</td><td>Best PM</td><td>3/33.5</td><td>Ablaze</td><td>Success</td><td>34</td><td>Yes（2回目予定）</td></tr>
+      <tr><td rowspan="2">2/F</td><td>9.2</td><td>120</td><td>+170°</td><td>190</td><td>Isp + ABP</td><td>Best PM</td><td>20/51.4</td><td>Ablaze</td><td>Success</td><td>&ndash;</td><td>Yes</td></tr>
+      <tr><td>9.4</td><td>120</td><td>+170°</td><td>190</td><td>Isp + ABP</td><td>IDP</td><td>5/37.5</td><td>NaviStar</td><td>Success</td><td>37</td><td>No</td></tr>
+      <tr><td>3/M</td><td>8.3</td><td>90</td><td>+110°</td><td>210</td><td>Isp + ABP</td><td>DP</td><td>17/36.7</td><td>NaviStar</td><td>Success/AVB</td><td>49</td><td>No</td></tr>
+      <tr><td>4/M</td><td>14.3</td><td>120</td><td>+120°</td><td>145</td><td>Isp + ABP</td><td>DP</td><td>24/50.0</td><td>NaviStar</td><td>Success</td><td>32</td><td>No</td></tr>
+      <tr><td colspan="12"><strong>左脚前枝と後枝の頻拍</strong></td></tr>
+      <tr><td rowspan="3">5/M</td><td>4.3</td><td>100</td><td>+210°</td><td>170</td><td>ABP</td><td>DP</td><td>20/86.3</td><td>Ablaze</td><td>Success</td><td>&ndash;</td><td>Yes</td></tr>
+      <tr><td>4.4</td><td>100</td><td>+210°</td><td>170</td><td>ABP</td><td>DP</td><td>6/23.6</td><td>Ablaze</td><td>Success/LPF hemiblock</td><td>&ndash;</td><td>Yes</td></tr>
+      <tr><td>4.6</td><td>100</td><td>+210°</td><td>170</td><td>ABP</td><td>DP</td><td>47/48.8</td><td>Ablaze</td><td>Success/CLBBB</td><td>29</td><td>No</td></tr>
+      <tr><td rowspan="2">6/M</td><td>13.1</td><td>120</td><td>&minus;70°</td><td>150</td><td>Pilsicainide + ABP</td><td>DP</td><td>15/30.3</td><td>Ablaze</td><td>Success</td><td>&ndash;</td><td>Yes</td></tr>
+      <tr><td>13.6</td><td>100</td><td>+100°</td><td>150</td><td>Pilsicainide + ABP</td><td>DP</td><td>19/28.9</td><td>NaviStar</td><td>Success</td><td>22</td><td>No</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">ABP: 心房バースト刺激、AVB: 房室ブロック、CLBBB: 完全左脚ブロック、DP: 拡張期電位、IDP: 孤立性遅延電位、Isp: イソプロテレノール、LPF: 左脚後枝、PM: ペースマップ。症例4の「No. of RFCA sessions」は原表で4（脚注: 当院紹介前に3回のRFCAを受けており、表には当院での4回目のみ記載）。症例1の2回目RFCAは予定中（原表脚注）。</p>
+
+  <h3>RFCAの成績</h3>
+  <ul>
+    <li><strong>全6例でRFCAは成功</strong>。1人あたり1〜3セッション、<strong>計10セッション</strong>。<strong>再発率50%（4例で5回）</strong>。</li>
+    <li><strong>成功部位:</strong> 頻拍中のDP部位 7セッション、洞調律中のIDP部位 1セッション、最良のペースマップ部位 2セッション。</li>
+    <li><strong>DP:</strong> 7セッション中3回で再発したが、追加通電後は再発なし。<strong>IDP:</strong> 通電後に再発なし。<strong>ペースマップ:</strong> 2セッションとも再発。</li>
+    <li>追跡期間の中央値は33か月（22&ndash;49か月）。10通電部位のうち5つが再発なし。症例1（ペースマップ誘導のRFCA後に再発）は転帰未確定。</li>
+    <li>透視時間の中央値は44分（23&ndash;86分）。本文では、CARTO使用で38.2分（28.9&ndash;50分、n = 3）、それ以外のセッションで45.6分（23.6&ndash;86.3分、n = 6）、有意差なしと記載（第9節参照）。放射線皮膚炎などの透視関連合併症はなし。</li>
+    <li><strong>主要な心臓合併症:</strong> 完全房室ブロック1例（症例3。通電1週間後に恒久ペースメーカ植込み）、完全左脚ブロック1例（症例5。29か月間、左室非同期や心不全の徴候なし）。</li>
+  </ul>
+</section>
+
+<section id="cases">
+  <h2>6. 個別症例（本文で詳述された症例3・5・6）</h2>
+  <p>図の画像は複製せず、本文・図説明の内容を要約する。</p>
+
+  <h3>症例3（8歳男児）: 完全房室ブロック（Figure 2）</h3>
+  <ul>
+    <li>イソプロテレノール投与後の心房バースト刺激でVTが誘発された。VT中の最早期心室興奮は左室側壁で、同部位の通電は不成功。そこでVT中にDPが記録された左脚前枝領域に繰り返し通電した。</li>
+    <li>セッション中に210/分の持続性VTとなり、停止を試みても直後に再開したため、房室伝導を確認しながらの通電ができなくなった。<strong>房室結節付近を標的とした17回目の通電でVTが停止</strong>し、停止時に房室ブロックが生じた。以後VTは再発せず、著者らはVT回路が房室結節近傍にあった可能性を述べている。ブロックは改善せず、1週間後に恒久ペースメーカを植込んだ。</li>
+  </ul>
+
+  <h3>症例5（4歳男児）: 3セッション、前枝・後枝の関与（Figure 3）</h3>
+  <ul>
+    <li>薬剤抵抗性。再発のため3か月で3セッションのRFCAが必要で、再発のたびに同様のVT形態。第1・第2セッションは左脚後枝（LPF）の通電でVTが抑制された。</li>
+    <li>第3セッションではLPF通電が不成功。左室前壁から心尖部にかけての最早期興奮部位への通電も不成功。LAF領域でDPを認めた部位への通電でVTは停止したが、<strong>VTは誘発可能で心電図形態も不変</strong>だった。第2セッション後にLPF hemiblock、第3セッションのLAF通電後に完全左脚ブロックが生じており、著者らはブロックされたPurkinje線維が頻拍回路の近位・外にあったことを示すと解釈。</li>
+    <li>最終的に、<strong>二重のDPが記録された近位LAF</strong>への通電で完全に成功。通電後、洞調律中にIDPが観察された。Figure 3Fの通電部位: 部位a（LPF hemiblockを生じ、VTは形態不変で再発）、部位b（左脚ブロックを生じたがVTは消失せず）、部位c（頻拍回路の遮断）。</li>
+    <li>29か月後も完全左脚ブロックは残存するが、内服なしで経過良好、心不全の徴候なし。</li>
+  </ul>
+
+  <h3>症例6（本文では12歳男児）: VT形態の変化（Figures 4・5）</h3>
+  <ul>
+    <li>最初に誘発されたVTは右脚ブロック型・左軸偏位。LPF領域の通電後、VT形態は徐々に不規則な軸を示し、その後数秒以内に突然、右脚ブロック型を伴わない右軸偏位へ変化した（周期は不変）。通電中止直前に不規則な軸が再出現した。</li>
+    <li>心内電位では、DPが遠位から近位カテーテルへ伝わり（緩徐伝導も遠位→近位）、His-Purkinje系に沿った順行性伝導を示唆。QRS形態が不規則型から右軸偏位に変わった時点でPurkinje電位が消失したが、His束電位は不変で、頻拍はHV間隔26 msで持続。HV間隔は洞調律中53 ms。</li>
+    <li>著者らの解釈（Figure 4の模式図）: 回路の出口は当初LPFにあったが、部位aの通電で後枝・前枝領域の2か所の出口が生じ、その後のLPF hemiblockで前枝領域と右脚の2か所の出口となり、完成前に再びLPFとLAFの2か所となった。LPF・LAFへの通電で右軸偏位・右脚ブロックなしの安定したQRS形態になった。</li>
+    <li>最早期興奮部位は左室前壁だが、同部位の通電は不成功。<strong>近位LAF領域のDP部位</strong>への通電でVTが停止し誘発不能となり、同部位で洞調律中に二重のIDPが記録された。著者らは、右脚へ向かう波面とHis束経由でLAFへ向かう波面からなる回路を推定（Figure 5D）。最終通電（部位b）でVTは停止。</li>
+    <li>通電後の洞調律心電図はIII誘導で深いQ波、I誘導で深いS波、QRS軸+100°でLPF hemiblockの基準を満たし、最後に誘発されたVTの形態に近かった（QRS幅110 ms）。6か月後に右軸偏位・右脚ブロックなしのVTが再発し、ほぼ同じ部位への通電で成功した。</li>
+  </ul>
+</section>
+
+<section id="discussion">
+  <h2>7. 考察（Discussion）</h2>
+
+  <h3>頻度</h3>
+  <p>成人では左室特発性VTの90%が左脚、10%が前枝、上部中隔が1%未満とされる（文献4）。本研究では左脚起源16例中、前枝のみ4例と前枝・後枝2例を合わせ<strong>前枝が関与したのは37%（6/16）</strong>だった。統計解析には症例数が足りないが、小児ではLAF関与が多い可能性を示唆するとしている。</p>
+
+  <h3>通電標的</h3>
+  <ul>
+    <li>IVT-LPFでは、VT中のP1・P2電位を標的とするのが標準で（文献9）、VTが誘発できないときは洞調律中のIDPが目安になりうる（文献10）。</li>
+    <li>成人のIVT-LAF（Nogamiら、6例、文献5）では、全例で最早期興奮は左室前側壁にあったが、同部位の通電が成功したのは3例（遠位通電）。残る3例ではVT中にDPが左室前方中隔の中部で記録され、通電が成功した（近位通電）。洞調律中のIDPを標的にしてVTが停止した近位型の報告もある（文献11）。</li>
+    <li>DPは、頻拍回路の出口の前の緩徐伝導域にカテーテル先端がある状態を示し、通電は回路の遮断につながる。IDPは異常なPurkinje線維網内で生じる電位で、VT基質の可能性があるとされるが直接の証拠はない（文献12）。</li>
+    <li>本研究では、<strong>最早期興奮部位への通電は4例中4例で不成功</strong>。一方、<strong>DPは7セッションすべてで成功</strong>（4例）。症例2ではIDPを標的とし、遅延電位は消失しなかったがVTは誘発不能となり、頻拍回路の緩徐伝導部位が部分的に影響を受けたことを示すとした。IDPは他の症例では記録されなかった。</li>
+  </ul>
+
+  <h3>回路の推定</h3>
+  <p>IVT-LPF・IVT-LAFの回路は、緩徐伝導域を下行し、その後Purkinje線維を逆行する構成とされる。上部中隔起源では、緩徐伝導路を上行し、Purkinje線維を順行する（文献4）。本研究では<strong>左室に多極電極カテーテルを置かなかった</strong>ため、回路の位置と経路を正確に決められなかった。表面心電図・心内電位から、症例5では回路が前枝・後枝より遠位にあった可能性が高く（LPF hemiblockを生じた後もVTが同じ心電図形態で誘発可能であったため）、症例6では左脚後枝と上部中隔に起源があったと考えられるとした。</p>
+
+  <h3>再発</h3>
+  <p>高い再発率（10セッション中5回）が見られた。DP標的7セッション中3回が再発したが、3例とも再通電で再発なし。ペースマッピングは出口部位の決定に最も不正確で、2セッションとも再発した。IDPを標的とした1例は再発なし、もう1例（症例1）は追加RFCA予定。以上から、<strong>頻拍中のDP部位が小児IVT-LAFの最も適した標的</strong>、洞調律中のIDP部位も標的になりうるとし、最早期興奮部位とベストペースマップ部位への通電は今後の検討課題とした。</p>
+
+  <h3>リスク</h3>
+  <ul>
+    <li>主要合併症は2例。完全房室ブロックは、停止直後に再開する高レートの持続性VTのため通電中には検出できなかった。このような例は房室ブロックのリスクが高いと考えられるため、<strong>房室結節周囲の通電は避ける</strong>（避けられない場合は、可能な限りVT停止後に行う）べきとした。完全左脚ブロックは、反復する持続性VTで重篤な状態となり、リスクを承知で手技を完了した。現時点で臨床的な徴候はないが、厳重に観察中。</li>
+    <li>放射線: 60分の透視被曝で悪性腫瘍リスクは成人で0.01%〜0.1%と推定されている（文献7）。小児では被曝を最小限にする努力が必要。</li>
+    <li>幼若羊での実験では、高周波焼灼巣が体の成長とともに拡大しうることが示されている（文献13）。小児のRFCAは心筋侵襲を最小限にし、リスク・ベネフィットを慎重に判断し、特に左室では長期の追跡が必要。</li>
+  </ul>
+
+  <h3>結論（著者）</h3>
+  <p>小児のIVT-LAFは、VT中のDP部位または洞調律中のIDP部位を標的として成功しうる。ただし高い再発率とリスクのため慎重な姿勢が必要で、頻拍回路の同定にはさらなる研究が必要。</p>
+</section>
+
+<section id="limitations">
+  <h2>8. 限界（著者の記載）</h2>
+  <ol>
+    <li>左室に多極電極カテーテルを留置しなかったため、頻拍回路の詳細な解析ができなかった。</li>
+    <li>単施設の研究であり、対象は極めてまれな疾患である。</li>
+  </ol>
+</section>
+
+<section id="audit">
+  <h2>9. 精読上の細部確認・編集上の留意点</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDFの本文・表・図説明を照合して確認できた不整合（引用時の注意点）:</p>
+    <ul style="margin-bottom:0">
+      <li><strong>特発性心室頻拍の割合:</strong> 本文は「537例中IVT 56例（15.7%）」と記載するが、56/537 = 10.4%。</li>
+      <li><strong>LPF型の発症年齢の範囲:</strong> 本文は「8.8歳（0.8&ndash;12.8歳）」、Table 1は「8.8（0.9&ndash;12.8）」。</li>
+      <li><strong>症例6の年齢:</strong> 本文は「12-year-old male」、Table 2の初回RFCA時年齢は13.1歳（セッションは13.1歳と13.6歳）。</li>
+      <li><strong>透視時間:</strong> 本文は全体の中央値44分（23&ndash;86分）、CARTO使用 38.2分（28.9&ndash;50分、n = 3）、その他 45.6分（23.6&ndash;86.3分、n = 6）とするが、n = 3 と n = 6 の合計は9で、通電は10セッション。Table 2の透視時間（10セッション）から計算すると、全体の中央値は37.1分。NaviStar使用の4セッションは範囲28.9&ndash;50.0分・中央値37.1分、Ablaze使用の6セッションは範囲23.6&ndash;86.3分・中央値41.2分で、範囲は本文と一致するが中央値と例数が一致しない（NaviStarをCARTO使用と見なした場合）。原因はPDFから読み取れない。</li>
+      <li><strong>追加セッション数:</strong> abstractは「4例が1〜3回の追加RFCA」と記載するが、Table 2で再発4例の追加セッションは、症例1が予定中、症例2が1回、症例5が2回、症例6が1回。</li>
+      <li><strong>略語の誤記:</strong> Methodsの「Echocardiograms (ECGs)」およびFigure 5Eの説明「Twelve-lead echocardiograms」は、略語表の ECG = electrocardiogram と合わない。</li>
+      <li><strong>図パネルの参照:</strong> 症例6の結果では回路の模式図を「Figure 4J」と参照するが、Figure 4の説明では模式図はパネルI（考察は「Figure 4I」と参照）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>10. 引用文献一覧（全13編）</h2>
+  <ol class="ref-list">
+    <li>Zipes DP, Foster PR, Troup PJ, Pedersen DH. Atrial induction of ventricular tachycardia: reentry versus triggered automaticity. <em>Am J Cardiol</em>. 1979; 44: 1&ndash;8.</li>
+    <li>Lin D, Hsia HH, Gerstenfeld EP, et al. Idiopathic fascicular left ventricular tachycardia: linear ablation lesion strategy for noninducible or nonsustained tachycardia. <em>Heart Rhythm</em>. 2005; 2: 934&ndash;939.</li>
+    <li>Kataria V, Yaduvanshi A, Kumar M, Nair M. Demonstration of posterior fascicle to myocardial conduction block during ablation of idiopathic left ventricular tachycardia: an electrophysiological predictor of long-term success. <em>Heart Rhythm</em>. 2013; 10: 638&ndash;645.</li>
+    <li>Nogami A, Tada H. Idiopathic left ventricular tachycardias. In: Wilber DJ, Packer DL, Stevenson WG, eds. <em>Catheter Ablation of Cardiac Arrhythmias</em>. New York: Blackwell/Futura; 2008: 298&ndash;313.</li>
+    <li>Nogami A, Naito S, Tada H, et al. Verapamil-sensitive left anterior fascicular ventricular tachycardia: results of radiofrequency ablation in six patients. <em>J Cardiovasc Electrophysiol</em>. 1998; 9: 1269&ndash;1278.</li>
+    <li>Collins KK, Schaffer MS, Liberman L, et al. Fascicular and nonfascicular left ventricular tachycardias in the young: an international multicenter study. <em>J Cardiovasc Electrophysiol</em>. 2013; 24: 640&ndash;648.</li>
+    <li>Friedman RA, Walsh EP, Silka MJ, et al. NASPE Expert Consensus Conference: radiofrequency catheter ablation in children with and without congenital heart disease. <em>Pacing Clin Electrophysiol</em>. 2002; 25: 1000&ndash;1017.</li>
+    <li>Nagai T, Suyama K, Shimizu W, et al. Pilsicainide-induced verapamil sensitive idiopathic left ventricular tachycardia. <em>Pacing Clin Electrophysiol</em>. 2006; 29: 549&ndash;552.</li>
+    <li>Nogami A, Naito S, Tada H, et al. Demonstration of diastolic and presystolic Purkinje potentials as critical potentials in a macroreentry circuit of verapamil-sensitive idiopathic left ventricular tachycardia. <em>J Am Coll Cardiol</em>. 2000; 36: 811&ndash;823.</li>
+    <li>Ouyang F, Cappato R, Ernst S, et al. Electroanatomic substrate of idiopathic left ventricular tachycardia: unidirectional block and macroreentry within the Purkinje network. <em>Circulation</em>. 2002; 105: 462&ndash;469.</li>
+    <li>Morishima I, Nogami A, Tsuboi H, Sone T. Verapamil-sensitive left anterior fascicular ventricular tachycardia associated with a healed myocardial infarction: changes in the delayed Purkinje potential during sinus rhythm. <em>J Interv Card Electrophysiol</em>. 2008; 22: 233&ndash;237.</li>
+    <li>Nogami A, Kobayashi Y. Verapamil-sensitive idiopathic ventricular tachycardia. In: <em>Purkinje Arrhythmia</em> [in Japanese]. Tokyo: Igaku-Shoin; 2009: 26.</li>
+    <li>Saul JP, Hulse JE, Papagiannis J, Van Praagh R, Walsh EP. Late enlargement of radiofrequency lesions in infant lambs: implications for ablation procedures in small children. <em>Circulation</em>. 1994; 90: 492&ndash;499.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

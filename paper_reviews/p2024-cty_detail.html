@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nakagawa R et al., Cardiology in the Young (2024) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Cardiology in the Young &middot; Brief Report（症例報告）&middot; 2024</div>
+  <h1>右房側からのアプローチで、左室後上方突起（posterior-superior process）起源の心室期外収縮のアブレーションに成功した13歳男児例</h1>
+  <p class="title-en">Successful ablation of premature ventricular contractions originating from the posterior-superior process of the left ventricle approaching from the right atrium in a 13-year-old male</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Ryo Nakagawa, Yoko Yoshida, Tsugutoshi Suzuki</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈部門（Division of Pediatric Electrophysiology, Pediatric Medical Care Center）</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1017/S104795112400088X" target="_blank" rel="noopener">10.1017/S104795112400088X</a></span>
+    <span><strong>受付/改訂/受理:</strong> 2023-07-18 / 2024-03-23 / 2024-03-24</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景</a></li>
+    <li><a href="#case">4. 症例・治療経過</a></li>
+    <li><a href="#figures">5. 図の確認</a></li>
+    <li><a href="#discussion">6. 考察</a></li>
+    <li><a href="#limitations">7. 限界</a></li>
+    <li><a href="#audit">8. 精読上の細部確認</a></li>
+    <li><a href="#refs">9. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本症例報告の核心）</strong><br>
+    学校心臓検診で見つかった、無症状の13歳男児の頻発心室期外収縮（PVC、負荷49%）。QRSは<strong>左上方軸＋左脚ブロック型</strong>で、移行帯はV2、V1に多形性を認めた。三尖弁直下の右室と基部左室心内膜への通電は無効で、冠静脈洞造影でも一過性効果部位の近傍にアクセス可能な血管はなかった。<strong>右房下壁（冠静脈洞入口部の12.6 mm前方）</strong>への通電（30 W, 55°C）で、接合部調律や房室ブロックを起こさずにPVCが消失した。心腔内エコーで起源は<strong>左室後上方突起</strong>と同定された。
+    成人では散発的に報告されている部位だが、<strong>小児では初めての報告</strong>とされている。1年の追跡で再発なし。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">PVC負荷（ホルター）</div>
+      <div class="kpi-value">49%</div>
+      <div class="kpi-sub">3連発あり<br>BNP 228 pg/mL &rarr; 追跡中に正常化</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">MDI（maximum deflection index）</div>
+      <div class="kpi-value">0.56</div>
+      <div class="kpi-sub">左上方軸・LBBB型・移行帯 V2<br>V1に多形性QRS</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">成功通電部位</div>
+      <div class="kpi-value">RA下壁 12.6 mm</div>
+      <div class="kpi-sub">冠静脈洞入口部より前方<br>30 W, 55°C</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">追跡</div>
+      <div class="kpi-value">1年 再発なし</div>
+      <div class="kpi-sub">接合部調律・房室ブロックなし<br>最早期bipolar電位は体表心電図より18 ms先行</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">タイトル（英語）</th><td>Successful ablation of premature ventricular contractions originating from the posterior-superior process of the left ventricle approaching from the right atrium in a 13-year-old male</td></tr>
+      <tr><th>タイトル（日本語訳）</th><td>右房側からのアプローチで、左室後上方突起（posterior-superior process）起源の心室期外収縮のアブレーションに成功した13歳男児例</td></tr>
+      <tr><th>論文の種類</th><td>Brief Report（症例報告）</td></tr>
+      <tr><th>著者（全名）</th><td>Ryo Nakagawa, Yoko Yoshida, Tsugutoshi Suzuki</td></tr>
+      <tr><th>所属施設</th><td>Division of Pediatric Electrophysiology, Pediatric Medical Care Center, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 小児不整脈部門）</td></tr>
+      <tr><th>掲載誌・年</th><td><em>Cardiology in the Young</em>, 2024（PDF表記: page 1 of 3。巻号頁・PMIDは papers.html の記載: 34(6):1378–1380, PMID 38646890）</td></tr>
+      <tr><th>DOI</th><td><a href="https://doi.org/10.1017/S104795112400088X" target="_blank" rel="noopener">10.1017/S104795112400088X</a></td></tr>
+      <tr><th>受付/改訂/受理</th><td>2023-07-18 / 2024-03-23 / 2024-03-24</td></tr>
+      <tr><th>責任著者</th><td>R. Nakagawa</td></tr>
+      <tr><th>キーワード</th><td>premature ventricular contraction; posterior–superior process of the left ventricle; catheter ablation; children</td></tr>
+      <tr><th>利益相反・助成</th><td>Financial support: None / Competing interests: None / Ethical standard: None（原文のまま）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景（Introduction）</h2>
+  <p>心室期外収縮（PVC）は一般的な不整脈で、通常は予後良好である。しかし一部では、PVCに続発して心室頻拍や心機能低下をきたすことがあり、その場合カテーテルアブレーションが適した治療選択肢で、根治的治療となりうる。</p>
+  <p>小児の心室性不整脈は右室流出路起源が最も多く、次いで三尖弁輪、大動脈冠尖の順である。一方、近年はLV summitやcruxなど心外膜起源の心室性不整脈も報告されている。cruxは心臓の後方中隔にあり、4つの腔に接する。cruxを起源とする心室性不整脈は、冠静脈系から通電できる。</p>
+  <p>これに対し、<strong>左室後上方突起（posterior–superior process of the LV）</strong>は、解剖学的に「三尖弁の平面より後方にある、基部左室の最も下方かつ後方の部分」と定義される。cruxに近接しており、この領域起源の心室性不整脈は、右房、左室心内膜、冠静脈系からアブレーションされる（文献1）。</p>
+  <p>高齢者では後上方突起起源の心室性不整脈が多く、再発率も比較的高い。しかし小児での報告はなかった。本報告は、小児の後上方突起起源PVCを、右房アプローチで成功裏にアブレーションした症例である。</p>
+</section>
+
+<section id="case">
+  <h2>4. 症例・治療経過（Case report）</h2>
+
+  <h3>臨床像</h3>
+  <ul>
+    <li><strong>患者:</strong> 基礎疾患のない無症状の13歳男児、体重57 kg。中学校の心臓検診で頻発するPVCを指摘され紹介。</li>
+    <li><strong>12誘導心電図:</strong> PVCは二段脈。PVCのQRSは<strong>左上方軸＋左脚ブロック型</strong>、移行帯は V2、V1で多形性QRS。maximum deflection index（MDI）は 0.56（Figure 1）。</li>
+    <li><strong>ホルター心電図:</strong> PVC負荷49%、3連発あり。</li>
+    <li><strong>血液・心エコー:</strong> 血清BNP 228 pg/mL（上昇）。心エコーで心構造異常なし。ただし頻発するPVCのため心サイズ・機能の評価は困難であった。</li>
+    <li>以上から、診断の3か月後にアブレーションを施行。</li>
+  </ul>
+
+  <h3>電気生理学的検査とアブレーション</h3>
+  <ul>
+    <li><strong>セットアップ:</strong> 全身麻酔下、3次元電気解剖学ナビゲーション（CARTO3, BW）で、大腿静脈から、および大動脈から逆行性に、PVCの最早期心室興奮部位をマッピング。10極カテーテル（DECANAV 7F, Biosense Webster）、非イリゲーションのアブレーションカテーテル（NAVISTAR 7F B curve, BW）、心腔内エコーカテーテル（SOUNDSTAR 8F, BW）を使用。</li>
+    <li><strong>無効・一過性効果の部位:</strong> 三尖弁直下の右室と、基部左室心内膜への通電は無効。右房下部への通電は一過性の効果を示した。冠静脈洞造影を行ったが、一過性効果部位の近傍にはアクセス可能な血管がなかった。</li>
+    <li><strong>成功部位:</strong> <strong>右房下壁、冠静脈洞入口部の12.6 mm前方</strong>への通電（30 W, 55°C）で、接合部調律や房室ブロックを生じることなく心室性不整脈が消失（Figure 2a–f）。</li>
+    <li><strong>心内電位:</strong> 同部位の電位は、他部位と比べ最早期のrapid bipolar deflectionを示し、体表心電図より18 ms先行していたが、最大unipolar −dV/dTは示さなかった（Figure 2g）。</li>
+    <li><strong>起源の同定:</strong> 心腔内エコーで、心室性不整脈の起源は左室の後上方突起と同定された（Figure 2h）。</li>
+  </ul>
+
+  <h3>経過</h3>
+  <ul>
+    <li>1年の追跡で再発なし。血清BNPは正常化した。</li>
+    <li>臨床経過が心筋症を示唆しなかったため、MRIは実施しなかった。</li>
+  </ul>
+</section>
+
+<section id="figures">
+  <h2>5. 図の確認（Figure 1〜2）</h2>
+  <p style="font-size:0.85rem; color:var(--muted);">※ 論文の図の画像は掲載せず、キャプションの記載内容のみをまとめた。</p>
+
+  <h3>Figure 1. 12誘導心電図</h3>
+  <ul>
+    <li>PVCは左脚ブロック型で左軸偏位。矢頭はV1の多形性QRSを示す。設定は 5.00 mm/mV、25.0 mm/s。</li>
+  </ul>
+
+  <h3>Figure 2（a–h）. CARTO UNIVU画像・心内電位・心腔内エコー</h3>
+  <ul>
+    <li><strong>a–f:</strong> 右室造影（a, b）、左室造影（c, d）、冠静脈造影を統合したCARTO UNIVU画像。右前斜位30°と左前斜位60°。点は解剖学的指標と通電部位を示す。黄色の点はHis束、緑の点は三尖弁輪、淡緑は冠静脈洞入口部。</li>
+    <li>水色の点は三尖弁下の右室、紫の点は左室心内膜（いずれも通電は無効）。橙の点は一過性効果部位、赤の点は右房の成功部位。</li>
+    <li><strong>g:</strong> 体表心電図（II, V5）と心内電位（ABL）。成功部位は最早期のrapid bipolar（ABL bi）deflectionを示すが、最大unipolar −dV/dt（ABL uni）は示さない。</li>
+    <li><strong>h:</strong> 心腔内エコー像。成功部位（赤点）は、いわゆる「LVの後上方突起」の解剖学的部位と一致。</li>
+  </ul>
+</section>
+
+<section id="discussion">
+  <h2>6. 考察（Discussion）</h2>
+
+  <h3>① 小児で初めての報告と、右房アプローチの解剖学的根拠</h3>
+  <ul>
+    <li>小児の後上方突起起源PVCのアブレーション成功としては、初めての報告である。</li>
+    <li>左室基部の下中隔側にあたる後上方突起は、三尖弁輪の平面が僧帽弁輪の平面よりやや心尖部側にずれているため、右房に近接する。</li>
+    <li>Santangeliらは、後上方突起起源のPVCの成人5例を報告している。これらでは左室と冠静脈系のマッピング・アブレーションにもかかわらずPVCが持続し、最終的に右房からの通電で成功した（文献2）。</li>
+  </ul>
+
+  <h3>② 心電図の特徴</h3>
+  <ul>
+    <li>後上方突起起源の心室性不整脈の典型的な体表心電図は、右脚ブロック型のconcordant pattern、またはV2までに早期移行するLBBB型で、I誘導は単相性R波、II誘導のR波がIII誘導より高い（文献2）。</li>
+    <li>12誘導で左上方軸を示す心室性不整脈は後上方突起起源と考えるべきで、本例の結果もこれと一致した（文献3）。</li>
+  </ul>
+
+  <h3>③ 壁内（intramural）起源の可能性</h3>
+  <ul>
+    <li>後上方突起起源の心室性不整脈は壁内に生じうる。近年、複数のbreakout部位や低振幅電位といった壁内の心室性不整脈の特徴が報告されている。</li>
+    <li>Higuchiらは、成功部位でQRSから遅れる最大unipolar −dV/dTが壁内の心室性不整脈の特徴と報告した（文献4）。本例の12誘導心電図の多形性と、QRSから遅れる最大unipolar −dV/dTから、本例も壁内のPVCと考えられた。</li>
+  </ul>
+
+  <h3>④ 房室ブロックへの注意</h3>
+  <ul>
+    <li>房室結節動脈と中隔動脈は、後上方突起の領域に近接している。そのためアブレーション中は房室ブロックの監視が必要で、心房ペーシングによるA–His間隔の監視が予防に有用な可能性がある（文献5）。</li>
+  </ul>
+
+  <h3>結論</h3>
+  <ul>
+    <li>小児で、左脚ブロック型・左軸偏位を示すPVCは後上方突起起源の可能性があり、右房への通電で成功しうる。</li>
+  </ul>
+</section>
+
+<section id="limitations">
+  <h2>7. 限界（著者の記載）</h2>
+  <p>「限界（Limitations）」として独立した節・記述は論文中に記載なし。症例の評価に関わる記述として、本文中に次の2点がある。</p>
+  <ul>
+    <li>頻発するPVCのため、心サイズと機能の評価は困難であった。</li>
+    <li>臨床経過が心筋症を示唆しなかったため、MRIは実施しなかった。</li>
+  </ul>
+</section>
+
+<section id="audit">
+  <h2>8. 精読上の細部確認</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDFで確認できた記載の不整合（引用・参照時の注意点）：</p>
+    <ul style="margin-bottom:0">
+      <li><strong>Figure 2 キャプションの図の記号:</strong> キャプション冒頭に「coronary venogram (e, h)」とあるが、同じキャプションの末尾で h は心腔内エコー像、本文では冠静脈洞造影を含む画像は Fig. 2a–f とされている。「(e, h)」は「(e, f)」の誤記の可能性がある（PDFの記載のみからは断定できない）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>9. 引用文献一覧（全5編）</h2>
+  <ol class="ref-list">
+    <li>Cronin EM, Bogun FM, Maury P, et al. 2019 HRS/EHRA/APHRS/LAHRS expert consensus statement on catheter ablation of ventricular arrhythmias. <em>Europace</em>. 2019; 21: 1143–1144.</li>
+    <li>Santangeli P, Hutchinson MD, Supple GE, et al. Right atrial approach for ablation of ventricular arrhythmias arising from the left posterior-superior process of the left ventricle. <em>Circ Arrhythm Electrophysiol</em>. 2016; 9: e004048.</li>
+    <li>Larsen TR, Shepard RK, Koneru JN, et al. Electrocardiographic characteristics and ablation of ventricular arrhythmias originating from the basal inferoseptal area. <em>Europace</em>. 2021; 23: 1970–1979.</li>
+    <li>Higuchi K, Yavin HD, Sroubek J, et al. How to use bipolar and unipolar electrograms for selecting successful ablation sites of ventricular premature contractions. <em>Heart Rhythm</em>. 2022; 19: 1067–1073.</li>
+    <li>Masunaga N, Matsunaga-Lee Y, Matsumoto S, Tachibana K, Takano Y. The utility of atrial overdrive pacing during catheter ablation of premature ventricular contractions originating from the posterior-superior process of the left ventricle. <em>J Cardiol Cases</em>. 2018; 18: 128–131.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

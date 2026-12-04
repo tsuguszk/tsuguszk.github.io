@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kato Y et al., Heart Rhythm (2020) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Heart Rhythm &middot; 単施設後方視研究 &middot; 2020</div>
+  <h1>小児と先天性心疾患患者のカテーテルアブレーション：国内の多数例施設における1021件の検討</h1>
+  <p class="title-en">Catheter ablation in children and patients with congenital heart disease: Review of 1021 procedures at a high-volume single center in Japan</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Yuko Kato, Tsugutoshi Suzuki, Yoko Yoshida, Noriyasu Ozaki, Shintaro Kishimoto, Hisaaki Aoki, Shuichiro Yoshida, Shigeo Watanabe, Yoshihide Nakamura</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科</span>
+    <span><strong>掲載:</strong> Heart Rhythm 2020;17(1):49&ndash;55</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1016/j.hrthm.2019.08.013" target="_blank" rel="noopener">10.1016/j.hrthm.2019.08.013</a></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景・目的</a></li>
+    <li><a href="#methods">4. 対象と方法</a></li>
+    <li><a href="#results">5. 結果</a></li>
+    <li><a href="#discussion">6. 考察</a></li>
+    <li><a href="#limitations">7. 限界</a></li>
+    <li><a href="#audit">8. 精読上の細部確認</a></li>
+    <li><a href="#refs">9. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本研究の核心）</strong><br>
+    2006年6月〜2018年5月に単施設（大阪市立総合医療センター）で行った、小児（18歳未満）と全年齢の先天性心疾患（CHD）患者のカテーテルアブレーション<strong>1021件（877人）</strong>の後方視的検討。全体の<strong>成功率は 93.5%、再発率は 17.3%</strong>、死亡はなく、重篤な合併症は5人であった。
+    最多の対象は WPW パターン（287人、32.7%）で、無症候性 WPW 55人のうち <strong>40人（72.7%）に逆行性の副伝導路伝導</strong>があった。<strong>小体重（&lt;15 kg）の患者と CHD 患者では成功率が低く、再発率が高かった</strong>。著者らは、アブレーションは小児・CHD 患者で安全かつ有効であり、合併症のリスクは過去の報告と同程度と結論している。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">対象（単施設・後方視）</div>
+      <div class="kpi-value">1021件 / 877人</div>
+      <div class="kpi-sub">2006年6月〜2018年5月<br>年齢中央値 12.5歳（2か月〜67歳）・CHD 152人</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">全手技の成功率 / 再発率</div>
+      <div class="kpi-value">93.5% / 17.3%</div>
+      <div class="kpi-sub">成功 955/1021件、うち再発 165件<br>初回手技の成功 823/877人（93.8%）</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">成功率：&lt;15 kg vs それ以上</div>
+      <div class="kpi-value">85.6% vs 94.3%</div>
+      <div class="kpi-sub">再発 29.2% vs 16.1%（いずれも P &lt;.01）<br>104件 vs 917件</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">成功率：CHD あり vs なし</div>
+      <div class="kpi-value">85.1% vs 95.3%</div>
+      <div class="kpi-sub">再発 24.2% vs 15.9%（P &lt;.01 / P = .011）<br>189件 vs 832件</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">WPW パターン（最多の対象）</div>
+      <div class="kpi-value">287人（32.7%）</div>
+      <div class="kpi-sub">無症候性 55人（19.2%）：逆行性伝導 40/55（72.7%）<br>無症候性は56件すべて成功、再発 3/56（5.4%）</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">死亡 / 重篤な合併症</div>
+      <div class="kpi-value">死亡 0 / 5人</div>
+      <div class="kpi-sub">冠動脈狭窄、完全房室ブロック、気管狭窄、心タンポナーデ、大腿の動静脈瘻→仮性動脈瘤</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%"><strong>タイトル（英語）</strong></th><td style="text-align:left">Catheter ablation in children and patients with congenital heart disease: Review of 1021 procedures at a high-volume single center in Japan</td></tr>
+      <tr><th style="width:24%"><strong>タイトル（日本語訳）</strong></th><td style="text-align:left">小児と先天性心疾患患者のカテーテルアブレーション：国内の多数例施設における1021件の検討</td></tr>
+      <tr><th style="width:24%"><strong>論文の種類</strong></th><td style="text-align:left">単施設・後方視的研究（原著）</td></tr>
+      <tr><th style="width:24%"><strong>著者（全名）</strong></th><td style="text-align:left">Yuko Kato, Tsugutoshi Suzuki, Yoko Yoshida, Noriyasu Ozaki, Shintaro Kishimoto, Hisaaki Aoki, Shuichiro Yoshida, Shigeo Watanabe, Yoshihide Nakamura</td></tr>
+      <tr><th style="width:24%"><strong>所属施設</strong></th><td style="text-align:left">Department of Pediatric Electrophysiology, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 小児不整脈科）。著者ごとの所属の区別はPDFに記載なし。</td></tr>
+      <tr><th style="width:24%"><strong>掲載誌・年</strong></th><td style="text-align:left"><em>Heart Rhythm</em>, 2020;17(1):49&ndash;55（Vol 17, No 1, January 2020。&copy; 2019 Heart Rhythm Society）</td></tr>
+      <tr><th style="width:24%"><strong>DOI</strong></th><td style="text-align:left"><a href="https://doi.org/10.1016/j.hrthm.2019.08.013" target="_blank" rel="noopener">10.1016/j.hrthm.2019.08.013</a></td></tr>
+      <tr><th style="width:24%"><strong>PMID</strong></th><td style="text-align:left">31415819（papers.html の記載。PDF中には記載なし）</td></tr>
+      <tr><th style="width:24%"><strong>キーワード</strong></th><td style="text-align:left">Ablation; Adult congenital heart disease; Asymptomatic Wolff-Parkinson-White syndrome; Children; Cryoablation</td></tr>
+      <tr><th style="width:24%"><strong>利益相反・助成</strong></th><td style="text-align:left">Funding: 公的・商業・非営利のいずれの助成機関からも特定の助成なし / 利益相反（COI）の記載: PDFから読み取れず</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景と目的（Introduction）</h2>
+  <p>小児頻拍に対するカテーテルアブレーションは広く行われ、報告も多いが、<strong>1000件を超える単施設の研究は報告されていない</strong>。</p>
+  <p>日本では、小学1年・中学1年・高校1年の児童生徒全員に学校心電図検診が義務づけられている。そのため、無症候性の WPW パターンや心室期外収縮（PVC）の検出率が他国より高い。たとえば2016年に東京で約9万人が心臓検診を受け、WPW が 95人（0.11%）、PVC が 366人（0.42%）で検出された（Ref 3）。本研究はこの特有の集団を含めて、<strong>当センターで行った小児および成人 CHD 患者のカテーテルアブレーションについて、不整脈基質のパターン、成功率・再発率、合併症を後方視的に検討</strong>した。</p>
+</section>
+
+<section id="methods">
+  <h2>4. 対象と方法（Methods）</h2>
+
+  <h3>対象とデータ</h3>
+  <ul>
+    <li><strong>デザイン:</strong> 後方視的・単施設。2006年6月〜2018年5月に行われた、18歳未満の全患者と全年齢の CHD 患者の全アブレーション手技を、院内の患者データベースから抽出。施設の倫理審査委員会（IRB）の承認を得ている。</li>
+    <li><strong>マッピング・器具:</strong> 3次元マッピングは CARTO（Biosense Webster）または EnSite（St. Jude Medical）。高周波通電では、CHD 修復後の心房内リエントリー頻拍（IART）にはイリゲーションチップカテーテル、その他すべてで非イリゲーションチップカテーテルを使用。ロングシースは AVNRT の全例と右側・中隔の副伝導路の多くに使用。ステアラブルシースは AF の全患者と、IART を伴う成人 CHD の一部で使用。</li>
+  </ul>
+
+  <h3>アブレーションの適応</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">対象</th>
+        <th style="width:74%">適応</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>AVRT・AVNRT</td><td style="text-align:left">記録された上室頻拍（SVT）、または安静時の有意な動悸、または安静時の高心拍数（&gt;150 bpm）の記録。</td></tr>
+      <tr><td>WPW（AVRT の記録なし）</td><td style="text-align:left">症状（動悸、胸痛、前失神、dyssynchrony）がある場合に適応。間欠性 WPW では、逆行性伝導をもつ副伝導路がなく順行性伝導が消失していると焼灼できない可能性を説明し、本人・家族の希望で施行。無症候性 WPW では、将来の AVRT 発症の可能性、AF が心室に急速伝導することによる突然死のリスク、手技の合併症のリスクの説明を受けたうえで、本人と保護者が同意した場合に施行。</td></tr>
+      <tr><td>PVC</td><td style="text-align:left">心機能の低下（EF &lt;50%、またはBNP &ge;50 pg/mL）で推奨。PVC 負荷が &ge;20% では、PVC が自然に減りうること、高い PVC 負荷が続くと稀に心機能が低下しうることを説明し、本人・家族が希望すれば施行。</td></tr>
+      <tr><td>その他の基質・小体重（&lt;15 kg）</td><td style="text-align:left">抗不整脈薬で頻拍が十分にコントロールされない場合に考慮。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>成功・再発の定義と統計</h3>
+  <ul>
+    <li><strong>成功:</strong> 基質が消失し、手技の最後に不整脈が誘発されないこと。</li>
+    <li><strong>再発:</strong> 記録された SVT、デルタ波の再出現、PVC 負荷 &gt;1%、持続性心室頻拍（VT）、または非持続性 VT（NSVT）。AF と IART では、予防的な抗不整脈薬を内服していても AF・IART が検出されなければ再発なしとした。AF の再発は、Holter 記録で30秒を超えて続く AF と定義。</li>
+    <li><strong>統計:</strong> &chi;<sup>2</sup> 検定、Fisher の正確検定、または Student の t 検定（JMP）。P &lt;.05 を有意とした。</li>
+  </ul>
+</section>
+
+<section id="results">
+  <h2>5. 結果（Results）</h2>
+
+  <h3>患者背景</h3>
+  <ul>
+    <li>877人（1021件）。年齢中央値 12.5歳（2か月〜67歳）、1歳未満が14人（Figure 1A）。</li>
+    <li>男性 492人（56.1%）、CHD 152人（17.3%）、成人 CHD 66人（7.5%）。18歳を超える患者はすべて CHD。</li>
+    <li>体重中央値 37.2 kg（3.6&ndash;95.6 kg）、&lt;15 kg が 90人（10.3%）（Figure 1B）。追跡期間の中央値は 6.0年（1か月〜11.9年）。</li>
+    <li>最も多い診断は WPW（287人）（Table 1、Figure 2）。</li>
+  </ul>
+
+  <h3>手技全体の成績</h3>
+  <ul>
+    <li>12年間に877人へ1021件を実施。電気生理検査中にアブレーションの高リスクと判断された患者はおらず、全員が予定の手技を受けた。</li>
+    <li>1021件中 <strong>955件（93.5%）が成功</strong>、そのうち165件（17.3%）が再発（Table 2）。</li>
+    <li>877人のうち823人（93.8%）が初回手技で成功し、そのうち125人（15.1%）が再発。2回目の手技が95人、3回目が20人、4回目が3人。最終的に<strong>750/877人（85.5%）</strong>で成功。</li>
+    <li>3回の手技を要した患者は、IART 6人（成人 CHD 4人を含む）、心房頻拍（AT）4人、持続性 VT 3人、多発副伝導路 3人。4回を要した3人は、IART の34歳、多発 AT の14歳、cc-TGA に AVNRT を合併した39歳。</li>
+    <li><strong>エネルギー源:</strong> 高周波 981件（96.1%）、冷凍凝固 35件（3.4%）、両方 5件（0.5%）。冷凍凝固の内訳は、副伝導路 10件、AVNRT 27件、持続性 VT 1件、房室結節近傍の AT 2件。</li>
+    <li><strong>麻酔:</strong> 2010年までは鎮静下（223件）、以降は全身麻酔下（798件。副伝導路はプロポフォール、その他はプロポフォールまたはデスフルラン）。</li>
+    <li><strong>透視時間:</strong> 副伝導路の全患者で中央値 22.2分（0.0&ndash;130.7分）。12年間で 25.5分から 10.7分へ短縮（Table 4B）。</li>
+  </ul>
+
+  <h3>診断別の患者数（Table 1）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:32%">診断</th>
+        <th style="width:10%">総数</th>
+        <th style="width:14%">年齢 &lt;1歳</th>
+        <th style="width:14%">体重 &lt;15 kg</th>
+        <th style="width:16%">CHD 例数（%）</th>
+        <th style="width:14%">成人 CHD（&ge;18歳）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>全患者</td><td>877</td><td>14</td><td>90</td><td>152 (17)</td><td>66</td></tr>
+      <tr><td>副伝導路（AP）あり</td><td>379</td><td>7</td><td>35</td><td>19 (5)</td><td>3</td></tr>
+      <tr><td>&emsp;顕性 WPW（persistent）</td><td>222</td><td>3</td><td>14</td><td>9 (4)</td><td>1</td></tr>
+      <tr><td>&emsp;間欠性 WPW</td><td>65</td><td>0</td><td>8</td><td>3 (5)</td><td>1</td></tr>
+      <tr><td>&emsp;AVRT・潜在性 AP</td><td>92</td><td>4</td><td>13</td><td>7 (8)</td><td>1</td></tr>
+      <tr><td>AVNRT</td><td>159</td><td>0</td><td>8</td><td>21 (13)</td><td>9</td></tr>
+      <tr><td>&emsp;通常型</td><td>100</td><td>0</td><td>3</td><td>8 (8)</td><td>4</td></tr>
+      <tr><td>&emsp;非通常型</td><td>59</td><td>0</td><td>5</td><td>13 (22)</td><td>5</td></tr>
+      <tr><td>心室性不整脈</td><td>198</td><td>3</td><td>11</td><td>18 (9)</td><td>7</td></tr>
+      <tr><td>&emsp;PVC</td><td>64</td><td>0</td><td>0</td><td>2 (3)</td><td>1</td></tr>
+      <tr><td>&emsp;NSVT</td><td>64</td><td>0</td><td>2</td><td>3 (5)</td><td>1</td></tr>
+      <tr><td>&emsp;持続性 VT</td><td>70</td><td>3</td><td>9</td><td>13 (19)</td><td>5</td></tr>
+      <tr><td>IART</td><td>85</td><td>1</td><td>14</td><td>65 (76)</td><td>39</td></tr>
+      <tr><td>AT</td><td>71</td><td>2</td><td>9</td><td>25 (35)</td><td>17</td></tr>
+      <tr><td>双子房室結節（Twin AVNs）</td><td>17</td><td>1</td><td>12</td><td>17 (100)</td><td>2</td></tr>
+      <tr><td>AF</td><td>8</td><td>0</td><td>0</td><td>5 (63)</td><td>4</td></tr>
+      <tr><td>JET</td><td>6</td><td>1</td><td>4</td><td>4 (67)</td><td>0</td></tr>
+      <tr><td>Mahaim 線維</td><td>3</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">値は例数または例数（%）。原表の注記は、略語の説明（AP: accessory pathway、AVN: atrioventricular node、IART: intra-atrial reentrant tachycardia、JET: junctional ectopic tachycardia など）。</p>
+
+  <h3>手技別の成功率・再発率（Table 2）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:40%">区分</th>
+        <th style="width:16%">手技数</th>
+        <th style="width:22%">成功 n (%)</th>
+        <th style="width:22%">再発 n (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>全手技</td><td>1021</td><td>955 (93.5)</td><td>165 (17.3)</td></tr>
+      <tr><td>副伝導路（AP）</td><td>412</td><td>404 (98.0)</td><td>48 (11.9)</td></tr>
+      <tr><td>&emsp;顕性 WPW</td><td>240</td><td>236 (98.3)</td><td>23 (9.8)</td></tr>
+      <tr><td>&emsp;間欠性 WPW</td><td>71</td><td>71 (100)</td><td>11 (15.5)</td></tr>
+      <tr><td>&emsp;AVRT・潜在性 AP</td><td>101</td><td>97 (96.0)</td><td>14 (14.4)</td></tr>
+      <tr><td>AVNRT</td><td>182</td><td>175 (96.2)</td><td>22 (12.6)</td></tr>
+      <tr><td>&emsp;通常型</td><td>116</td><td>114 (98.3)</td><td>12 (10.5)</td></tr>
+      <tr><td>&emsp;非通常型</td><td>66</td><td>61 (92.4)</td><td>10 (16.4)</td></tr>
+      <tr><td>心室性不整脈</td><td>233</td><td>201 (86.3)</td><td>41 (20.4)</td></tr>
+      <tr><td>&emsp;PVC</td><td>73</td><td>64 (87.6)</td><td>10 (15.6)</td></tr>
+      <tr><td>&emsp;NSVT</td><td>72</td><td>55 (76.4)</td><td>13 (23.6)</td></tr>
+      <tr><td>&emsp;持続性 VT</td><td>88</td><td>82 (93.2)</td><td>18 (22.0)</td></tr>
+      <tr><td>IART</td><td>107</td><td>97 (90.7)</td><td>19 (19.6)</td></tr>
+      <tr><td>AT</td><td>99</td><td>82 (82.8)</td><td>28 (34.1)</td></tr>
+      <tr><td>Twin AVNs</td><td>23</td><td>18 (78.3)</td><td>6 (33.3)</td></tr>
+      <tr><td>AF</td><td>10</td><td>7 (70.0)</td><td>2 (28.6)</td></tr>
+      <tr><td>JET</td><td>7</td><td>4 (57.1)</td><td>0 (0)</td></tr>
+      <tr><td>Mahaim 線維</td><td>3</td><td>3 (100)</td><td>1 (33.3)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">再発の割合は、各区分で成功した手技数に対するもの（例: 全手技 165/955）。</p>
+
+  <h3>房室副伝導路（AP）</h3>
+  <ul>
+    <li>AP を有した患者は379人（顕性 WPW 222、間欠性 WPW 65、AVRT・潜在性 AP 92）。WPW 287人のアブレーション適応は、心電図で確認された AVRT 90人、動悸 104人、無症候性 55人（19.2%）（Table 3A）。</li>
+    <li>WPW の11人は多発 AP（左右 7人、左と中隔 2人、右と中隔 2人）。AVRT・潜在性 AP の2人は、左と中隔、右と中隔にそれぞれ AP を有した。永続性接合部回帰性頻拍（PJRT：潜在性の slow AP による AVRT）が8人（左 2、右 4、中隔 2）。</li>
+    <li>CHD 患者の AP は19本（WPW 12、潜在性 7）。8人が Ebstein 奇形、3人が cc-TGA。冷凍凝固は右前壁の AP 3本と中隔の AP 7本に実施した。</li>
+    <li>AP 379人・412件の成功率は 98.0%、再発率は 11.9%。成功率はどの部位でも同様だったが、<strong>再発率は右側（16.8%）と中隔（17.3%）で左側（7.5%）より有意に高かった（P = .012）</strong>（Table 4A）。</li>
+    <li>AP に対する冷凍凝固はすべて成功し、再発はなかった。成績は経年的に改善し、術者の経験によるものと考えられている（Table 4B）。</li>
+    <li><strong>無症候性 WPW:</strong> 55人・56件はすべて成功、再発率 5.4%（3/56）。逆行性伝導は 40/55人（72.7%）に認めた（Table 3C）。</li>
+    <li>isoproterenol なしでの AP 有効不応期（APERP）&le;250 ms は、顕性 WPW の 6%、間欠性 WPW の 5%。isoproterenol 試験は WPW の25%（71/287）で実施した（Table 3C）。</li>
+  </ul>
+
+  <p><strong>Table 3A　WPW 患者のアブレーション適応（例数（%））</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>患者数</th>
+        <th>AVRT</th>
+        <th>動悸</th>
+        <th>失神・前失神</th>
+        <th>胸痛</th>
+        <th>Dyssynchrony</th>
+        <th>その他</th>
+        <th>無症候性</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>顕性 WPW</td><td>222</td><td>60 (27)</td><td>84 (38)</td><td>5 (2)</td><td>13 (6)</td><td>8 (4)</td><td>3 (1)</td><td>49 (22)</td></tr>
+      <tr><td>間欠性 WPW</td><td>65</td><td>30 (46)</td><td>20 (31)</td><td>4 (6)</td><td>2 (3)</td><td>2 (3)</td><td>1 (2)</td><td>6 (9)</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Table 3B　AP の局在（例数（%））</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>左</th>
+        <th>右</th>
+        <th>中隔</th>
+        <th>多発</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>WPW</td><td>141 (47)</td><td>99 (33)</td><td>58 (20)</td><td>11 (4)</td></tr>
+      <tr><td>AVRT・潜在性 AP</td><td>61 (65)</td><td>13 (14)</td><td>20 (21)</td><td>2 (2)</td></tr>
+      <tr><td>合計</td><td>202 (51)</td><td>112 (29)</td><td>78 (20)</td><td>13 (3)</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Table 3C　AP の電気生理学的特徴</strong>（APERP: 副伝導路の有効不応期）</p>
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>逆行性伝導あり<br>n/N（%）</th>
+        <th>isoproterenol なし<br>APERP 中央値 (ms)</th>
+        <th>範囲 (ms)</th>
+        <th>APERP &le;250 ms<br>n/N（%）</th>
+        <th>isoproterenol あり (n = 71 [25%])<br>APERP 中央値 (ms)</th>
+        <th>範囲 (ms)</th>
+        <th>APERP &le;250 ms<br>n/N（%）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>全 WPW</td><td>237/287 (82.6)</td><td>310</td><td>190&ndash;810</td><td>16/260 (6.2)</td><td>230</td><td>160&ndash;440</td><td>58/71 (81.7)</td></tr>
+      <tr><td>&emsp;顕性</td><td>181/222 (81.5)</td><td>310</td><td>190&ndash;810</td><td>14/222 (6.3)</td><td>230</td><td>160&ndash;240</td><td>55/63 (87.3)</td></tr>
+      <tr><td>&emsp;間欠性</td><td>56/65 (86.2)</td><td>340</td><td>210&ndash;480</td><td>2/38 (5.3)</td><td>255</td><td>220&ndash;280</td><td>4/8 (50.0)</td></tr>
+      <tr><td>無症候性 WPW</td><td>40/55 (72.7)</td><td>315</td><td>220&ndash;480</td><td>2/54 (3.7)</td><td>220</td><td>170&ndash;260</td><td>15/17 (88.2)</td></tr>
+      <tr><td>&emsp;顕性</td><td>36/49 (73.5)</td><td>310</td><td>220&ndash;360</td><td>2/49 (4.1)</td><td>220</td><td>170&ndash;260</td><td>15/16 (93.8)</td></tr>
+      <tr><td>&emsp;間欠性</td><td>4/6 (66.7)</td><td>350</td><td>340&ndash;480</td><td>0/5 (0)</td><td>260</td><td>N/A*</td><td>0/1 (0)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">*この区分には1人しかいない。</p>
+
+  <p><strong>Table 4A　AP の局在別の成功率・再発率</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>手技数</th>
+        <th>成功 n (%)</th>
+        <th>再発 n (%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>全体</td><td>412</td><td>404 (98.0)</td><td>48 (11.9)</td></tr>
+      <tr><td>左</td><td>217</td><td>214 (98.6)</td><td>16 (7.5)</td></tr>
+      <tr><td>右</td><td>127</td><td>125 (98.4)</td><td>21 (16.8)</td></tr>
+      <tr><td>中隔</td><td>85</td><td>81 (95.3)</td><td>14 (17.3)</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">成功の比較は P = .3、再発の比較は P = .012。</p>
+
+  <p><strong>Table 4B　12年間の透視時間・成功率・再発率の推移（AP）</strong></p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%"></th>
+        <th style="width:22%">2006&ndash;2010</th>
+        <th style="width:22%">2011&ndash;2014</th>
+        <th style="width:22%">2015&ndash;2018</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>全体（手技数）</td><td>140</td><td>154</td><td>118</td></tr>
+      <tr><td>透視時間 中央値（範囲）(分)</td><td>25.5 (5.8&ndash;130.7)</td><td>24.8 (6.7&ndash;66.1)</td><td>10.7 (0.0&ndash;65.1)</td></tr>
+      <tr><td>成功 n (%)</td><td>134 (95.7)</td><td>153 (99.4)</td><td>117 (99.1)</td></tr>
+      <tr><td>再発 n (%)</td><td>20 (14.9)</td><td>20 (13.1)</td><td>8 (6.9)</td></tr>
+      <tr><td>左（手技数）</td><td>80</td><td>83</td><td>54</td></tr>
+      <tr><td>&emsp;成功</td><td>78 (97.5)</td><td>82 (98.8)</td><td>54 (100)</td></tr>
+      <tr><td>&emsp;再発</td><td>6 (7.7)</td><td>8 (9.8)</td><td>2 (3.8)</td></tr>
+      <tr><td>右（手技数）</td><td>38</td><td>53</td><td>36</td></tr>
+      <tr><td>&emsp;成功</td><td>36 (94.7)</td><td>53 (100)</td><td>36 (100)</td></tr>
+      <tr><td>&emsp;再発</td><td>10 (27.8)</td><td>8 (15.1)</td><td>3 (8.3)</td></tr>
+      <tr><td>中隔（手技数）</td><td>30</td><td>26</td><td>29</td></tr>
+      <tr><td>&emsp;成功</td><td>27 (89.7)</td><td>26 (100)</td><td>28 (96.6)</td></tr>
+      <tr><td>&emsp;再発</td><td>5 (18.5)</td><td>6 (23.1)</td><td>3 (10.7)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>AVNRT</h3>
+  <p>AVNRT は159人（通常型 slow-fast 100人、非通常型 59人）。非通常型は fast-slow、slow-slow、その他の分類不能型を含む。CHD 患者の AVNRT は21人（13.2%）。冷凍凝固は通常型 20件・非通常型 7件に実施し、27件中3件（cc-TGA の2人を含む）で不成功であった。AVNRT の成功率は 96.2%、再発率は 12.6%（Table 2）。</p>
+
+  <h3>心室性不整脈（VA）</h3>
+  <p>VA の起源は Table 5 のとおり。PVC と NSVT は右室流出路起源が最も多く、持続性 VT は左脚後枝起源が多かった。PVC 64人のうち11人は EF &lt;50% または BNP &ge;50 pg/mL で、これらの患者の PVC 頻度の中央値は 41.5%（範囲は原文で「23.0%&ndash;8.6%」と記載。第8節参照）。VA の成功率は 86.3%（201/233）、再発率は 20.4%（41/201）（Table 2）。</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:40%">起源</th>
+        <th style="width:20%">PVC</th>
+        <th style="width:20%">NSVT</th>
+        <th style="width:20%">持続性 VT</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>全体（人）</td><td>64</td><td>64</td><td>70</td></tr>
+      <tr><td>右室</td><td>56</td><td>49</td><td>32</td></tr>
+      <tr><td>&emsp;流出路</td><td>42</td><td>40</td><td>22</td></tr>
+      <tr><td>&emsp;心尖部</td><td>0</td><td>1</td><td>5</td></tr>
+      <tr><td>&emsp;流入部・三尖弁輪</td><td>14</td><td>8</td><td>5</td></tr>
+      <tr><td>左室</td><td>8</td><td>15</td><td>38</td></tr>
+      <tr><td>&emsp;流出路</td><td>3</td><td>9</td><td>2</td></tr>
+      <tr><td>&emsp;左脚後枝</td><td>2</td><td>3</td><td>26</td></tr>
+      <tr><td>&emsp;左脚前枝</td><td>0</td><td>1</td><td>6</td></tr>
+      <tr><td>&emsp;僧帽弁輪</td><td>0</td><td>2</td><td>1</td></tr>
+      <tr><td>その他</td><td>3</td><td>0</td><td>3</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">Table 5：心室性不整脈の起源。</p>
+
+  <h3>心房細動（AF）</h3>
+  <ul>
+    <li>AF 8人に10件のアブレーション（年齢中央値 17歳、10&ndash;47歳）。全員が抗不整脈薬抵抗性。CHD のない3人は10歳、13歳、16歳。CHD 5人（成人 4人、年齢中央値 21歳、13&ndash;47歳）。ファロー四徴症術後の47歳は長期持続性 AF、他の7人は発作性 AF。</li>
+    <li>CHD のない小児3人全員で肺静脈隔離（PVI）に成功したが、1人が再発して2回目を実施。この患者は再度再発したが、ビソプロロール内服で AF が良好にコントロールされたため3回目は行わなかった。</li>
+    <li>CHD 5人全員に PVI を実施。2人は右房の complex fractionated atrial electrogram（CFAE）の追加焼灼を要したが AF は停止せず、アミオダロンを内服中。うち1人は両心房にわたる広範な瘢痕・低電位領域・分裂電位があり、再発予防にアミオダロンを内服。先天性僧帽弁逆流の1人は PVI 後に再発したが、ピルジカイニド内服に反応した。AF アブレーションに関連する合併症はなかった。残りの3人は PVI に成功し AF は誘発不能となった。</li>
+  </ul>
+
+  <h3>双子房室結節（Twin AVNs）に関わる頻拍</h3>
+  <p>17人（年齢中央値 2.1歳［10か月〜31歳］、体重中央値 11.2 kg［7.1&ndash;34.8 kg］）。16人が右側相同、1人が cc-TGA。Fontan 手術前の施行が15人、Fontan 術後の fenestration 経由が2人。心電図上、前方の房室結節（AVN）が優位が9人、後方が優位が8人。焼灼は前方 AVN 6人、後方 AVN 11人。成功率 78.3%、再発率 33.3%（Table 2）。</p>
+
+  <h3>小体重（&lt;15 kg）患者と先天性心疾患（Table 6）</h3>
+  <ul>
+    <li><strong>小体重:</strong> 体重 &lt;15 kg の90人に104件。45.6% が CHD を有する。全員が抗不整脈治療を受けていたが、頻拍の制御のためアブレーションが必要だった。成功率は有意に低く（85.6% vs 94.3%）、再発率は有意に高かった（29.2% vs 16.1%）（P &lt;.01）。</li>
+    <li><strong>CHD:</strong> 152人に189件（ファロー四徴症 23、右側相同 18、d-TGA 16、cc-TGA 11）。CHD 患者は成功率が有意に低く（85.1%）、再発率が有意に高かった（24.2%）。</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%"></th>
+        <th style="width:12%">手技数</th>
+        <th style="width:16%">成功 n (%)</th>
+        <th style="width:16%">再発 n (%)</th>
+        <th style="width:18%">合併症（Table 6の列）</th>
+        <th style="width:22%">検定</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>体重 &lt;15 kg</td><td>104</td><td>89 (85.6)</td><td>26 (29.2)</td><td>1</td><td>成功 P &lt;.01 / 再発 P &lt;.01</td></tr>
+      <tr><td>体重 &ge;15 kg</td><td>917</td><td>865 (94.3)</td><td>139 (16.1)</td><td>3</td><td></td></tr>
+      <tr><td>CHD あり</td><td>189</td><td>161 (85.1)</td><td>39 (24.2)</td><td>2</td><td>成功 P &lt;.01 / 再発 P = .011</td></tr>
+      <tr><td>CHD なし</td><td>832</td><td>793 (95.3)</td><td>126 (15.9)</td><td>2</td><td></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">Table 6：体重および CHD の有無による成功率・再発率の比較。</p>
+
+  <h3>合併症</h3>
+  <p>手技による死亡はなかった。<strong>重篤な合併症は5人</strong>。いずれも神経学的後遺症を残さなかった。</p>
+  <ol>
+    <li>3歳・13 kg・薬剤抵抗性・CHD なし。左側 AP のアブレーション翌日に、心エコーで心筋虚血を示唆する所見、V1&ndash;V4 の 0.1 mV の ST 低下（2日で正常化）。無症状。左室側壁から下壁の壁運動低下、一過性の心嚢液貯留、一過性の僧帽弁逆流を認め、β遮断薬と ACE 阻害薬で保存的に治療。1年後の冠動脈造影・心筋シンチで冠動脈狭窄（閉塞はなし）と焼灼部位の冠血流低下を認めたが、心エコーでは壁運動が改善し dyskinetic な segment はなかった。3年後に心不全の徴候はないが、心不全薬は継続。</li>
+    <li>左脚前枝起源の VT。アブレーション中に完全房室ブロックとなり、1週間後にペースメーカ植込み。9年間の追跡中も完全房室ブロックが持続。</li>
+    <li>ファロー四徴症術後の AF。内頸静脈の穿刺時に内頸動脈を損傷。皮下血腫による気管狭窄のため4日間の気管挿管を要した。</li>
+    <li>d-TGA に対する Senning 手術後の IART。心房中隔経由でロングシースを右室へ進めた際にガイドワイヤが右室を穿孔し、心タンポナーデ。2回の開胸術で救命した。</li>
+    <li>大腿の動静脈瘻が仮性動脈瘤へ進展し、手術を要した。</li>
+  </ol>
+  <p>ほかに9人に大腿の動静脈瘻が生じたが軽微とされた（3人は短絡が小さく無治療、残り6人は自然閉鎖）。冷凍凝固を受けた40人のうち1人に永続的な1度房室ブロックが生じたが、高度房室ブロックは冷凍凝固では認めなかった。</p>
+
+  <h3>主要数値の再作図（本文・表の数値による）</h3>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">(a) 年齢分布（歳）別の患者数（Figure 1A）</div>
+      <svg viewBox="0 0 380 205" width="100%" aria-label="Age distribution of 877 patients">
+        <rect x="0" y="0" width="380" height="205" fill="transparent"/>
+        <g stroke="#d8cfc4" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="42" y1="142.0" x2="365" y2="142.0"/>
+          <line x1="42" y1="114.0" x2="365" y2="114.0"/>
+          <line x1="42" y1="86.0" x2="365" y2="86.0"/>
+          <line x1="42" y1="58.0" x2="365" y2="58.0"/>
+          <line x1="42" y1="30.0" x2="365" y2="30.0"/>
+        </g>
+        <line x1="42" y1="170" x2="365" y2="170" stroke="#8a8177" stroke-width="1.2"/>
+        <g fill="#6b645c" font-size="11" text-anchor="end">
+          <text x="36" y="174.0">0</text>
+          <text x="36" y="146.0">50</text>
+          <text x="36" y="118.0">100</text>
+          <text x="36" y="90.0">150</text>
+          <text x="36" y="62.0">200</text>
+          <text x="36" y="34.0">250</text>
+        </g>
+        <rect x="60" y="6" width="12" height="10" fill="#b5541a" rx="2"/>
+        <text x="77" y="15" font-size="11" fill="#6b645c">患者数</text>
+        <rect x="46.0" y="162.2" width="24.3" height="7.8" fill="#b5541a" rx="2"/>
+        <text x="58.1" y="159.2" font-size="9" fill="#6b645c" text-anchor="middle">14</text>
+        <text x="58.1" y="186" font-size="9" fill="#6b645c" text-anchor="middle">&lt;1</text>
+        <rect x="78.3" y="126.3" width="24.3" height="43.7" fill="#b5541a" rx="2"/>
+        <text x="90.4" y="123.3" font-size="9" fill="#6b645c" text-anchor="middle">78</text>
+        <text x="90.4" y="186" font-size="9" fill="#6b645c" text-anchor="middle">1&ndash;3</text>
+        <rect x="110.6" y="111.2" width="24.3" height="58.8" fill="#b5541a" rx="2"/>
+        <text x="122.8" y="108.2" font-size="9" fill="#6b645c" text-anchor="middle">105</text>
+        <text x="122.8" y="186" font-size="9" fill="#6b645c" text-anchor="middle">4&ndash;6</text>
+        <rect x="142.9" y="79.8" width="24.3" height="90.2" fill="#b5541a" rx="2"/>
+        <text x="155.0" y="76.8" font-size="9" fill="#6b645c" text-anchor="middle">161</text>
+        <text x="155.0" y="186" font-size="9" fill="#6b645c" text-anchor="middle">7&ndash;9</text>
+        <rect x="175.2" y="68.1" width="24.3" height="101.9" fill="#b5541a" rx="2"/>
+        <text x="187.3" y="65.1" font-size="9" fill="#6b645c" text-anchor="middle">182</text>
+        <text x="187.3" y="186" font-size="9" fill="#6b645c" text-anchor="middle">10&ndash;12</text>
+        <rect x="207.5" y="51.3" width="24.3" height="118.7" fill="#b5541a" rx="2"/>
+        <text x="219.6" y="48.3" font-size="9" fill="#6b645c" text-anchor="middle">212</text>
+        <text x="219.6" y="186" font-size="9" fill="#6b645c" text-anchor="middle">13&ndash;15</text>
+        <rect x="239.8" y="134.7" width="24.3" height="35.3" fill="#b5541a" rx="2"/>
+        <text x="251.9" y="131.7" font-size="9" fill="#6b645c" text-anchor="middle">63</text>
+        <text x="251.9" y="186" font-size="9" fill="#6b645c" text-anchor="middle">16&ndash;17</text>
+        <rect x="272.1" y="153.2" width="24.3" height="16.8" fill="#b5541a" rx="2"/>
+        <text x="284.2" y="150.2" font-size="9" fill="#6b645c" text-anchor="middle">30</text>
+        <text x="284.2" y="186" font-size="9" fill="#6b645c" text-anchor="middle">18&ndash;29</text>
+        <rect x="304.4" y="156.6" width="24.3" height="13.4" fill="#b5541a" rx="2"/>
+        <text x="316.5" y="153.6" font-size="9" fill="#6b645c" text-anchor="middle">24</text>
+        <text x="316.5" y="186" font-size="9" fill="#6b645c" text-anchor="middle">30&ndash;39</text>
+        <rect x="336.7" y="165.5" width="24.3" height="4.5" fill="#b5541a" rx="2"/>
+        <text x="348.8" y="162.5" font-size="9" fill="#6b645c" text-anchor="middle">8</text>
+        <text x="348.8" y="186" font-size="9" fill="#6b645c" text-anchor="middle">&ge;40</text>
+      </svg>
+      <div class="chart-caption">877人の年齢分布。図中の各棒の数値を転記（合計 877）。13&ndash;15歳が 212人で最多。</div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">(b) AP アブレーションの透視時間の推移（Table 4B）</div>
+      <svg viewBox="0 0 380 205" width="100%" aria-label="Median fluoroscopy time by period">
+        <rect x="0" y="0" width="380" height="205" fill="transparent"/>
+        <g stroke="#d8cfc4" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="42" y1="123.3" x2="365" y2="123.3"/>
+          <line x1="42" y1="76.7" x2="365" y2="76.7"/>
+          <line x1="42" y1="30.0" x2="365" y2="30.0"/>
+        </g>
+        <line x1="42" y1="170" x2="365" y2="170" stroke="#8a8177" stroke-width="1.2"/>
+        <g fill="#6b645c" font-size="11" text-anchor="end">
+          <text x="36" y="174.0">0</text>
+          <text x="36" y="127.3">10</text>
+          <text x="36" y="80.7">20</text>
+          <text x="36" y="34.0">30</text>
+        </g>
+        <rect x="60" y="6" width="12" height="10" fill="#b5541a" rx="2"/>
+        <text x="77" y="15" font-size="11" fill="#6b645c">透視時間 中央値(分)</text>
+        <rect x="82.8" y="51.0" width="26.0" height="119.0" fill="#b5541a" rx="2"/>
+        <text x="95.8" y="48.0" font-size="10" fill="#6b645c" text-anchor="middle">25.5</text>
+        <text x="95.8" y="186" font-size="10.5" fill="#6b645c" text-anchor="middle">2006&ndash;2010</text>
+        <rect x="190.5" y="54.3" width="26.0" height="115.7" fill="#b5541a" rx="2"/>
+        <text x="203.5" y="51.3" font-size="10" fill="#6b645c" text-anchor="middle">24.8</text>
+        <text x="203.5" y="186" font-size="10.5" fill="#6b645c" text-anchor="middle">2011&ndash;2014</text>
+        <rect x="298.2" y="120.1" width="26.0" height="49.9" fill="#b5541a" rx="2"/>
+        <text x="311.2" y="117.1" font-size="10" fill="#6b645c" text-anchor="middle">10.7</text>
+        <text x="311.2" y="186" font-size="10.5" fill="#6b645c" text-anchor="middle">2015&ndash;2018</text>
+      </svg>
+      <div class="chart-caption">副伝導路のアブレーションにおける透視時間の中央値（分）。12年間で 25.5 分から 10.7 分に短縮。</div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">(c) 体重・CHD の有無別の成功率と再発率（Table 6）</div>
+      <svg viewBox="0 0 380 205" width="100%" aria-label="Success and recurrence by weight and CHD">
+        <rect x="0" y="0" width="380" height="205" fill="transparent"/>
+        <g stroke="#d8cfc4" stroke-width="1" stroke-dasharray="3,3">
+          <line x1="42" y1="135.0" x2="365" y2="135.0"/>
+          <line x1="42" y1="100.0" x2="365" y2="100.0"/>
+          <line x1="42" y1="65.0" x2="365" y2="65.0"/>
+          <line x1="42" y1="30.0" x2="365" y2="30.0"/>
+        </g>
+        <line x1="42" y1="170" x2="365" y2="170" stroke="#8a8177" stroke-width="1.2"/>
+        <g fill="#6b645c" font-size="11" text-anchor="end">
+          <text x="36" y="174.0">0</text>
+          <text x="36" y="139.0">25</text>
+          <text x="36" y="104.0">50</text>
+          <text x="36" y="69.0">75</text>
+          <text x="36" y="34.0">100</text>
+        </g>
+        <rect x="60" y="6" width="12" height="10" fill="#b5541a" rx="2"/>
+        <text x="77" y="15" font-size="11" fill="#6b645c">成功率(%)</text>
+        <rect x="149" y="6" width="12" height="10" fill="#8b9aa8" rx="2"/>
+        <text x="166" y="15" font-size="11" fill="#6b645c">再発率(%)</text>
+        <rect x="59.4" y="50.2" width="22.0" height="119.8" fill="#b5541a" rx="2"/>
+        <text x="70.4" y="47.2" font-size="10" fill="#6b645c" text-anchor="middle">85.6</text>
+        <rect x="83.4" y="129.1" width="22.0" height="40.9" fill="#8b9aa8" rx="2"/>
+        <text x="94.4" y="126.1" font-size="10" fill="#6b645c" text-anchor="middle">29.2</text>
+        <text x="82.4" y="186" font-size="10.5" fill="#6b645c" text-anchor="middle">&lt;15 kg</text>
+        <rect x="140.1" y="38.0" width="22.0" height="132.0" fill="#b5541a" rx="2"/>
+        <text x="151.1" y="35.0" font-size="10" fill="#6b645c" text-anchor="middle">94.3</text>
+        <rect x="164.1" y="147.5" width="22.0" height="22.5" fill="#8b9aa8" rx="2"/>
+        <text x="175.1" y="144.5" font-size="10" fill="#6b645c" text-anchor="middle">16.1</text>
+        <text x="163.1" y="186" font-size="10.5" fill="#6b645c" text-anchor="middle">&ge;15 kg</text>
+        <rect x="220.9" y="50.9" width="22.0" height="119.1" fill="#b5541a" rx="2"/>
+        <text x="231.9" y="47.9" font-size="10" fill="#6b645c" text-anchor="middle">85.1</text>
+        <rect x="244.9" y="136.1" width="22.0" height="33.9" fill="#8b9aa8" rx="2"/>
+        <text x="255.9" y="133.1" font-size="10" fill="#6b645c" text-anchor="middle">24.2</text>
+        <text x="243.9" y="186" font-size="10.5" fill="#6b645c" text-anchor="middle">CHD あり</text>
+        <rect x="301.6" y="36.6" width="22.0" height="133.4" fill="#b5541a" rx="2"/>
+        <text x="312.6" y="33.6" font-size="10" fill="#6b645c" text-anchor="middle">95.3</text>
+        <rect x="325.6" y="147.7" width="22.0" height="22.3" fill="#8b9aa8" rx="2"/>
+        <text x="336.6" y="144.7" font-size="10" fill="#6b645c" text-anchor="middle">15.9</text>
+        <text x="324.6" y="186" font-size="10.5" fill="#6b645c" text-anchor="middle">CHD なし</text>
+      </svg>
+      <div class="chart-caption">小体重（&lt;15 kg）と CHD 患者で成功率が低く、再発率が高い（いずれも P &lt;.01、CHD の再発のみ P = .011）。</div>
+    </div>
+  </div>
+</section>
+
+<section id="discussion">
+  <h2>6. 考察（Discussion）</h2>
+  <p>本研究は、12年間に行った1021件の、小児および成人 CHD 患者を対象とする大規模なカテーテルアブレーションの研究である。単施設の解析には限界があり結果は慎重に解釈する必要があるが、登録研究より臨床的に詳細なデータで経過を精密に追えた。また、偶然に診断されることが多い小児の無症候性 WPW の AP 伝導特性について、限られた知見に寄与する、と著者らは述べている。</p>
+
+  <h3>① 房室副伝導路と無症候性 WPW</h3>
+  <ul>
+    <li>日本の学校心臓検診により、無症候性であっても WPW の小児は全員が循環器診察を受ける。そのため、無症候性の患者・家族とアブレーションについて話し合う機会が他国より多い。</li>
+    <li>Di Mambro らは、無症候性の小児も症候性の小児と同じ突然死リスクをもつと示唆している（Ref 4）。成人では、AF 中の APERP または最短の pre-excited RR 間隔（SPERRI）が &le;250 ms だと突然死リスクの上昇に関連する。Etheridge らは小児 WPW の life-threatening event のリスクを報告し、APERP、SPERRI、心房ペーシング中の最短の pre-excitation ペーシング周期長（SPPCL）のすべてが &gt;250 ms だった life-threatening event の症例が約40%あったとした（Ref 5）。</li>
+    <li>本研究では、無症候性 WPW が WPW 全体の19.2%（約5分の1）を占めた。全身麻酔下・isoproterenol なしで APERP &le;250 ms は約6%に記録された。Etheridge らの報告のとおり、麻酔下で APERP &ge;250 ms の患者が必ずしも低リスクとは限らない。著者らは現時点で、麻酔下の小児では WPW に伴うリスクの信頼できる評価は難しいと考えている。一方、本研究のデータは、<strong>患者・家族がリスクを十分に理解していれば、体重 &gt;15 kg の無症候性の小児にはアブレーションを勧めてよい</strong>ことを示唆する、と述べている。</li>
+    <li>逆行性伝導は、間欠性 WPW より顕性 WPW で少なかった。顕性 WPW の集団に無症候性の患者が多かったためと考えられる。Table 3C から、無症候性 WPW の約70%に逆行性伝導があった。</li>
+  </ul>
+
+  <h3>② 心房細動（AF）</h3>
+  <p>CHD のない AF は稀で、SCN5A 遺伝子の変異（Ref 6）やアスリート（Ref 7）での報告がある。CHD のない AF の3人はすべて小児（10&ndash;16歳）で、アスリートではなく、変異も検出されず、持続性 AF が唯一の症状だった。10代の AF の報告は少なく、Balaji らは AF の10代4人中3人で PVI に成功したと報告している（Ref 8）。AF の小児の安全な体重の下限は未確定である。CHD 術後の AF は増加しており（Ref 9）、発作性 AF では PVI が第一選択である。Fontan 術後で右房の広い範囲を含む患者で、左房ではなく右房の分裂電位の部位で AF の焼灼に成功した報告もある（Ref 10）。CHD 術後の患者では、右房へのアクセスを含め、最適な治療戦略を引き続き検討する必要がある。</p>
+
+  <h3>③ 小体重の患者</h3>
+  <p>&lt;15 kg の小児のアブレーションは合併症のリスクが高いとされる（Ref 11）。本研究でも、&lt;15 kg の104件と1歳未満の14件の手技で、成功率が低く（85.6% vs 94.3%）、再発率が高かった（29.2% vs 16.1%）。Dubin らの登録研究では、WPW と AVNRT のアブレーションで、3歳未満の小児の成功率は直近の登録で94%だった（Ref 12）。本研究の小体重の小児の成功率が低いのは、この群の52%を占めた他の不整脈によると考えられる（likely due to）。WPW と AVNRT で不成功だったのは2例（cc-TGA、肥大型心筋症の各1例）のみで、WPW・AVNRT の成功率は約95%だった。その他の不成功は、ファロー四徴症や線維腫に伴う持続性 VT と、房室結節近傍の AT で、いずれも治療が難しい不整脈である。</p>
+
+  <h3>④ 合併症・麻酔</h3>
+  <ul>
+    <li>観察された重篤な合併症は、それぞれ約0.1%の頻度で、過去に報告された小児・CHD・成人のアブレーションと同程度だった（Ref 11）。&lt;15 kg の患者と CHD の患者には慎重な管理が必要だが、小児・CHD 患者のカテーテルアブレーションは概ね安全で、生命にかかわる合併症のリスクは成人と同様に低い。</li>
+    <li><strong>麻酔の選択:</strong> AP の手技では全例でプロポフォールを使用した。デスフルランやセボフルランは AP の伝導が消失しうるため、これらの患者では使用すべきでない（Ref 13）。AP 以外のアブレーションでは、不整脈への影響が最小であるためデスフルランを選択した。PVC、NSVT、持続性 VT はデスフルラン麻酔中に消失することがあるが、プロポフォールに切り替えると再び出現する。</li>
+  </ul>
+</section>
+
+<section id="limitations">
+  <h2>7. 限界（Study limitations）</h2>
+  <ol>
+    <li>後方視的な単施設研究である。</li>
+    <li>アブレーションを勧めるかどうか、どの手技を用いるかの判断は、担当医のバイアスから完全には自由ではなかった。</li>
+  </ol>
+  <p>上記が著者の記載した限界のすべて（論文中の「Study limitations」の節に基づく）。</p>
+</section>
+
+<section id="audit">
+  <h2>8. 精読上の細部確認</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDF（本文・表・図）で確認できた、数値・表記の不整合（引用・参照時の注意点）：</p>
+    <ul style="margin-bottom:0">
+      <li><strong>Table 6 の合併症数と本文の不一致:</strong> Table 6 の Complications 列は、体重 &lt;15 kg が 1、&ge;15 kg が 3（合計4）、CHD あり 2、なし 2（合計4）で、本文の「重篤な合併症は5人」と合わない。表の列が何を数えたものかは、PDF中に記載がない。</li>
+      <li><strong>Table 6 の成功件数の合計:</strong> 89 + 865 = 954、161 + 793 = 954 で、Table 2 と本文の成功 955件より1件少ない。再発件数は 26 + 139 = 165、39 + 126 = 165 で一致している。</li>
+      <li><strong>PVC 頻度の範囲（本文）:</strong> 「median PVC frequency ... was 41.5% (range 23.0%&ndash;8.6%)」と、範囲の下限（23.0%）が上限（8.6%）より大きく書かれている（PDF画像でも同じ表記）。</li>
+      <li><strong>Table 3C の isoproterenol 使用時 APERP の範囲:</strong> 全 WPW は 160&ndash;440 ms だが、部分集団は顕性 160&ndash;240 ms、間欠性 220&ndash;280 ms で、全体の最大値が部分集団の最大値を超えている。isoproterenol なしの範囲（全体 190&ndash;810、顕性 190&ndash;810、間欠性 210&ndash;480）は整合している。</li>
+      <li><strong>再計算で表示値とわずかに合わない割合:</strong> Table 2 顕性 WPW の再発 23/236 = 9.7%（表は 9.8）、Table 4B の 2006&ndash;2010 年・中隔の成功 27/30 = 90.0%（表は 89.7）、2015&ndash;2018 年・左の再発 2/54 = 3.7%（表は 3.8）、同・全体の再発 8/117 = 6.8%（表は 6.9）、本文の初回成功後の再発 125/823 = 15.2%（本文は 15.1%）。丸めの違いか集計値の違いかは、PDFから判断できない。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>9. 引用文献一覧（全13編）</h2>
+  <ol class="ref-list">
+    <li>Kugler JD, Danford DA, Deal BJ, et al. Radiofrequency catheter ablation for tachyarrhythmias in children and adolescents. The Pediatric Electrophysiology Society. <em>N Engl J Med</em>. 1994; 330: 1481&ndash;1487.</li>
+    <li>Kubu&scaron; P, V&iacute;t P, Gebauer RA, et al. Long-term results of paediatric radiofrequency catheter ablation: a population-based study. <em>Europace</em>. 2014; 16: 1808&ndash;1813.</li>
+    <li>Asai T. Implementation and results of cardiac screening. 2018. [in Japanese]. <em>Tokyo Yobo Igaku Kyokai Nenpo</em>. 2018; 40: 12&ndash;16.</li>
+    <li>Di Mambro C, Russo MS, Righi D, et al. Ventricular pre-excitation: symptomatic and asymptomatic children have the same potential risk of sudden cardiac death. <em>Europace</em>. 2015; 17: 617&ndash;621.</li>
+    <li>Etheridge SP, Escudero CA, Blaufox AD, et al. Life-threatening event risk in children with Wolff-Parkinson-White syndrome. <em>JACC Clin Electrophysiol</em>. 2018; 4: 433&ndash;444.</li>
+    <li>Olson TM, Michels VV, Ballew JD, et al. Sodium channel mutations and susceptibility to heart failure and atrial fibrillation. <em>JAMA</em>. 2005; 293: 447&ndash;454.</li>
+    <li>Estes NAM 3rd, Madias C. Atrial fibrillation in athletes: a lesson in the virtue of moderation. <em>JACC Clin Electrophysiol</em>. 2017; 3: 921&ndash;928.</li>
+    <li>Balaji S, Kron J, Stecker EC. Catheter ablation of recurrent lone atrial fibrillation in teenagers with a structurally normal heart. <em>Pacing Clin Electrophysiol</em>. 2016; 39: 60&ndash;64.</li>
+    <li>Labombarda F, Hamilton R, Shohoudi A, et al. Increasing prevalence of atrial fibrillation and permanent atrial arrhythmias in congenital heart disease. <em>J Am Coll Cardiol</em>. 2017; 70: 857&ndash;865.</li>
+    <li>Takahashi K, Shoda M, Manaka T, Nakanishi T. Successful radiofrequency catheter ablation of atrial fibrillation late after modified Fontan operation. <em>Europace</em>. 2008; 10: 1012&ndash;1014.</li>
+    <li>Saul JP, Kanter RJ; Writing Committee. PACES/HRS expert consensus statement on the use of catheter ablation in children and patients with congenital heart disease. <em>Heart Rhythm</em>. 2016; 13: e251&ndash;e289.</li>
+    <li>Dubin AM, Jorgensen NW, Radbill AE, et al. What have we learned in the last 20 years? A comparison of a modern era pediatric and congenital catheter ablation registry to previous pediatric ablation registries. <em>Heart Rhythm</em>. 2019; 16: 57&ndash;63.</li>
+    <li>Hino H, Oda Y, Yoshida Y, Suzuki T, Shimada M, Nishikawa K. Electrophysiological effects of desflurane in children with Wolff-Parkinson-White syndrome: a randomized crossover study. <em>Acta Anaesthesiol Scand</em>. 2017; 62: 159&ndash;166.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

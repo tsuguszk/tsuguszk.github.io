@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homma Y et al., HeartRhythm Case Reports (2026) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">HeartRhythm Case Reports &middot; Case Report &middot; 2026</div>
+  <h1>孤立性右室低形成（IRVH）の患者に生じた難治性・致死的な心室頻拍に対し、カテーテルアブレーションと外科的アブレーションの併用が成功した1例</h1>
+  <p class="title-en">Successful combined catheter and surgical ablation for refractory, life-threatening ventricular tachycardia in a patient with isolated right ventricular hypoplasia: A case report</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Yukako Homma, Yasunobu Hayabuchi, Mikio Sugano, Takashi Kitaichi, Tsugutoshi Suzuki</span>
+    <span><strong>施設:</strong> 徳島大学病院 小児科・心臓血管外科 / 大阪市立総合医療センター 小児循環器・不整脈部門</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1016/j.hrcr.2026.10.008" target="_blank" rel="noopener">10.1016/j.hrcr.2026.10.008</a></span>
+    <span><strong>受付/受理日:</strong> PDFから読み取れず</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景</a></li>
+    <li><a href="#case">4. 症例（既往・入院後の経過）</a></li>
+    <li><a href="#treatment">5. 治療（カテーテル→外科的アブレーション）</a></li>
+    <li><a href="#figures">6. 図の確認</a></li>
+    <li><a href="#discussion">7. 考察・結論</a></li>
+    <li><a href="#limitations">8. 限界</a></li>
+    <li><a href="#refs">9. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本症例報告の核心）</strong><br>
+    孤立性右室低形成（IRVH）に対し1歳で一回半心室修復を受けた21歳女性に、複数の抗不整脈薬が無効な<strong>難治性・致死的心室頻拍（VT）</strong>が生じた。緊急カテーテルアブレーションで一度はVTが停止したが翌日に無脈性VT・心室細動が頻発した。三尖弁輪下の領域は、右室腔が小さいことと一回半心室修復のため上大静脈経由が不可であることから<strong>カテーテルが届かず</strong>、<strong>外科的アブレーション</strong>（心内膜側と心外膜側の線状焼灼、三尖弁輪から心尖部方向）とICD-PM植込みを行った。術後38日で退院し、<strong>術後1年でAT・VTの再発はなくICD作動もなかった</strong>。
+    著者は、手術歴によりカテーテルのアクセスが制限される場合は外科的アブレーションを治療選択肢として考慮すべきとしている。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">患者</div>
+      <div class="kpi-value">21歳女性</div>
+      <div class="kpi-sub">IRVH + PFO（出生時診断）<br>1歳で一回半心室修復・PFO閉鎖・動脈管離断</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">VT停止部位（カテーテル）</div>
+      <div class="kpi-value">38.4 mm</div>
+      <div class="kpi-sub">三尖弁輪から心尖部方向の距離<br>この部位から心尖部へ外科的焼灼を計画</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">外科的アブレーション</div>
+      <div class="kpi-value">最大 15 W</div>
+      <div class="kpi-sub">双極RFペン（AtriCure）<br>心内膜側＋心外膜側の2本の線状病変</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">術後経過</div>
+      <div class="kpi-value">術後1年 再発なし</div>
+      <div class="kpi-sub">術後38日で退院<br>AT・VTの再発なし、ICD作動なし</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">タイトル（英語）</th><td>Successful combined catheter and surgical ablation for refractory, life-threatening ventricular tachycardia in a patient with isolated right ventricular hypoplasia: A case report</td></tr>
+      <tr><th>タイトル（日本語訳）</th><td>孤立性右室低形成の患者に生じた難治性・致死的な心室頻拍に対し、カテーテルアブレーションと外科的アブレーションの併用が成功した1例</td></tr>
+      <tr><th>論文の種類</th><td>症例報告（Case report）</td></tr>
+      <tr><th>著者（全名）</th><td>Yukako Homma<sup>1</sup>, Yasunobu Hayabuchi<sup>1</sup>, Mikio Sugano<sup>2</sup>, Takashi Kitaichi<sup>2</sup>, Tsugutoshi Suzuki<sup>3</sup>（全員 MD, PhD）</td></tr>
+      <tr><th>所属施設</th><td><sup>1</sup> Department of Pediatrics, Tokushima University Hospital, Tokushima, Japan（徳島大学病院 小児科）<br><sup>2</sup> Department of Cardiovascular Surgery, Tokushima University Hospital, Tokushima, Japan（徳島大学病院 心臓血管外科）<br><sup>3</sup> Division of Pediatric Cardiology and Electrophysiology, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 小児循環器・不整脈部門）</td></tr>
+      <tr><th>掲載誌・年</th><td><em>HeartRhythm Case Reports</em>, 2026（PDF表記: 2026;■:1–5。巻号は未確定、オープンアクセス CC BY）</td></tr>
+      <tr><th>DOI</th><td><a href="https://doi.org/10.1016/j.hrcr.2026.10.008" target="_blank" rel="noopener">10.1016/j.hrcr.2026.10.008</a></td></tr>
+      <tr><th>責任著者</th><td>Yukako Homma（Department of Pediatrics, School of Medicine, University of Tokushima）</td></tr>
+      <tr><th>キーワード</th><td>Isolated right ventricle hypoplasia; One-and-a-half ventricle repair; Surgical ablation; Ventricular tachycardia; Catheter ablation</td></tr>
+      <tr><th>利益相反・助成・同意</th><td>Funding: 特定の助成なし / Disclosures: 開示すべき利益相反なし / Patient consent: 症例の詳細と画像の公表について本人の同意あり</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景（Introduction）</h2>
+  <p>先天性心疾患患者の頻脈性不整脈に対する外科的アブレーションは近年増加しており、心房粗動（AFL）と心房細動に対しては確立した治療選択肢となっている（文献1）。ただし、洞機能不全と房室ブロックのリスクがあるため、通常はカテーテルアブレーションや薬物療法が無効な場合に限られる。</p>
+  <p>本報告は、孤立性右室低形成（IRVH）に対する一回半心室修復後に生じた難治性VTが、外科的アブレーションで治療され良好な転帰を得た症例である。</p>
+  <div class="box-blue">
+    <strong>Key Teaching Points（著者による）</strong>
+    <ul style="margin-bottom:0">
+      <li>複雑な先天性心疾患の手術後の解剖学的制約は、臨床的に重要な不整脈に対するアブレーションで血管アクセスとカテーテル操作性を著しく制限しうる。</li>
+      <li>術後の解剖学的制約のために血管内アプローチでは不整脈基質に到達できないとき、カテーテルと外科的アブレーションの併用は有用な治療戦略である。</li>
+      <li>外科的アブレーションは、さまざまな術後先天性心疾患の解剖学的複雑さを克服し、心内膜側・心外膜側の双方に対する直接的なマッピングとアブレーションを可能にする。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="case">
+  <h2>4. 症例（既往・入院後の経過）</h2>
+
+  <h3>出生〜幼児期</h3>
+  <ul>
+    <li><strong>診断:</strong> 21歳女性。IRVHと卵円孔開存（PFO）を出生時に診断。肺動脈は正常で狭窄・閉鎖なし。持続する低酸素血症はPFOを介した右左短絡によると考えられた。</li>
+    <li><strong>1歳時の心臓カテーテル検査:</strong> 右室収縮能は良好。ただし右室拡張末期容積は正常の40%、三尖弁輪径14 mm（−2.7 SD）、肺体血流比0.61。</li>
+    <li><strong>手術:</strong> 右室低形成の程度を考慮し、1歳時に一回半心室修復、PFO閉鎖、動脈管離断を施行。その後は安定し、通学と自宅での日常生活が可能であった。</li>
+  </ul>
+
+  <h3>心房頻拍・心房粗動（15歳〜）</h3>
+  <ul>
+    <li>15歳で動悸を契機に心房頻拍（AT）と診断。フレカイニドとβ遮断薬を開始したが無効で、カテーテルアブレーションが予定された。</li>
+    <li>頻拍誘発中の活動化マップで、通常型の反時計回りAFLと、右房側壁に緩徐伝導部位をもつ切開瘢痕関連ATが示唆された。両者にアブレーションを行い、非誘発性を確認した。</li>
+    <li>数か月以内にATが再発し、内服を再開。抗不整脈療法を調整してもATは持続したが、思春期の服薬アドヒアランス不良のため治療効果の判定は困難であった。再アブレーションが検討されたが、学業への支障を懸念して入院を拒否し、外来で薬物療法を継続した。</li>
+  </ul>
+
+  <h3>21歳時の入院と難治性VT</h3>
+  <ul>
+    <li><strong>入院時:</strong> 数日続く動悸と労作時呼吸困難。体重45.8 kg、身長148 cm、血圧107/63 mmHg、不整な心拍60/分。フレカイニドとメチルジゴキシンで治療。胸部X線で心拡大と肺うっ血、心電図でAFLと房室ブロック。</li>
+    <li><strong>VTの出現:</strong> 入院3日目に治療抵抗性の頻回VTが出現し、除細動を要した。既存のβ遮断薬にソタロール経口を追加。AFLは入院後も持続したが、抗不整脈薬の強化で減少し、VTより臨床的影響は小さかった。</li>
+    <li><strong>経過:</strong> ソタロールはVTを14日間抑制したが、15日目に頻回に再発。複数の抗不整脈薬に抵抗し、除細動後も数時間で再発した。不整脈による心拍出量低下のため尿量が徐々に減少した。</li>
+    <li><strong>ICU管理:</strong> アミオダロンとランジオロールの持続静注を開始し、必要に応じ直ちに除細動。心電図上、VTは2パターン（Figure 1）。
+      <ul>
+        <li>1つは右室流出路中隔側起源様で、左脚ブロック型・下方軸（Figure 1A）。</li>
+        <li>もう1つは V1–V6 と II, III, aVF のQRSがいずれも陰性（Figure 1B）。</li>
+      </ul>
+      最終的に、2つの波形は同一回路で、一方が時計回り、他方が反時計回りの旋回を反映すると結論された。回路が心内膜側または心外膜側に存在する可能性も考慮された。
+    </li>
+    <li><strong>循環動態の悪化:</strong> 持続静注下でもVTが頻回に再発し、収縮期血圧が40 mmHgまで低下。ノルアドレナリン持続静注を開始し、挿管・人工呼吸管理とした。</li>
+  </ul>
+</section>
+
+<section id="treatment">
+  <h2>5. 治療（カテーテルアブレーション&rarr;外科的アブレーション）</h2>
+
+  <h3>緊急カテーテルアブレーション</h3>
+  <ul>
+    <li><strong>VT誘発:</strong> アブレーション前にVTを誘発するため、両薬剤（アミオダロン・ランジオロール）を中止し鎮静をやや減らした。5〜6時間後にVTが再発し、心拍140 bpmの持続VT中にアブレーションを行った。</li>
+    <li><strong>マッピング:</strong> CARTO 3 version 8（Biosense Webster）と、コンタクトフォース対応イリゲーションカテーテル THERMOCOOL SMARTTOUCH SF を使用。3次元マッピングで、右室流入路における三尖弁周囲の反時計回りのマクロリエントリー回路が示唆された（Supplemental Video 1）。</li>
+    <li><strong>低電位:</strong> 予想外に右室流入路の大部分が低電位で、その大半が20 Vの高出力ペーシングでも捕捉できなかった。</li>
+    <li><strong>高密度マッピング:</strong> 三尖弁輪9時方向から約2〜3 cmに解剖学的isthmusを同定し、多電極グリッドカテーテル OPTRELL で高密度マッピングした。固定カーブの長鞘（SL0）では接触不良で、ステアラブルシース（VIZIGO）に変更して十分な接触が得られ、OPTRELLを心筋と平行に配置できた。それでもisthmusブロックは不完全でVTは持続した。</li>
+    <li><strong>VT停止:</strong> 以前に焼灼した部位の電位はごく小さかったが、Coherent mapで著明な伝導遅延領域（右前斜位で左上から右下へ伝播）を同定。同部位へのRF通電でVTが停止した。RF 35 W、イリゲーションシステム。インピーダンス低下とVTの非誘発性を成功の指標とした。同部位でfragmented electrogramは認めたが、double potentialは得られず、完全な双方向ブロックラインは形成できなかった。</li>
+    <li><strong>追加通電:</strong> VT停止部位の周囲に追加通電。続いてDECANAV 10極カテーテルで三尖弁輪1時方向付近からペーシングしてremappingしたところ、RF通電部位近傍で伝導breakthroughが持続しており（原文は「at 1–10 sites」）、同部位にconsolidation ablationを追加した。</li>
+    <li><strong>到達できなかった領域:</strong> 右室腔が小さいため三尖弁下へのカテーテル挿入は解剖学的に不可能で、上大静脈（SVC）経由も一回半心室修復のため不可であった。最終的に完全な双方向ブロックは得られなかった。</li>
+    <li><strong>手技終了:</strong> 心室バーストペーシングと最大3連期外刺激でVTの非誘発性を確認して手技を終了し、洞調律が一時的に回復した。</li>
+  </ul>
+
+  <h3>再増悪とECMOの断念</h3>
+  <ul>
+    <li><strong>翌日:</strong> 無脈性VTと心室細動が頻発。VTは200 bpmを超え、反復する除細動と胸骨圧迫を要した。</li>
+    <li><strong>ECMO:</strong> 実施は困難と判断。一回半心室修復後は、右房脱血のみでは下半身の血液しか得られず、十分な脱血・ECMO流量にはSVC脱血の追加が必要で、緊急導入は非現実的であった。</li>
+    <li>外科的アブレーションとICD-PM植込みを検討し、心臓血管外科チームと術前カンファレンスを行った。</li>
+  </ul>
+
+  <h3>外科的アブレーション</h3>
+  <ul>
+    <li><strong>計画:</strong> カテーテルアブレーションでVTを停止できた部位（三尖弁輪から心尖部方向へ38.4 mm、Figure 2）を手がかりに、その部位から心尖部へ向けて外科的アブレーションを計画した。三尖弁輪直下はカテーテルが届かない領域であるため、同領域を広範に焼灼した。</li>
+    <li><strong>術中所見:</strong> 以前のアブレーション瘢痕は同定できなかった。右室低形成のため心尖部が近く、全体を視認できた。</li>
+    <li><strong>心内膜側:</strong> 直視下に、三尖弁輪4時方向から心尖部へ向かって直線状に、双極RFデバイス（RF Isolator Transpolar Pen, AtriCure）で焼灼（Figure 3A, Supplemental Video 2）。</li>
+    <li><strong>心外膜側:</strong> 同じペンで、心内膜側の焼灼部位に対応する部位を焼灼（Figure 3B, Supplemental Video 3）。</li>
+    <li><strong>出力・エンドポイント:</strong> 2本の線状病変に沿って最大出力15 W。インピーダンス値はモニターに表示されなかったが、先端に2電極をもち、組織抵抗が400 Ωを超えると自動的に出力が2.5 Wに低下する。心停止下での焼灼のため完全性の判定が困難で、術者の実践的エンドポイントは肉眼での病変の軽度の焦げ（mild charring）とした。未処理部位を残さないよう可能な限り広範に焼灼し、右冠動脈の損傷を避けるよう細心の注意を払った。</li>
+    <li><strong>終了:</strong> 有意な三尖弁逆流がないことを確認して心内操作を終了した。</li>
+  </ul>
+
+  <h3>デバイス植込みと転帰</h3>
+  <ul>
+    <li><strong>ICD:</strong> 2腔ICD（Cobalt XT DR ICD, Medtronic）を植込み。2コイルのショックリードを主肺動脈と大動脈の後方に通し、SVCコイルとRVコイルをそれぞれ心膜基部と左室側壁付近に固定。ペーシング閾値が不良だったため、心室リード・心房リードとも左室上の基部と心尖部の中間に配置した。余剰リードは後方にループ状に収め、本体は筋膜に固定した。</li>
+    <li><strong>設定:</strong> ペースメーカー機能はmanaged ventricular pacing（AAIからDDDへの自動切替）、下限／上限レート 60/120 bpm。ICDはVT zone 120 bpm（抗頻拍ペーシング）、第2zone 170 bpm（除細動）。術後はアミオダロンとビソプロロールを予防的に投与。</li>
+    <li><strong>退院前:</strong> モニタリングで心拍60〜90 bpm、心房性不整脈・VTなし、ペースメーカー依存。これらを踏まえ、不適切作動のリスクを最小にするようICDを設定した。入院中にICD治療の作動はなかった。</li>
+    <li><strong>転帰:</strong> 術後経過は良好で、術後38日目に退院。術後1年の時点で、AT・VTのエピソードはなく、ICD治療の作動もなかった。</li>
+  </ul>
+</section>
+
+<section id="figures">
+  <h2>6. 図の確認（Figure 1〜3）</h2>
+  <p style="font-size:0.85rem; color:var(--muted);">※ 論文の図の画像は掲載せず、キャプションの記載内容のみをまとめた。</p>
+
+  <h3>Figure 1. VTの2つの波形パターン（心電図）</h3>
+  <ul>
+    <li><strong>A:</strong> 右室流出路中隔側起源様、左脚ブロック型・下方軸。</li>
+    <li><strong>B:</strong> V1〜V6 と II, III, aVF のQRSが陰性。</li>
+  </ul>
+
+  <h3>Figure 2. CARTO 3（version 8）による電位マップ</h3>
+  <ul>
+    <li>正常電位領域（&gt;4.5 mV、紫）はわずかで、大部分が低電位または瘢痕領域（&lt;0.1 mV、赤）。</li>
+    <li>黄色の円は、カテーテルアブレーション中にVTを停止させた有効通電部位で、三尖弁輪から心尖部方向へ38.4 mmの位置。</li>
+  </ul>
+
+  <h3>Figure 3. 外科的アブレーション</h3>
+  <ul>
+    <li><strong>A:</strong> 心内膜側を三尖弁輪から心尖部へ直線状に焼灼。</li>
+    <li><strong>B:</strong> 心内膜側の焼灼部位に対応する心外膜側も焼灼。</li>
+  </ul>
+
+  <p style="font-size:0.85rem; color:var(--muted);">補足: Supplemental Video 1〜3（マッピング、心内膜側焼灼、心外膜側焼灼）は論文のオンライン版にあり、本レポートでは内容を確認していない。</p>
+</section>
+
+<section id="discussion">
+  <h2>7. 考察・結論（Discussion / Conclusion）</h2>
+
+  <h3>① IRVHと不整脈</h3>
+  <ul>
+    <li>IRVHは稀な先天性心筋疾患で（文献2）、臨床経過は幅広い。心不全と右室拡張末期圧の上昇は死亡率の増加と関連し、不整脈は長期合併症として知られている（文献3）。電気的異常のリスクは、右室機能障害や心房拡大などの構造変化とも関連しうる（文献4）。</li>
+    <li>不整脈は手術修復、血行動態異常、心不全から生じうるが、疾患そのものが直接不整脈を起こしやすいと示した報告はない。</li>
+  </ul>
+
+  <h3>② 本症例のVTの起源と基質</h3>
+  <ul>
+    <li>VTや心室期外収縮は通常、左室または右室の流出路に起源をもち、三尖弁起源は稀で非常に珍しいと考えられている（文献5）。特発性VT／心室期外収縮454例の研究では、三尖弁起源は8%のみであった（文献6）。ただし既存データは主に構造的に正常な心臓に由来し、IRVHには直接当てはまらない可能性がある。</li>
+    <li>本症例では電気解剖学的マッピングで、主に右室流入路に不釣り合いに広範な低電位領域を認めた。一回半心室修復を受けていたが、心室内の手術操作はなく、手術瘢痕は想定されなかった。右室に広範な低電位領域があった理由は説明できなかった。</li>
+    <li>臨床経過から、致死的不整脈は手術瘢痕ではなく、長期のATによる心筋障害か、基礎疾患に伴う進行性の心筋変性に由来する可能性が高いが、機序は十分には解明されていない。難治性VTの正確な原因は特定できないものの、慢性的な右室機能不全や心不全に関連する線維化が不整脈基質の形成に寄与した可能性がある。心房性不整脈も、こうした心筋変化の進行に寄与したかもしれない。</li>
+  </ul>
+
+  <h3>③ 外科的アブレーションの意義</h3>
+  <ul>
+    <li>先天性心疾患患者のVTに対する外科的アブレーション成功の報告は非常に少ない。本症例は一回半心室修復後のためSVCから右房へのアプローチが不可能で、右室が小さいためカテーテルが三尖弁輪下の標的に届かず焼灼できなかった。外科的アブレーションは、カテーテルアブレーションを技術的に困難にしていた解剖学的課題を克服した。</li>
+  </ul>
+
+  <h3>④ ハイブリッド治療との関係</h3>
+  <ul>
+    <li>カテーテルによるマッピング・アブレーションと低侵襲手術の限界を克服するため、ハイブリッド治療が近年報告されている（文献7）。</li>
+    <li>本症例は緊急の救命処置であり、ハイブリッド治療の準備より即時の治療が優先されたため、ハイブリッド治療としては実施できなかった（論文の記載）。心内膜側・心外膜側のアブレーションは直視下に、2日前のカテーテルアブレーションで同定した部位の所見を指針として行った。</li>
+    <li>著者の知る限り、このような治療アプローチの先行報告はない。同様の管理上の課題に直面する臨床医の参考になりうるとしている。</li>
+  </ul>
+
+  <h3>結論（Conclusion）</h3>
+  <ul>
+    <li>IRVHに対する一回半心室修復後の難治性VTで、カテーテルアブレーションへの反応が不十分であったが、外科的アブレーションが成功した。</li>
+    <li>先天性心疾患患者のVTに対する外科的アブレーションの報告はまだ少なく、追加の臨床データが必要である。</li>
+    <li>手術歴のためカテーテルアブレーションのアクセスが制限される場合には、本症例のように、外科的アブレーションを治療選択肢として考慮すべきである。</li>
+  </ul>
+</section>
+
+<section id="limitations">
+  <h2>8. 限界（著者の記載）</h2>
+  <p>「限界（Limitations）」として独立した節は論文中に記載なし。本文中で著者が述べている次の点を、そのまま整理する。</p>
+  <ol>
+    <li><strong>VTの正確な原因・機序:</strong> 広範な低電位領域の理由は説明できず、難治性VTの正確な原因は特定できない。機序は十分には解明されていない。</li>
+    <li><strong>外科的アブレーションの報告数:</strong> 先天性心疾患患者のVTに対する外科的アブレーションの報告はまだ少なく、追加の臨床データが必要。</li>
+    <li><strong>ハイブリッド治療を実施できなかった点:</strong> 緊急の救命処置であり、ハイブリッド治療の準備より即時の治療が優先された。</li>
+    <li><strong>外科的アブレーションの完全性の判定:</strong> 心停止下での焼灼のため完全性の判定が困難で、エンドポイントは肉眼での軽度の焦げとした。</li>
+  </ol>
+</section>
+
+<section id="refs">
+  <h2>9. 引用文献一覧（全7編）</h2>
+  <ol class="ref-list">
+    <li>Linderhof MHC, Nguyen HH, van den Bosch AE, et al. Surgical ablation in congenital heart disease: advances in techniques and clinical outcomes. <em>Congenit Heart Dis</em>. 2025; 19: 577–592.</li>
+    <li>Van der Hauwaert LG, Michaelsson M. Isolated right ventricular hypoplasia. <em>Circulation</em>. 1971; 44: 466–474.</li>
+    <li>Hirono K, Origasa H, Tsuboi K, et al. Clinical status and outcome of isolated right ventricular hypoplasia: a systematic review and pooled analysis of case reports. <em>Front Pediatr</em>. 2022; 10: 794053.</li>
+    <li>Kawano H, Seo Y, Usuku H, et al. A case report of a baby born to a woman with isolated right ventricular apical hypoplasia without an atrial septal defect. <em>Cureus</em>. 2024; 16: e51764.</li>
+    <li>Mohanan Nair KK, Namboodiri N, Gopalakrishnan A, Valaparambil A. Radiofrequency ablation of premature ventricular contractions originating from uncommon sites of right ventricle. <em>Indian Pacing Electrophysiol J</em>. 2018; 18: 84–86.</li>
+    <li>Tada H, Tadokoro K, Ito S, et al. Idiopathic ventricular arrhythmias originating from the tricuspid annulus: Prevalence, electrocardiographic characteristics, and results of radiofrequency catheter ablation. <em>Heart Rhythm</em>. 2007; 4: 7–16.</li>
+    <li>Khalil F, Siontis K, Bagameri G, Killu AM. Hybrid catheter-based and surgical techniques for ablation of ventricular arrhythmias. <em>Arrhythm Electrophysiol Rev</em>. 2020; 9: 97–103.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

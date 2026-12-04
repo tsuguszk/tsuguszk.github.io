@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鈴木嗣敏, Pediatr Cardiol Card Surg (2018) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Pediatric Cardiology and Cardiac Surgery &middot; Editorial Comment &middot; 2018</div>
+  <h1>WPW 症候群の心室非同期と拡張型心筋症</h1>
+  <p class="title-en">Left Ventricular Dyssynchrony and Dilated Cardiomyopathy in Wolff-Parkinson-White Syndrome</p>
+  <div class="meta">
+    <span><strong>著者:</strong> 鈴木 嗣敏（Tsugutoshi Suzuki）</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科</span>
+    <span><strong>掲載:</strong> 日小児循環器会誌 34(2): 72-74 (2018)</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.9794/jspccs.34.72" target="_blank" rel="noopener">10.9794/jspccs.34.72</a></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#background">3. 背景（WPW の問題点と心室非同期）</a></li>
+    <li><a href="#fujita">4. 藤田らの論文の概要</a></li>
+    <li><a href="#separate">5. 心室非同期・心機能低下・DCM 化は区別して議論する</a></li>
+    <li><a href="#assessment">6. 心機能低下の評価方法</a></li>
+    <li><a href="#scinti">7. 心筋シンチ検査の所見</a></li>
+    <li><a href="#infant">8. 乳児の自験例</a></li>
+    <li><a href="#future">9. 今後の課題</a></li>
+    <li><a href="#audit">10. 精読上の細部確認</a></li>
+    <li><a href="#refs">11. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本稿の核心）</strong><br>
+    藤田らの論文「Wolff-Parkinson-White 症候群における心室早期興奮が心機能に及ぼす影響」（日小児循環器会誌 2018; 34: 63-71）に対する Editorial Comment。<br>
+    WPW の<strong>心室非同期、心機能低下、拡張型心筋症（DCM）化は区別して議論する必要がある</strong>。副伝導路による心室非同期だけで DCM になることはなく、さらに何らかの因子が関与して心機能低下を惹起すると、最終的に DCM の病態を呈してくると予測される。<br>
+    自験の乳児例（副伝導路の順伝導を離断すると心室非同期が消失し心不全が改善）は、心室非同期だけで DCM 化するのではないことを示す一つの事例と考えられる。副伝導路の位置、房室伝導障害以外にどのようなリスク因子が関与するかは、今後さらなる検討が必要である。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">WPW の突然死の頻度</div>
+      <div class="kpi-value">約0.1%以下</div>
+      <div class="kpi-sub">WPW 全体（文献1）として報告</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">藤田らの対象</div>
+      <div class="kpi-value">顕性20例 / 潜在性8例</div>
+      <div class="kpi-sub">アブレーション前の EF は両群とも正常範囲内、顕性群で低値</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">右側後方の副伝導路例（EF）</div>
+      <div class="kpi-value">53% &rarr; 75%</div>
+      <div class="kpi-sub">アブレーション前後</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">右側前側方の副伝導路例（EF）</div>
+      <div class="kpi-value">42% &rarr; 52%</div>
+      <div class="kpi-sub">アブレーション前後</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">題名</th><td>WPW 症候群の心室非同期と拡張型心筋症</td></tr>
+      <tr><th>題名（英語）</th><td>Left Ventricular Dyssynchrony and Dilated Cardiomyopathy in Wolff-Parkinson-White Syndrome</td></tr>
+      <tr><th>種別</th><td>Editorial Comment（藤田修平ほか「Wolff-Parkinson-White 症候群における心室早期興奮が心機能に及ぼす影響」日小児循環器会誌 2018; 34: 63-71 に対するもの）</td></tr>
+      <tr><th>著者</th><td>鈴木 嗣敏（Tsugutoshi Suzuki）</td></tr>
+      <tr><th>所属</th><td>大阪市立総合医療センター 小児不整脈科（Osaka City General Hospital, Osaka, Japan）</td></tr>
+      <tr><th>掲載誌・年・巻号頁</th><td><em>Pediatric Cardiology and Cardiac Surgery</em>（日本小児循環器学会雑誌）, 2018; 34(2): 72-74</td></tr>
+      <tr><th>DOI</th><td><a href="https://doi.org/10.9794/jspccs.34.72" target="_blank" rel="noopener">10.9794/jspccs.34.72</a></td></tr>
+      <tr><th>キーワード</th><td>PDF に記載なし</td></tr>
+      <tr><th>利益相反</th><td>PDF に記載なし</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted);">※ 原文には小見出しがなく、段落の内容で区切って整理した（以下の節見出しは本ページ側で付けたもの）。</p>
+</section>
+
+<section id="background">
+  <h2>3. 背景（WPW の問題点と心室非同期）</h2>
+  <ul>
+    <li>顕性 WPW 症候群（以下 WPW）で臨床的に最も問題になるのは副伝導路による<strong>頻拍発作</strong>。次に問題となるのは<strong>心房細動による突然死のリスク</strong>で、突然死の頻度は WPW 全体の約0.1%、もしくはそれ以下と報告されている（文献1）。</li>
+    <li>これら以外の問題点として、近年、<strong>右側副伝導路や中隔副伝導路の WPW</strong> の中に、心室の非同期（dyssynchrony）による心機能低下症例や拡張型心筋症の病態を呈する症例が報告されるようになった（文献2-7）。</li>
+    <li>2012年に報告された無症候性顕性 WPW の管理についての ACC/AHA/HRS guideline には、心室非同期により心機能が低下する WPW 症例が記載されているが、そのデータは限られていると記載している（文献8）。</li>
+    <li>WPW の心室非同期による心機能低下や DCM 化の最初の報告は、2004年の Emmel らの報告（文献2）。DCM 化した4例はいずれも<strong>右側の副伝導路</strong>であったと報告している。</li>
+  </ul>
+</section>
+
+<section id="fujita">
+  <h2>4. 藤田らの論文の概要</h2>
+  <ul>
+    <li><strong>対象:</strong> 顕性 WPW 20例を、潜在性 WPW 8例と比較検討。</li>
+    <li><strong>EF:</strong> アブレーション前の EF は両群とも正常範囲内であったが、顕性群では低値であった（原文は「優位に低値」）。アブレーション後に EF が改善したと報告している。</li>
+    <li><strong>副伝導路の位置:</strong> 右側が5例、後中隔が1例、左が6例。EF は右側と中隔の群でより低い。</li>
+    <li><strong>EF 低下例:</strong> 右側副伝導路の顕性 WPW の中に EF 低下（55%以下）の症例が2例あった。</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:40%">EF 低下を認めた右側副伝導路例</th>
+        <th style="width:30%">アブレーション前</th>
+        <th style="width:30%">アブレーション後</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>右側後方の副伝導路</td><td>EF 53%</td><td>EF 75%</td></tr>
+      <tr><td>右側前側方の副伝導路</td><td>EF 42%</td><td>EF 52%</td></tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li><strong>結論（藤田ら）:</strong> EF が低下している顕性 WPW は、副伝導路の消失により EF が上昇する。</li>
+    <li><strong>心室非同期が起こりやすい理由（著者の説明）:</strong> 右側・中隔の副伝導路は洞結節に近く、房室結節から His-Purkinje を伝導する正常伝導路が興奮するよりも前に、副伝導路を介して心筋が興奮する。このため左側副伝導路よりも心室非同期が起こりやすい。</li>
+  </ul>
+</section>
+
+<section id="separate">
+  <h2>5. 心室非同期・心機能低下・DCM 化は区別して議論する</h2>
+  <ul>
+    <li>右側副伝導路や中隔副伝導路の WPW で心室非同期を認めることは、それほど稀ではない。</li>
+    <li>しかし、左心室が拡張し <strong>BNP が数百にまで上昇する DCM の病態になることはかなり稀</strong>であり、心室非同期の全ての症例がそのような転帰をとることはない。</li>
+    <li><strong>WPW と心室非同期、心機能低下、DCM 化は区別して議論する必要がある。</strong></li>
+    <li>副伝導路による心室非同期だけで DCM になることはなく、さらに何らかの因子が関与して心機能低下を惹起すると、最終的に DCM の病態を呈してくると予測される。</li>
+    <li>藤田らが記載しているように、房室伝導が悪い症例は心室非同期がより著明となり、心機能低下を来す可能性がある。しかし DCM 化した症例でも房室伝導が正常の症例が多く報告されており、他の因子も関与していることが予測される。</li>
+  </ul>
+</section>
+
+<section id="assessment">
+  <h2>6. 心機能低下の評価方法</h2>
+  <ul>
+    <li><strong>心室非同期の評価:</strong> speckle tracking 法がスタンダードとなっている。ただし心機能低下の評価方法、心機能低下の定義は報告により様々である。</li>
+    <li><strong>M モードの EF・FS:</strong> 心エコーの長軸像 M モードによる EF、FS が用いられることがあるが、副伝導路による中隔の奇異性運動の影響により、長軸 M モードから算出した EF、FS は低値となる。臨床的に心機能低下がなくても低値になるため、心機能低下の程度を直接表現しているとはいえない。</li>
+    <li><strong>Simpson 法の EF:</strong> 中隔の奇異性運動の影響を受けるが、長軸 M モードに比べると影響は少ない。</li>
+    <li><strong>心機能低下・心不全の指標:</strong> MRI や心室造影から算出される EF 計測値・volume 計測値、血液検査による BNP・NTproBNP、心エコーによる左室拡張末期径（LVDd）などが指標となる。しかし、これらの指標を用いてリスク因子を検討したデータは報告されていない。</li>
+  </ul>
+</section>
+
+<section id="scinti">
+  <h2>7. 心筋シンチ検査の所見</h2>
+  <ul>
+    <li>WPW の心室非同期症例の心筋シンチ検査で、中隔の虚血を疑う欠損所見を認めることがある。</li>
+    <li>Pattoneri らは、<strong>冠動脈病変のない11例の WPW 症候群のうち5例</strong>に、心筋シンチ検査で欠損病変を認めたと報告している（文献9）。</li>
+    <li>一般的に、左脚ブロックにおける中隔の欠損病変は心筋虚血を表さないとされている（文献10, 11）。一方、左脚ブロックによる心室非同期により冠動脈血流パターンが変化して実際に虚血が生じる可能性を考察している報告もある（文献12, 13）。</li>
+    <li>著者は、これを WPW の DCM 化のリスク因子を考える上で興味深いとしている。</li>
+  </ul>
+</section>
+
+<section id="infant">
+  <h2>8. 乳児の自験例</h2>
+  <ul>
+    <li>DCM の病態を呈する WPW の報告は10歳前後での報告も散見されるが、<strong>1歳以下の乳児例</strong>も散見される（文献3, 14, 15）。</li>
+  </ul>
+
+  <div class="box-blue">
+    <strong>自験例（文献16）の経過</strong>
+    <ul style="margin-bottom:0">
+      <li>生後6か月でカテコラミンから離脱できなくなった WPW。頻拍発作を繰り返していたため、当初は頻拍誘発型心筋症と考えていた。</li>
+      <li>アブレーション治療で副伝導路を離断した後、心不全兆候は改善し、カテコラミンから離脱した。</li>
+      <li>1か月後に副伝導路が再発した後、心室非同期によると思われる心不全が再び増悪し、カテコラミンが再度必要となり離脱できなくなった。</li>
+      <li>再発後は頻拍を認めず、2回目のアブレーション治療の時も副伝導路の逆伝導は認めなかった。</li>
+      <li>副伝導路の<strong>順伝導</strong>を離断することにより、再び心室非同期が消失するとともに心不全は改善し、カテコラミンから離脱できた。</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li>乳児は房室伝導の伝導速度が速いため、副伝導路が左室の収縮に影響を与える程度は低く、左室の非同期は10歳前後の症例に比べると目立たないのが一般的である。</li>
+    <li>乳児の WPW に DCM 化する症例が存在することは、<strong>心室非同期だけで DCM 化するのではないことを示す一つの事例</strong>と考えられる。自験の乳児例の房室伝導は正常であった。</li>
+    <li>乳児は幼児や学童に比べて拡張能が悪いことが知られており、そのような因子も心不全を増悪させている一つの要因なのかもしれない。</li>
+    <li>心筋自体に潜在する心筋障害の素因が、心室非同期により顕在化してきている可能性もある。著者は今後の心筋遺伝子診断の発達に期待している。</li>
+  </ul>
+</section>
+
+<section id="future">
+  <h2>9. 今後の課題</h2>
+  <ul>
+    <li>WPW の心室非同期による心機能低下、DCM 化に、副伝導路の位置、房室伝導障害の影響以外に、どのようなリスク因子が関与しているのか、今後さらなる検討が必要である。</li>
+  </ul>
+</section>
+
+<section id="audit">
+  <h2>10. 精読上の細部確認</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDF で確認できた、引用・参照時に注意が必要な点：</p>
+    <ul style="margin-bottom:0">
+      <li><strong>「2012年…ACC/AHA/HRS guideline」と文献8の対応:</strong> 本文は「2012年に報告された無症候性顕性 WPW の管理についての ACC/AHA/HRS guideline」に文献8を付けているが、文献8の書誌は Al-Khatib ら, Heart Rhythm 2016; 13: e222-e237（2015 ACC/AHA/HRS guideline のための systematic review）である。2012年の無症候性若年者 WPW の管理は文献1（PACES/HRS expert consensus statement, Heart Rhythm 2012）に当たる。</li>
+      <li><strong>副伝導路の位置別内訳:</strong> 「右側が5例、後中隔が1例、左が6例」（計12例）と記載されているが、同じ段落の「顕性 WPW 20例」とは数が合わない。この12例がどの集団かは、原文のこの記載だけでは分からない（藤田らの原論文は PDF 外のため未確認）。</li>
+      <li><strong>表記:</strong> 顕性群の EF が低い記述が「優位に低値」となっている（統計学的な意味であれば「有意」）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>11. 引用文献（原文の文献リストのうち主要なもの、全16編中10編）</h2>
+  <ol class="ref-list">
+    <li value="1">Cohen MI, Triedman JK, Cannon BC, et al. PACES/HRS expert consensus statement on the management of the asymptomatic young patient with a Wolff-Parkinson-White (WPW, ventricular preexcitation) electrocardiographic pattern. <em>Heart Rhythm</em>. 2012; 9: 1006-1024.</li>
+    <li value="2">Emmel M, Balaji S, Sreeram N. Ventricular preexcitation associated with dilated cardiomyopathy: A causal relationship? <em>Cardiol Young</em>. 2004; 14: 594-599.</li>
+    <li value="3">Fazio G, Mongiovi M, Sutera L, et al. Segmental dyskinesia in Wolff-Parkinson-White syndrome: A possible cause of dilatative cardiomyopathy. <em>Int J Cardiol</em>. 2008; 123: e31-e34.</li>
+    <li value="4">Tomaske M, Janousek J, Razek V, et al. Adverse effects of Wolff-Parkinson-White syndrome with right septal or posteroseptal accessory pathways on cardiac function. <em>Europace</em>. 2008; 10: 181-189.</li>
+    <li value="5">Kwon B-S, Bae E-J, Kim G-B, et al. Septal dyskinesia and global left ventricular dysfunction in pediatric Wolff-Parkinson-White syndrome with septal accessory pathway. <em>J Cardiovasc Electrophysiol</em>. 2010; 21: 290-295.</li>
+    <li value="8">Al-Khatib SM, Arshad A, Balk EM, et al. Risk stratification for arrhythmic events in patients with asymptomatic pre-excitation: A systematic review for the 2015 ACC/AHA/HRS guideline for the management of adult patients with supraventricular tachycardia. <em>Heart Rhythm</em>. 2016; 13: e222-e237.</li>
+    <li value="9">Pattoneri P, Astorri E, Calbiani B, et al. Thallium-201 myocardial scintigraphy in patients with Wolff-Parkinson-White syndrome. <em>Minerva Cardioangiol</em>. 2003; 51: 87-91, 91-93.</li>
+    <li value="14">Paech C, Flosdorff P, Gebauer RA. Pharmacologic cardiac resynchronization of a 1-year-old boy with severe left ventricular dysfunction. <em>Pediatr Cardiol</em>. 2012; 33: 1213-1215.</li>
+    <li value="15">Kwon EN, Carter KA, Kanter RJ. Radiofrequency catheter ablation for dyssynchron: Induced dilated cardiomyopathy in an infant. <em>Congenit Heart Dis</em>. 2014; 9: E179-E184.</li>
+    <li value="16">Suzuki Y, Suzuki T, Imai Y, et al. An infant with heart failure due to ventricular dyssynchrony and refractory tachycardia caused by a right anterolateral accessory pathway. <em>Cardiology</em>. 2012; 123: 108-112.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

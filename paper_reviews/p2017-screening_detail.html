@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鈴木嗣敏, Pediatr Cardiol Card Surg (2017) 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Pediatric Cardiology and Cardiac Surgery &middot; Review（総説）&middot; 2017</div>
+  <h1>不整脈：学校心臓検診で診断される不整脈の管理と治療</h1>
+  <p class="title-en">The Management and Therapy for Arrhythmias Extracted from School-based Cardiovascular Screening</p>
+  <div class="meta">
+    <span><strong>著者:</strong> 鈴木 嗣敏（Tsugutoshi Suzuki）</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科</span>
+    <span><strong>掲載:</strong> 日小児循環器会誌 33(2): 125-134 (2017)</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.9794/jspccs.33.125" target="_blank" rel="noopener">10.9794/jspccs.33.125</a></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. はじめに</a></li>
+    <li><a href="#pvc">4. 心室期外収縮（PVC）</a></li>
+    <li><a href="#lqt">5. QT 延長症候群</a></li>
+    <li><a href="#wpw">6. 顕性 WPW 症候群</a></li>
+    <li><a href="#fvp">7. 束枝心室副伝導路（FVP）</a></li>
+    <li><a href="#conclusion">8. おわりに</a></li>
+    <li><a href="#audit">9. 精読上の細部確認</a></li>
+    <li><a href="#refs">10. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本稿の核心）</strong><br>
+    日本小児循環器学会 第13回教育セミナー（2016年7月、東京）の内容を中心にまとめた総説。学校心臓検診で抽出される不整脈は無自覚・無症状の疾患が大勢を占め、管理に苦慮することが多い。本稿は、検診で抽出される<strong>心室期外収縮（PVC）、QT 延長症候群（LQT）、WPW 症候群</strong>を概説している。<br>
+    <strong>PVC</strong> は多くが治療介入の必要がない良性の不整脈。カテコラミン誘発性多形心室頻拍（CPVT）の鑑別が問題となるが、CPVT は安静時 PVC を認めないことが多く、検診で抽出される PVC に CPVT が含まれることは稀。<br>
+    <strong>LQT</strong> はトレッドミル検査やホルター検査で精査し、補正式は Fridericia 補正が推奨されている。LQT が疑われる場合、運動制限・予防内服治療・遺伝子検査を検討する。<br>
+    <strong>WPW</strong> では、Δ波を有する早期興奮症候群の中で、束枝と心室をつなぐ副伝導路（FVP）との鑑別が問題となる。<strong>FVP は頻拍発作や突然死のリスクのない疾患</strong>であり、疾患概念を理解しておくことが重要。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">東京都 2009年の検診（文献1）</div>
+      <div class="kpi-value">616人 / 89,099人</div>
+      <div class="kpi-sub">心電図異常として抽出された割合 0.69%。PVC 370人（60%）、WPW 118人（19%）</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">QRS 幅 &le; 120 ms の WPW 診断例</div>
+      <div class="kpi-value">76.7% が FVP</div>
+      <div class="kpi-sub">Fig. 6: FVP 23例（76.7%）/ WPW 7例（23.3%）</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">WPW のアブレーション成績（文献13）</div>
+      <div class="kpi-value">成功率 90〜100%</div>
+      <div class="kpi-sub">再発率は10%前後。房室ブロック0.9%、血栓0.6〜0.8%、冠動脈障害0.8〜1.3%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">症例3（12歳女児, LQT1）</div>
+      <div class="kpi-value">QT 480 ms</div>
+      <div class="kpi-sub">QTcB 500 ms、QTcF 490 ms。水泳授業中の溺水・AED 蘇生、後遺症なく22日後に退院</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">題名</th><td>不整脈：学校心臓検診で診断される不整脈の管理と治療</td></tr>
+      <tr><th>題名（英語）</th><td>The Management and Therapy for Arrhythmias Extracted from School-based Cardiovascular Screening</td></tr>
+      <tr><th>種別</th><td>Review【特集：日本小児循環器学会第13回教育セミナー】</td></tr>
+      <tr><th>著者</th><td>鈴木 嗣敏（Tsugutoshi Suzuki）</td></tr>
+      <tr><th>所属</th><td>大阪市立総合医療センター 小児不整脈科（Pediatric Electrophysiology, Pediatric Medical Care Center, Osaka City General Hospital, Osaka, Japan）</td></tr>
+      <tr><th>掲載誌・年・巻号頁</th><td><em>Pediatric Cardiology and Cardiac Surgery</em>（日本小児循環器学会雑誌）, 2017; 33(2): 125-134</td></tr>
+      <tr><th>DOI</th><td><a href="https://doi.org/10.9794/jspccs.33.125" target="_blank" rel="noopener">10.9794/jspccs.33.125</a></td></tr>
+      <tr><th>キーワード</th><td>school-based cardiovascular screening, premature ventricular contraction, long QT syndrome, WPW syndrome, fasciculoventricular pathway</td></tr>
+      <tr><th>利益相反</th><td>本稿について、開示すべき利益相反（COI）はない</td></tr>
+      <tr><th>付記</th><td>本稿は日本小児循環器学会第13回教育セミナー（2016年7月、東京）の内容を中心に執筆した</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. はじめに</h2>
+  <ul>
+    <li><strong>学校心臓検診の制度:</strong> 昭和48年の学校保健法施行規則の改正により、定期健康診断の項目としての実施が義務づけられた。平成6年には同規則が一部改正され、小・中・高等学校の1年生全員に心電図検査が義務づけられ、日本全国で施行されている。世界的に見ても貴重な評価に値するシステムとなっている。</li>
+    <li>学校心臓検診で抽出される不整脈はその性質上、無自覚・無症状で診断される症例が大勢を占める。家族も児童が不整脈を有しているという自覚がなく、管理や指導に苦慮することは多い。</li>
+    <li><strong>東京都 2009年の資料（文献1）:</strong> 東京都内の公立小学校1年生・中学校1年生、都立高校1年生の3学年の合計89,099人の中から抽出された心電図異常は616人（0.69%）。</li>
+    <li>本稿では、その中で管理に苦慮することの多い心室期外収縮、QT 延長症候群、WPW 症候群の管理と治療について概説している。</li>
+  </ul>
+
+  <h3>抽出された心電図異常の内訳（Fig. 1 / 本文）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:50%">心電図異常</th>
+        <th style="width:25%">人数</th>
+        <th style="width:25%">割合</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>心室期外収縮</td><td>370人</td><td>60%</td></tr>
+      <tr><td>WPW 症候群</td><td>118人</td><td>19%</td></tr>
+      <tr><td>心房期外収縮</td><td>29人</td><td>4.7%</td></tr>
+      <tr><td>完全右脚ブロック</td><td>27人</td><td>4.3%</td></tr>
+      <tr><td>2度房室ブロック</td><td>18人</td><td>2.9%</td></tr>
+      <tr><td>QT 延長症候群</td><td>15人</td><td>2.4%</td></tr>
+      <tr><td>1度房室ブロック</td><td>14人</td><td>2.2%</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">本文に記載された7項目の合計は591人。抽出616人のうち、残り25人の内訳は PDF に記載がない。Fig. 1 の出典表示: Table 4 in Reference 1) を改変。</p>
+</section>
+
+<section id="pvc">
+  <h2>4. 心室期外収縮（PVC）</h2>
+
+  <h3>概説</h3>
+  <ul>
+    <li>学校心臓検診で診断される代表的な疾患。ほとんどの症例は無自覚・無症状で診断される。経過観察中に PVC が減少、消失することもある。</li>
+    <li>大多数が治療介入や運動制限の必要がない良性の不整脈だが、経過観察中に心室頻拍に移行する症例が稀にある。また PVC の頻度が<strong>20〜30%</strong>と多い症例では、頻拍誘発性心筋症に移行する症例もあることが報告されており、注意が必要（文献2）。</li>
+    <li>運動後やホルター検査で2〜5連発が確認される場合は、運動制限について管理に苦慮することも多い。</li>
+    <li><strong>CPVT の鑑別:</strong> CPVT は安静時には PVC を認めない症例が多く、学校検診で抽出される PVC に CPVT が含まれることは稀。</li>
+  </ul>
+
+  <h3>頻拍誘発性心筋症（TIC）と PVC の頻度</h3>
+  <ul>
+    <li><strong>TIC の定義:</strong> 頻拍自体が心機能を低下させ、心不全を引き起こす病態。拡張型心筋症に類似した病態を呈するが、不整脈を治療すれば心筋症は治癒する。</li>
+    <li><strong>TIC を起こす不整脈:</strong> PJRT（slow accessory pathway を伴うタイプ）、非通常型房室結節リエントリー頻拍（AVNRT fast/slow uncommon type）、異所性心房頻拍、心室期外収縮、非持続性心室頻拍等が報告されている。</li>
+    <li><strong>Tan らの動物実験（文献3）:</strong> PVC の頻度が25%を越えると心機能が低下する傾向を認め、50%では全例が心機能低下を示した。</li>
+    <li><strong>Zhong らの比較（文献4）:</strong> PVC の頻度が1,000回/24時間以上の510症例を対象に、40%をアブレーション治療、60%を抗不整脈薬で治療。アブレーション治療は抗不整脈治療よりも PVC を減少させ、LVEF を改善させたと報告。</li>
+    <li><strong>小児の検討（文献5）:</strong> 頻度が25%以上の PVC 小児症例36例（8か月〜18歳）。心機能低下を FS 28%以下、LVIDd Z-score &gt; 2.2 と定義して検討した結果、<strong>19%に心機能低下</strong>を認めた。一方、<strong>16%</strong>が自然経過で10%以下の頻度に減少した。成人で報告されているよりも高い頻度で心機能低下を認めているが、症例数が少ないこと、小児では自然軽快することもあることから、今後さらに検討を続けることが必要と結論づけている。</li>
+  </ul>
+
+  <h3>症例1: 4歳女児（PVC 多発、軽度心機能低下）</h3>
+  <ul>
+    <li><strong>経過:</strong> もともと疲れやすい子だという印象を家族が持っていた。3歳検診で PVC と診断され、近医でホルター検査。PVC は総心拍数の26%、連発なし、BNP 48 pg/mL。半年後の BNP 再検で220 pg/mL まで上昇したため、β ブロッカーの投与を開始された。</li>
+    <li>2か月後の再検で BNP 145 pg/mL、胸部 X 線で CTR 59%と心拡大傾向、ホルター心電図でも PVC の頻度が48%と進行していたため、本院に紹介された。</li>
+    <li><strong>本院での所見:</strong> ホルター心電図はほぼ終日二段脈。心エコーは LVDd 38.1 mm（正常の118%、Z-score 1.3）、FS 28%と軽度低下。BNP 233 pg/mL。胸部 X 線 CTR 50%でうっ血所見なし。</li>
+    <li><strong>治療:</strong> カテーテルアブレーションで、右室流出路の PVC 最早期興奮部位への通電により PVC は消失し、以後再発なし。1か月後 BNP は14.7 pg/mL まで低下し、以降悪化することなく、心エコーの FS も正常化した（Fig. 2）。</li>
+  </ul>
+
+  <h3>症例2: 11歳男児（小学6年生、PVC 経過観察中に心室頻拍を発症）</h3>
+  <ul>
+    <li><strong>経過:</strong> 小学1年生の心臓検診で PVC を指摘。トレッドミル検査で運動中に PVC が消失することを確認され、以降小学5年生まで毎年トレッドミル検査をしながら管理区分「E 可」で経過観察。ホルター検査は一度も施行されていなかった。</li>
+    <li>小学4年生時に1年に1〜2回の動悸と眼前暗黒感が出現。5年生時に動悸の頻度が増加したが、6年生になるまで本人の訴えがなく、家族や学校検診施行医師は症状を把握していなかった。6年生の学校検診時に初めて動悸症状が判明。</li>
+    <li><strong>三次検診での所見:</strong> トレッドミル検査では運動による PVC の消失を確認。同日のホルター検査で、<strong>心拍数230〜245 bpm の心室頻拍が最長50秒持続</strong>（Fig. 3）。動悸症状は心室頻拍の出現と一致。1日の総心拍数は12.5万回、PVC は31,718拍（25%）、3連発以上の連発が251回。胸部 X 線で肺うっ血・心拡大なし、心エコーでも心機能低下所見なし。</li>
+    <li><strong>治療:</strong> 症状を有する心室頻拍症例でありアブレーション適応と判断し、全身麻酔下に施行。持続する心室頻拍は誘発されなかったが、非持続性心室頻拍・PVC は安定して確認できたため、PVC を mapping し、右室流出路の PVC 最早期興奮部位に通電。1回の通電で PVC は消失し再発せず。</li>
+    <li><strong>その後:</strong> 心室頻拍は消失。PVC の頻度は1か月後のホルター検査で766回/日（0.9%）、4か月後で59回/日（0.09%）と問題ないレベルまで低下。</li>
+  </ul>
+
+  <h3>ホルター検査の目安と非持続性心室頻拍（NSVT）</h3>
+  <ul>
+    <li>症例2は、PVC に対してどのような基準でホルター検査をするべきかという問題を提起している。安静時心電図とトレッドミル検査のみで経過観察されている PVC 症例は非常に多く、むしろ症例2のような経過をとるケースは極めて稀。全例にホルター検査をする必要はないと考えられるが、検査を行う目安は明らかではない。</li>
+    <li>胸痛、動悸などの症状を有する場合はホルター検査が施行されていると思うが、その他の目安の一つとして、<strong>安静時心電図やトレッドミル検査で2段脈、3段脈を認める場合</strong>は、ホルター心電図検査の追加を考慮してもよいかもしれない。</li>
+    <li>安静時や運動後の3連発から5連発程度の NSVT の学校生活での管理も難しい問題。成人では虚血性心疾患後の NSVT が問題になることが多くリスクファクターであり、肥大型心筋症の NSVT はリスクが高いと報告されている（文献6）。一方、先天性心疾患術後症例の NSVT のリスクは低いとする報告もある（文献7）。</li>
+    <li>学校心臓検診で検出される、基礎心疾患を有さない小児の、安静時や運動後の NSVT のリスクは不明。著者らは過度な運動制限にならないよう管理することを心がけているが、今後の検討が必要としている。</li>
+  </ul>
+</section>
+
+<section id="lqt">
+  <h2>5. QT 延長症候群（LQT）</h2>
+
+  <h3>検診での抽出と補正式</h3>
+  <ul>
+    <li>LQT も、無症状で学校心臓検診で抽出され、個々の症例で管理に苦慮することの多い疾患。心電図自動解析で補正 QT 時間（QTc）が450 ms を越えると「疑い」として抽出されることが多い。</li>
+    <li>以前は QT 時間を RR 間隔の平方根で補正する Bazett 補正（QTcB）が使用されていたが、学童では心拍数が高いと過大評価することがあり、<strong>2013年のガイドラインからは RR 間隔の三乗根で補正する Fridericia 補正（QTcF）</strong>によるスクリーニングが推奨されている（文献8）。</li>
+    <li>自動診断機器では T 終末点の決定に微分法を採用することが多く、QT 時間はマニュアル計測（接線法）より長めになる。児童生徒の QTc 時間を微分法と接線法で比較すると、微分法が20 ms 程度長いとされる（文献9）。</li>
+  </ul>
+
+  <h3>接線法による QTcF の基準</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:34%">対象</th>
+        <th style="width:33%">Hazeki らの推奨（文献10）</th>
+        <th style="width:33%">大阪市の学校心臓検診一次検診（接線法, V5・II 誘導）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>小学1年生</td><td>430</td><td>430</td></tr>
+      <tr><td>中学1年生</td><td>445</td><td>440</td></tr>
+      <tr><td>高校1年生 男児</td><td>440</td><td>440</td></tr>
+      <tr><td>高校1年生 女児</td><td>455</td><td>450</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">単位は ms。大阪市の一次検診では、自動計測の QTcF 450 ms も基準として抽出している（本文の記載）。</p>
+
+  <h3>診断・精査</h3>
+  <ul>
+    <li><strong>Schwartz らの診断基準（2011年改訂, 文献11）:</strong> QTc 時間は Bazett 補正で示される。安静時 QTcB に加えて、運動負荷後4分の QTcB が480 以上で加点される。notched T wave、T-wave alternans（T 波交互脈）、失神、先天性聾の有無、家族歴が診断基準項目として採用されている。</li>
+    <li>ホルター検査による深夜や明け方の QT 時間の延長も診断に役立つことがある。</li>
+    <li>成人では薬物負荷テストとしてエピネフリン負荷テストが鑑別に有用であると報告されているが、小児を対象とした報告では検出率が低かった（文献12）。</li>
+  </ul>
+
+  <h3>遺伝子診断</h3>
+  <ul>
+    <li>LQT は遺伝子異常により発症することが知られ、現在確認されている遺伝子異常の種類は<strong>13種類</strong>。その多くは type 1、2、3で、この3つで約9割を占める。</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:24%">型</th>
+        <th>誘因・特徴（原文の記載）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>type 1</td><td>運動、特に水泳が誘因になる</td></tr>
+      <tr><td>type 2</td><td>目覚まし時計や電話、こどもの泣き声など、精神的ストレスが誘因になる</td></tr>
+      <tr><td>type 3</td><td>睡眠時など安静時に心室頻拍を発症する</td></tr>
+      <tr><td>LQT7（Andersen-Tawil 症候群）</td><td>安静時から多形性心室期外収縮、2方向性心室頻拍がみられ、骨格異常や周期性四肢麻痺を合併する</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>保険診療:</strong> 2008年から遺伝子検査の保険診療が承認された。遺伝子診断料は4000点で、3割負担の場合は12,000円の自己負担で検査が可能。大阪市立総合医療センターでも2012年から院内で遺伝子診断が可能となり、LQT の診断と予防のため活用している。</li>
+  </ul>
+
+  <h3>学校心臓検診での扱いと管理</h3>
+  <ul>
+    <li>LQT は心室頻拍・心室細動を発症するまで全く自覚症状がなく、発症すると生命予後に直接影響する疾患である。そのため学校心臓検診では、LQT を正常として偽陰性に誤診することを防ぐため、<strong>QTcF がボーダーラインの症例も疑い症例として抽出</strong>される。</li>
+    <li>QTcF がボーダーラインで、運動後に QT 時間がさらに延長する、ホルター検査で明け方など時間帯によって QT 時間が延長する、顔面冷水検査で徐拍化により QT が異常延長する、といった所見を認めない場合は、特に運動制限や予防投薬は行わず、年1回の経過観察をしている。</li>
+    <li>LQT と診断された症例に対する遺伝子検査は、遺伝子異常が確認された場合のその後の人生に及ぼす影響の可能性を十分説明した上で、希望される場合に行っている。診断後の遺伝カウンセリングによる精神面への配慮も重要。</li>
+  </ul>
+
+  <h3>症例3: 12歳（中学1年生）女児、LQT の溺水・AED 蘇生例</h3>
+  <ul>
+    <li>中学1年生の心臓検診一次検診で LQT 疑いと診断され、精密検査を指示されていた。一次検診の6日後、学校の水泳授業中に溺水しているのを児童が発見し、心肺蘇生が開始された。AED 作動により心拍は再開したが、意識は回復しなかった。</li>
+    <li>集中治療が開始され、肺水腫に対して3日間の心肺補助循環、9日間の人工呼吸管理を必要としたが、中枢神経に後遺症を残さずに、22日後に退院した。</li>
+    <li>心電図の QT 時間は480 ms（QTcB 500 ms, QTcF 490 ms）。遺伝子検査で LQT1 と診断され、β ブロッカーの予防内服を開始。AED のレンタル、水泳禁止、マラソン・体育も制限して経過観察している。その後現在まで6年間、心室頻拍・心室細動を認めずに経過している。</li>
+  </ul>
+
+  <div class="box-blue">
+    <strong>著者のまとめ:</strong> 全く無症状で元気に過ごしていた女児が心室頻拍・心室細動を発症すると致死的イベントとなる。突然死を防ぐためにできるだけ予防に努めるとともに、児の学校生活・社会生活にできるだけ影響を与えないよう配慮することも大切。予防医学の観点から LQT を扱っていくことが重要と考えている。
+  </div>
+</section>
+
+<section id="wpw">
+  <h2>6. 顕性 WPW 症候群</h2>
+
+  <h3>概説</h3>
+  <ul>
+    <li>顕性 WPW 症候群（以下 WPW）も学校心臓検診で診断される無症状の疾患の一つだが、頻拍発作が問題となる。心房細動による突然死のリスクもあるが頻度は低く、WPW 全体の約0.1%もしくはそれ以下と報告されている（文献13）。</li>
+    <li>近年、右側副伝導路や中隔副伝導路を有する WPW において、心室収縮の非同期（dyssynchrony）による心機能低下症例や、心筋虚血を疑う所見を有する症例がまれに存在することが報告されている（文献14, 15）。</li>
+  </ul>
+
+  <h3>頻拍発作に対する治療</h3>
+  <ul>
+    <li>治療は薬物療法とアブレーション治療。アブレーション治療はリスクのある治療だが、<strong>4歳以上、15 kg 以上</strong>であれば比較的安全に行うことができる（文献16）。</li>
+    <li><strong>2012年 PACES/HRS Expert Consensus Statement（無症候性若年者 WPW の管理, 文献13）:</strong> アブレーション治療の成功率90〜100%、再発率10%前後。リスクとして房室ブロック0.9%、血栓0.6〜0.8%、冠動脈障害0.8〜1.3%。</li>
+    <li><strong>著者らの方針（4歳以下）:</strong> 4歳以下の頻拍発作症例は、薬物療法で頻拍発作を抑制する。予防薬物療法の first choice は β ブロッカー。コントロール不良の症例では、副伝導路の伝導遮断として作用するフレカイニドが有効なことが多い。</li>
+    <li><strong>フレカイニド:</strong> 体表面積当たり80 mg（原文の表記）から使用開始し、150 mg/m<sup>2</sup> まで増量。高用量になると QRS 幅が広くなり催不整脈作用が懸念されるため、血中濃度を確認しながら使用することが重要。ミルク哺乳後に内服すると吸収が妨げられ血中濃度が十分上昇しないことが知られており、乳児の場合はミルクの時間とずらして内服するよう家族に指導する必要がある。</li>
+    <li>新生児期や乳児期早期の WPW の頻拍発作は、1歳までに副伝導路の伝導が途絶し頻拍発作を起こさなくなることもある。著者らは4歳前後で予防内服治療を中止し、その後頻拍発作を認める場合はアブレーション治療を施行している。家族の希望がある場合は4歳の時点で電気生理検査を施行し、副伝導路の伝導が確認される場合はアブレーション治療を行っている。</li>
+  </ul>
+
+  <h3>副伝導路の位置推定とアブレーション</h3>
+  <ul>
+    <li>アブレーション治療を行う場合、副伝導路の位置推定は重要。位置は心電図の波形、Δ波の形状から推測が可能で、Arruda 分類がよく使用されている（文献17）。</li>
+  </ul>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">V1 の波形</th>
+        <th style="width:70%">副伝導路の位置（原文の記載）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>rS pattern</td><td>三尖弁輪自由壁側</td></tr>
+      <tr><td>QS pattern</td><td>中隔</td></tr>
+      <tr><td>Rs pattern</td><td>僧帽弁輪自由壁から後壁のことが多い</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>僧帽弁側:</strong> カテーテルを到達させるために心房中隔穿刺もしくは大動脈経由でアプローチする必要があるが、成功率は高く再発率は低い。</li>
+    <li><strong>三尖弁輪側:</strong> 下大静脈からのアプローチが可能だが、カテーテルの固定が困難なことが多く、成功率は僧帽弁輪側よりも低く、再発も多い。</li>
+    <li><strong>Belhassen らの報告（文献18）:</strong> 左側壁の副伝導路のアブレーション成功率は96.0%、再発率は5.0%。右側壁の副伝導路の成功率は93.9%、再発率は24.2%。</li>
+    <li><strong>中隔の副伝導路:</strong> His 電位記録部位より上方の前中隔、His 電位記録部位から冠状静脈洞入口部上縁の中中隔、それより後方の後中隔に分類される。後中隔は三尖弁輪や僧帽弁輪の副伝導路と同様の手技で比較的安全にアブレーション可能。前中隔・中中隔は房室ブロックのリスクが高い手技となる。</li>
+    <li>高周波通電では、房室ブロックを一度来すと、すぐに通電を中止しても回復しないことがあるため、中中隔・前中隔の副伝導路が疑われる場合は適応を厳しくする必要がある。</li>
+  </ul>
+
+  <h3>クライオアブレーション</h3>
+  <ul>
+    <li>−80°C の cryoablation mode で治療するが、その前段階として cryomapping mode（−30〜−50°C）でアブレーション至適部位を検索できることが特徴の一つ。</li>
+    <li>cryomapping mode で房室伝導障害を来した場合は、冷却をただちに中止することで房室伝導機能を回復させることができる。房室伝導が保たれて副伝導路のみ伝導遮断される場所を同定してから−80°C の cryoablation mode に移行することで、房室ブロックのリスクを減らすことが可能であり、前中隔・中中隔の副伝導路の治療に有用。</li>
+    <li>ヨーロッパ・アメリカでは2001年から使用可能で、日本でも<strong>2016年4月</strong>からクライオアブレーション治療が薬事承認された。ただし現時点で保険償還は房室結節リエントリー頻拍に対してのみであり、WPW に対しての使用は適応外使用となる。著者は今後 WPW に対しても保険償還されることを期待している。</li>
+  </ul>
+</section>
+
+<section id="fvp">
+  <h2>7. 束枝心室副伝導路（fasciculoventricular pathway, FVP）</h2>
+
+  <h3>FVP の概念と頻度</h3>
+  <ul>
+    <li>著者らは2014年に、学校心臓検診で WPW と診断される症例の中で QRS 幅が120 ms 以下の narrow QRS 波形を呈する症例を抽出すると、その76%が早期興奮症候群の一つである FVP であったと報告した（文献19）。</li>
+    <li>FVP は頻拍発作や突然死のリスクのない疾患で、管理区分は「管理不要」となる（Fig. 4）。Fig. 4 の説明: FVP では房室副伝導路（AVP）がないため頻拍回路が誘発されず、心房細動による頻拍・突然死はまれ。</li>
+  </ul>
+
+  <h3>大阪の学校心臓検診のデータ（Table 1, Fig. 6）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:50%">項目</th>
+        <th style="width:25%">大阪市</th>
+        <th style="width:25%">他の市</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>2年間の検診対象児童数</td><td>41,576</td><td>N/A</td></tr>
+      <tr><td>WPW 症候群と診断</td><td>32</td><td>N/A</td></tr>
+      <tr><td>&nbsp;&nbsp;QRS &gt; 120</td><td>12</td><td>N/A</td></tr>
+      <tr><td>&nbsp;&nbsp;QRS &le; 120</td><td>20</td><td>N/A</td></tr>
+      <tr><td>当院を受診</td><td>19</td><td>N/A</td></tr>
+      <tr><td>&nbsp;&nbsp;QRS &gt; 120</td><td>8</td><td>N/A</td></tr>
+      <tr class="sig"><td>&nbsp;&nbsp;QRS &le; 120*</td><td>11</td><td>19</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">Table 1 の題は Differentiating FVP from WPW, Study population。N/A: 記載なし。* QRS &le; 120 の受診例は大阪市11例 + 他の市19例 = 30例で、Fig. 6 の例数（FVP n = 23 (76.7%) + WPW n = 7 (23.3%) = 30）と数の上では一致する。Fig. 6 の説明は「アデノシン負荷検査による ECG 所見に基づく WPW と FVP の割合」で、QRS &le; 120 ms の WPW と診断された小児が対象。</p>
+  <ul>
+    <li>全国でも、学校心臓検診で WPW として経過観察されている無症状の narrow QRS Δ波症例の中に、多数の FVP 症例が潜在している可能性がある。</li>
+  </ul>
+
+  <h3>鑑別（1）ATP 負荷テスト</h3>
+  <ul>
+    <li>洞調律中に ATP（アデホス）を0.3〜0.4 mg/kg 静注し、房室伝導を抑制して QRS 波形の変化を観察する（Fig. 5）。</li>
+    <li><strong>WPW の場合:</strong> PR 時間が変化せず、QRS 波形が副伝導路由来の wide QRS に変化する。</li>
+    <li><strong>FVP の場合:</strong> 房室伝導 block により QRS が脱落する、もしくは QRS 波形が変化せず PR 時間が延長する。</li>
+    <li>外来でも施行可能だが、一過性の胸痛・胸部違和感を伴う侵襲的な検査方法。ATP が喘息を誘発することがあるため、喘息症例には施行できない。</li>
+  </ul>
+
+  <h3>QRS 波形による分類（Fig. 7）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">V1 の波形</th>
+        <th style="width:30%">副伝導路の位置（Fig. 7）</th>
+        <th style="width:40%">結果（Fig. 7 の記載）</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>type A（Rs pattern）</td><td>左側</td><td>6例すべてが WPW 症候群</td></tr>
+      <tr><td>type B（rS pattern）</td><td>右側</td><td>12例すべてが FVP</td></tr>
+      <tr><td>type C（QS pattern）</td><td>中隔</td><td>12例中11例が FVP、1例が WPW 症候群</td></tr>
+    </tbody>
+  </table>
+  <p>本文では、FVP は V1 で rS pattern を呈する type B、もしくは V1 で QS pattern を呈する type C で9割から10割を認め、V1 で Rs pattern を呈する type A では逆に9割が FVP ではなく WPW であった、と記載されている。</p>
+
+  <h3>鑑別（2）ホルター検査</h3>
+  <ul>
+    <li><strong>WPW:</strong> 夜間の徐拍化したときの QRS 波形は、房室伝導が抑制され、副伝導路由来の QRS 優位の wide QRS 波形となる。日中の中程度の心拍数のときや高心拍数のときの QRS 波形と比較して QRS 波形が変化している場合、FVP ではなく WPW と診断できる。</li>
+    <li>心房性期外収縮（PAC）が一つでもあり、PAC のときの QRS 波形が wide QRS になっていれば WPW と診断できる（Fig. 8）。この変化は、WPW の QRS 波形が副伝導路由来の QRS と房室伝導由来の QRS 波形との fusion であることによる。</li>
+    <li><strong>FVP:</strong> 房室伝導の変化によって QRS 波形は変化しないので、心拍数による変化や PAC による変化は認めない。</li>
+  </ul>
+
+  <h3>鑑別（3）トレッドミル検査</h3>
+  <ul>
+    <li>理論的にはトレッドミル検査でも鑑別可能だが、著者らの検討では、検査前にすでに房室伝導が亢進していて WPW でも QRS 波形が narrow になってしまい、運動後も明らかな QRS 波形の変化を認めないことが多く、鑑別のための検査としては有用ではないと考えている。</li>
+  </ul>
+
+  <h3>ガイドラインへの記載と今後</h3>
+  <ul>
+    <li>2016年、PACES/HRS 合同の小児のアブレーション治療に対する expert consensus において、WPW に対するアブレーション治療のガイドライン class 3 の項目に、初めて FVP の記載が付け加えられた（文献20）。今後 FVP と WPW の鑑別診断の重要性は増してくる。</li>
+    <li>FVP と WPW を12誘導心電図のみで鑑別することが困難な症例も存在する。12誘導心電図のみで鑑別診断を行うアルゴリズム作成は今後の検討課題。</li>
+  </ul>
+</section>
+
+<section id="conclusion">
+  <h2>8. おわりに</h2>
+  <ul>
+    <li>学校心臓検診で診断される不整脈の中から、PVC、QT 延長症候群、WPW について概説した。</li>
+    <li>PVC は良性で致死的になることはほぼないと考えられるが、QT 延長症候群は致死的なイベントが発生する疾患であり、予防医学の観点に立ち、個々の症例ごとに十分検討して管理していくことが重要。</li>
+    <li>WPW については、管理の必要がない FVP が認知され、WPW として管理されることが今後減っていくことを期待している。</li>
+  </ul>
+</section>
+
+<section id="audit">
+  <h2>9. 精読上の細部確認</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDF で確認できた、引用・参照時に注意が必要な点：</p>
+    <ul style="margin-bottom:0">
+      <li><strong>PVC の英語表記:</strong> 本文の PVC の定義が「premature ventricular conduction」となっている（英文要旨・キーワードは premature ventricular contraction）。</li>
+      <li><strong>Table 1 の出典番号:</strong> Table 1（FVP と WPW の鑑別、Study population）の注記は「Citated from Reference 17)」（綴りも原文のまま）だが、文献17は Arruda らの ECG アルゴリズムの論文で、本文で FVP の2014年の報告に付されているのは文献19（Suzuki T ら, Heart Rhythm 2014）。出典番号は PDF 内で一致しない。</li>
+      <li><strong>Type A の割合:</strong> 本文は type A について「9割が FVP ではなく WPW」と記載するが、Fig. 7 の記載は6例すべて（100%）が WPW 症候群。</li>
+      <li><strong>著者名の表記:</strong> 本文は「Zebulon ら」と記載するが、文献5の筆頭著者は Spector ZZ。</li>
+      <li><strong>フレカイニドの用量表記:</strong> 「体表面積当たり80 mg から使用開始し、150 mg/m<sup>2</sup> まで増量」と、開始用量の単位表記が増量後の用量（mg/m<sup>2</sup>）と異なる。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>10. 引用文献（原文の文献リストのうち主要なもの、全20編中15編）</h2>
+  <ol class="ref-list">
+    <li value="1">浅井利生. 心臓病検診の実施成績. 東京都予防医学協会年報. 2011; 40: 12-16.</li>
+    <li value="2">Takemoto M, Yoshimura H, Ohba Y, et al. Radiofrequency catheter ablation of premature ventricular complexes from right ventricular outflow tract improves left ventricular dilation and clinical status in patients without structural heart disease. <em>J Am Coll Cardiol</em>. 2005; 45: 1259-1265.</li>
+    <li value="3">Tan AY, Hu YL, Potfay J, et al. Impact of ventricular ectopic burden in a premature ventricular contraction-induced cardiomyopathy animal model. <em>Heart Rhythm</em>. 2016; 13: 755-761.</li>
+    <li value="4">Zhong L, Lee Y-H, Huang X-M, et al. Relative efficacy of catheter ablation vs antiarrhythmic drugs in treating premature ventricular contractions: A single-center retrospective study. <em>Heart Rhythm</em>. 2014; 11: 187-193.</li>
+    <li value="5">Spector ZZ, Seslar SP. Premature ventricular contraction-induced cardiomyopathy in children. <em>Cardiol Young</em>. 2016; 26: 711-717.</li>
+    <li value="8">吉永正夫, 泉田直己, 岩本眞理, ほか. 器質的心疾患を認めない不整脈の学校生活管理指導ガイドライン（2013年改訂版）. 日小児循環器会誌. 2013; 29: 277-290.</li>
+    <li value="9">吉永正夫, 長嶋正實. 自動計測とマニュアル計測での QT 時間の差に関する検討. 心電図. 2013; 32(5): 427-435.</li>
+    <li value="10">Hazeki D, Yoshinaga M, Takahashi H, et al. Cut-offs for screening prolonged QT intervals from Fridericia's formula in children and adolescents. <em>Circ J</em>. 2010; 74: 1663-1669.</li>
+    <li value="11">Schwartz PJ, Crotti L, Insolia R. Long-QT syndrome: From genetics to management. <em>Circ Arrhythm Electrophysiol</em>. 2012; 5: 868-877.</li>
+    <li value="13">Cohen MI, Triedman JK, Cannon BC, et al. PACES/HRS expert consensus statement on the management of the asymptomatic young patient with a Wolff-Parkinson-White (WPW, ventricular preexcitation) electrocardiographic pattern. <em>Heart Rhythm</em>. 2012; 9: 1006-1024.</li>
+    <li value="16">Kugler JD, Danford DA, Deal BJ, et al; The Pediatric Electrophysiology Society. Radiofrequency catheter ablation for tachyarrhythmias in children and adolescents. <em>N Engl J Med</em>. 1994; 330: 1481-1487.</li>
+    <li value="17">Arruda MS, McClelland JH, Wang X, et al. Development and validation of an ECG algorithm for identifying accessory pathway ablation site in Wolff-Parkinson-White syndrome. <em>J Cardiovasc Electrophysiol</em>. 1998; 9: 2-12.</li>
+    <li value="18">Belhassen B, Rogowski O, Glick A, et al. Radiofrequency ablation of accessory pathways: A 14-year experience at the Tel Aviv Medical Center in 508 patients. <em>Isr Med Assoc J</em>. 2007; 9: 265-270.</li>
+    <li value="19">Suzuki T, Nakamura Y, Yoshida S, et al. Differentiating fasciculoventricular pathway from Wolff-Parkinson-White syndrome by electrocardiography. <em>Heart Rhythm</em>. 2014; 11: 686-690.</li>
+    <li value="20">Saul JP, Kanter RJ, Abrams D, et al; Writing Committee. PACES/HRS expert consensus statement on the use of catheter ablation in children and patients with congenital heart disease. <em>Heart Rhythm</em>. 2016; 13: e251-e289.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>

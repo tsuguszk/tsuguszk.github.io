@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suzuki T et al., Heart Rhythm (2014) FVPとWPW症候群の鑑別 論文精読レポート</title>
+<style>
+  :root {
+    --bg: #faf8f5;
+    --panel: #ffffff;
+    --panel-alt: #f5f0e9;
+    --text: #23201c;
+    --muted: #6b645c;
+    --accent: #b5541a;
+    --accent-dark: #8c3d10;
+    --accent-soft: #f4e3d3;
+    --blue: #2b5b84;
+    --blue-soft: #e6eff6;
+    --green: #2d6a4f;
+    --green-soft: #e6f2ec;
+    --warn: #9a5b13;
+    --warn-soft: #fdf3e3;
+    --border: #e6ded3;
+    --shadow: 0 1px 3px rgba(35, 32, 28, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.85;
+    margin: 0;
+    padding: 2.2rem 1.2rem 5rem;
+    font-size: 15.5px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  header {
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 1.3rem;
+    margin-bottom: 1.8rem;
+  }
+  .kicker {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    background: var(--accent-soft);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+  }
+  h1 {
+    font-size: 1.55rem;
+    line-height: 1.45;
+    margin: 0.35rem 0 0.45rem;
+    color: var(--text);
+  }
+  .title-en {
+    font-size: 0.98rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 0 0 0.8rem;
+    line-height: 1.5;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.2rem;
+  }
+  .meta a { color: var(--accent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0 2rem;
+    box-shadow: var(--shadow);
+  }
+  nav.toc .toc-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.45rem;
+  }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.88rem;
+  }
+  nav.toc a {
+    color: var(--accent-dark);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover { text-decoration: underline; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.85rem;
+    margin: 1.2rem 0 1.8rem;
+  }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi.blue { border-top-color: var(--blue); }
+  .kpi.green { border-top-color: var(--green); }
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .kpi-value {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0.25rem 0 0.15rem;
+    line-height: 1.3;
+  }
+  .kpi-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  h2 {
+    font-size: 1.16rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.9rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--accent-soft);
+    border-left: 5px solid var(--accent);
+    border-radius: 4px;
+    color: var(--text);
+  }
+  h3 {
+    font-size: 1.02rem;
+    color: var(--accent-dark);
+    margin-top: 1.5rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 0.2rem;
+  }
+  p { margin: 0.65rem 0; }
+  ul, ol { padding-left: 1.45rem; margin: 0.5rem 0 0.9rem; }
+  li { margin: 0.35rem 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.85rem 0 1.3rem;
+    font-size: 0.9rem;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.55rem 0.75rem;
+    text-align: center;
+    vertical-align: top;
+  }
+  th {
+    background: #f1e6da;
+    font-weight: 700;
+    color: var(--text);
+  }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sig td {
+    background: #fdf6ef;
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .badge-sig { background: var(--accent-soft); color: var(--accent-dark); }
+  .badge-ns { background: var(--panel-alt); color: var(--muted); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+  .badge-warn { background: var(--warn-soft); color: var(--warn); }
+
+  .box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+    box-shadow: var(--shadow);
+  }
+  .box-highlight {
+    background: #fffaf5;
+    border: 1px solid #e6c7ab;
+    border-left: 5px solid var(--accent);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-blue {
+    background: #f7fafd;
+    border: 1px solid #c9dceb;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+  .box-warn {
+    background: var(--warn-soft);
+    border: 1px solid #e7cfa8;
+    border-left: 5px solid var(--warn);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 0.9rem 0 1.2rem;
+  }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .chart-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .chart-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .chart-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.45rem;
+    line-height: 1.45;
+  }
+
+  .ref-list {
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+  .ref-list li { margin-bottom: 0.45rem; }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.8rem 3.5rem; font-size: 14.5px; }
+    .chart-grid { grid-template-columns: 1fr; }
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.42rem 0.45rem; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171512;
+      --panel: #221f1b;
+      --panel-alt: #2b2722;
+      --text: #efeae3;
+      --muted: #a99f94;
+      --accent: #e07b39;
+      --accent-dark: #f29a5e;
+      --accent-soft: #3a2618;
+      --blue: #6aa4d9;
+      --blue-soft: #1c2c3a;
+      --green: #69b88d;
+      --green-soft: #1b3126;
+      --warn: #e2a24a;
+      --warn-soft: #332717;
+      --border: #3a342d;
+      --shadow: none;
+    }
+    th { background: #312921; }
+    tr.sig td { background: #2c2219; }
+    .box-highlight { background: #271f17; border-color: #5b3b22; }
+    .box-blue { background: #1a242e; border-color: #2e4860; }
+    .box-warn { background: #2c2315; border-color: #5e4722; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Heart Rhythm &middot; 2014;11(4):686&ndash;690 &middot; 学校心臓検診でWPW症候群とされた小児の臨床研究（30例）</div>
+  <h1>心電図による束枝心室副伝導路（FVP）とWPW症候群の鑑別</h1>
+  <p class="title-en">Differentiating fasciculoventricular pathway from Wolff-Parkinson-White syndrome by electrocardiography</p>
+  <div class="meta">
+    <span><strong>著者:</strong> Tsugutoshi Suzuki, Yoshihide Nakamura, Shuichiro Yoshida, Yoko Yoshida, Haruo Shintaku</span>
+    <span><strong>施設:</strong> 大阪市立総合医療センター 小児不整脈科 / 大阪市立大学大学院 小児科学</span>
+    <span><strong>DOI:</strong> <a href="https://doi.org/10.1016/j.hrthm.2013.11.018" target="_blank" rel="noopener">10.1016/j.hrthm.2013.11.018</a></span>
+    <span><strong>PMID:</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/24252285/" target="_blank" rel="noopener">24252285</a></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">目次</div>
+  <ul>
+    <li><a href="#takeaway">1. 核心まとめ</a></li>
+    <li><a href="#meta-table">2. 基本情報</a></li>
+    <li><a href="#intro">3. 背景・目的</a></li>
+    <li><a href="#methods">4. 対象と方法</a></li>
+    <li><a href="#results">5. 結果</a></li>
+    <li><a href="#discussion">6. 考察</a></li>
+    <li><a href="#limitations">7. 限界（著者の記載）</a></li>
+    <li><a href="#audit">8. 精読上の細部確認</a></li>
+    <li><a href="#refs">9. 引用文献</a></li>
+  </ul>
+</nav>
+
+<section id="takeaway">
+  <div class="box-highlight">
+    <strong>Take-Home Message（本研究の核心）</strong><br>
+    日本の学校心臓検診では、心電図でデルタ波があればFVPと区別せずWPW症候群と診断されるが、突然死のリスクがあるのはWPW症候群だけである。学校検診でWPW症候群と診断され、<strong>QRS幅120 ms以下</strong>だった小児30例にATP負荷試験を行ったところ、<strong>FVPが23例（76.7%）、WPW症候群が7例（23.3%）</strong>だった。
+    <strong>Rosenbaum分類のA型（V1誘導のR/S比 &gt; 1）6例は全例WPW症候群</strong>、<strong>B型（R/S比 &lt; 1）24例のうち23例がFVP</strong>（1例がWPW症候群）だった。年齢・PR間隔・QRS幅はFVPとWPW症候群で有意差がなかった。
+    著者らはATP負荷試験がFVPとWPW症候群の鑑別に信頼できるとし、QRS幅120 ms以下のWPW症候群とされた小児には実際にはFVPが多い可能性を指摘している。
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">対象（学校検診でWPW症候群、QRS幅 &le; 120 ms）</div>
+      <div class="kpi-value">30例</div>
+      <div class="kpi-sub">男児14・女児16<br>年齢中央値 12.7歳（6.5&ndash;15.7）</div>
+    </div>
+    <div class="kpi green">
+      <div class="kpi-label">ATP負荷試験による診断</div>
+      <div class="kpi-value">FVP 76.7%</div>
+      <div class="kpi-sub">FVP 23例（76.7%） / WPW症候群 7例（23.3%）</div>
+    </div>
+    <div class="kpi blue">
+      <div class="kpi-label">Rosenbaum分類別</div>
+      <div class="kpi-value">A型 0/6 &middot; B型 23/24</div>
+      <div class="kpi-sub">FVPの例数 / 各型の例数<br>A型は全例WPW、B型の96%がFVP</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">年齢・PR間隔・QRS幅の比較（FVP vs WPW）</div>
+      <div class="kpi-value">いずれも有意差なし</div>
+      <div class="kpi-sub"><span class="badge badge-ns">P = .92</span> <span class="badge badge-ns">P = .41</span> <span class="badge badge-ns">P = .19</span><br>年齢 / PR間隔 / QRS幅</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">大阪市の学校検診（2006年4月&ndash;2008年3月）</div>
+      <div class="kpi-value">32 / 41,576（0.08%）</div>
+      <div class="kpi-sub">小1・中1の検診でWPW症候群と診断された児</div>
+    </div>
+  </div>
+</section>
+
+<section id="meta-table">
+  <h2>2. 基本情報</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:24%">タイトル（英語）</th><td>Differentiating fasciculoventricular pathway from Wolff-Parkinson-White syndrome by electrocardiography</td></tr>
+      <tr><th>タイトル（日本語訳）</th><td>心電図による束枝心室副伝導路（FVP）とWPW症候群の鑑別</td></tr>
+      <tr><th>著者（全名）</th><td>Tsugutoshi Suzuki, MD<sup>1</sup>; Yoshihide Nakamura, MD<sup>1</sup>; Shuichiro Yoshida, MD<sup>1</sup>; Yoko Yoshida, MD<sup>1</sup>; Haruo Shintaku, MD, PhD<sup>2</sup></td></tr>
+      <tr><th>所属施設</th><td><sup>1</sup> Department of Pediatric Electrophysiology, Pediatric Medical Care Center, Osaka City General Hospital, Osaka, Japan（大阪市立総合医療センター 小児医療センター 小児不整脈科）<br><sup>2</sup> Department of Pediatrics, Osaka City University Graduate School of Medicine, Osaka, Japan（大阪市立大学大学院 小児科学）</td></tr>
+      <tr><th>論文の種類</th><td>臨床研究（学校検診で抽出された小児30例のATP負荷試験）。PDFに論文区分の表記なし</td></tr>
+      <tr><th>掲載誌・年</th><td><em>Heart Rhythm</em>, 2014; 11(4): 686&ndash;690（Vol 11, No 4, April 2014）</td></tr>
+      <tr><th>DOI / PMID</th><td><a href="https://doi.org/10.1016/j.hrthm.2013.11.018" target="_blank" rel="noopener">10.1016/j.hrthm.2013.11.018</a> / <a href="https://pubmed.ncbi.nlm.nih.gov/24252285/" target="_blank" rel="noopener">24252285</a>（PMIDは本サイト papers.html の記載。PDFには記載なし）</td></tr>
+      <tr><th>キーワード</th><td>ATP stress testing; Atrioventricular pathway; Delta wave; Electrocardiogram; Fasciculoventricular pathway; Preexcitation syndrome; Wolff-Parkinson-White syndrome</td></tr>
+      <tr><th>利益相反・助成</th><td>PDFに記載なし（読み取れず）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="intro">
+  <h2>3. 背景と目的（Introduction）</h2>
+  <p>日本では小学1年生と中学1年生が心電図による学校心臓検診を受ける。副伝導路をもつWPW症候群はこの検診で頻繁に見つかる疾患の一つで、心電図でデルタ波を認めて診断され、房室回帰性頻拍と心房細動による心臓突然死のリスクがある。一方、デルタ波は<strong>束枝心室副伝導路（FVP）</strong>でも認められるが、FVPの患者には頻拍発作や突然死のリスクがない。正確に鑑別するには追加検査が必要である。</p>
+  <p>電気生理学的検査が標準だが、アデノシン負荷試験は非侵襲的な代替法で、やはり正確な鑑別診断ができる。FVPは、動悸などの症状で受診した患者の電気生理学的検査に基づく報告では、早期興奮症候群の1.2%〜5.1%を占めるまれな病態とされる。しかし、無症状の早期興奮患者でのFVPの割合はこれまで報告されていない。</p>
+  <p><strong>目的:</strong> 学校心臓検診でWPW症候群と診断され、QRS幅が120 ms以下だった小児を対象に、アデノシン（ATP）負荷試験でFVPを鑑別すること。</p>
+</section>
+
+<section id="methods">
+  <h2>4. 対象と方法（Methods）</h2>
+
+  <h3>対象</h3>
+  <ul>
+    <li><strong>2つの対象群:</strong> 大阪市（Osaka City）の小児と、大阪府内のそれ以外の市の小児。いずれも学校心臓検診でWPW症候群と診断され、受診した。学校検診での診断は、デルタ波の検出のみに基づく。</li>
+    <li><strong>期間:</strong> 2006年4月〜（abstractと結果は2008年3月まで、Methodsは「March 2009」。第8節参照）。</li>
+    <li><strong>組み入れ基準:</strong> 心電図を見直し、<strong>QRS幅 &le; 120 ms</strong>の患者のみ。</li>
+    <li><strong>除外基準:</strong> 冠動脈疾患および/または喘息の既往。</li>
+    <li><strong>倫理:</strong> 施設の倫理委員会が審査・承認。疾患・検査方法・リスクの説明後、全患者から文書による同意を取得。</li>
+  </ul>
+
+  <h3>検査・診断基準</h3>
+  <div class="box">
+    <ul>
+      <li><strong>全例に実施:</strong> スクリーニング心エコー、アデノシン（ATP）負荷試験、プロカインアミド試験。</li>
+      <li><strong>ATP負荷試験:</strong> 洞調律中に、I、II、aVL、V1、V4、V6誘導の心電図を連続モニターしながら、ATP 0.3〜0.4 mg/kgを静脈内に急速投与。</li>
+      <li><strong>WPW症候群の診断:</strong> QRS形態が完全な早期興奮に変化し、PR間隔は変わらず、房室ブロックを生じなかった場合。</li>
+      <li><strong>FVPの診断:</strong> QRS波形が変化せずに房室ブロック（伝導しないP波が1つでもあれば該当）が生じた場合、またはQRS形態が変化せずにPR間隔が40 ms以上延長した場合。</li>
+      <li><strong>プロカインアミド試験:</strong> 状態が安定した後に10 mg/kgを5分で投与し、デルタ波の有無で副伝導路伝導が遮断されたかを確認。</li>
+      <li><strong>Rosenbaum分類（文献9）:</strong> V1誘導のR/S比が1より大きいものをA型（左側副伝導路を示す）、1より小さいものをB型（右側副伝導路を示す）に分類。</li>
+    </ul>
+  </div>
+
+  <h3>比較項目と統計</h3>
+  <p>FVP群とWPW症候群群で年齢、PR間隔、QRS幅を比較。QRS幅・PR間隔は心電図自動解析装置（Nihon Kohden）で測定。統計はWilcoxon/Kruskal-Wallis検定、JMP（SAS Institute）を使用。</p>
+</section>
+
+<section id="results">
+  <h2>5. 結果（Results）</h2>
+
+  <h3>対象集団（Table 1の転記と本文）</h3>
+  <table>
+    <thead>
+      <tr><th style="width:46%">項目</th><th>大阪市</th><th>大阪府内のそれ以外の市</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2年間の検診受診者数</td><td>41,576</td><td>N/A</td></tr>
+      <tr><td>WPW症候群と診断</td><td>32</td><td>N/A</td></tr>
+      <tr><td>　QRS幅 &gt; 120 ms</td><td>12</td><td>N/A</td></tr>
+      <tr><td>　QRS幅 &le; 120 ms</td><td>20</td><td>N/A</td></tr>
+      <tr><td>当院を受診</td><td>19</td><td>N/A</td></tr>
+      <tr><td>　QRS幅 &gt; 120 ms</td><td>8</td><td>N/A</td></tr>
+      <tr><td>　QRS幅 &le; 120 ms*</td><td>11</td><td>19</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">* これらの症例が研究に組み入れられた（合計 n = 30）（原表の脚注）。N/A は原表の表記。</p>
+  <ul>
+    <li>大阪市では2006年4月〜2008年3月の2年間に小学1年生・中学1年生41,576人が心臓検診を受け、<strong>32人（0.08%）がWPW症候群と診断</strong>された。QRS幅は12人（37%）が120 ms超、20人（62%）が120 ms以下。</li>
+    <li>32人のうち19人が当院を受診し、11人（57.9%）がQRS幅120 ms以下で組み入れ。これに、大阪市外から当院を受診し同様に学校検診でWPW症候群と診断されQRS幅120 ms以下だった19人を加え、<strong>計30例</strong>（男14・女16、年齢中央値12.7歳、範囲6.5&ndash;15.7歳）。</li>
+    <li>スクリーニング心エコーは全例で心機能正常で、肥大型心筋症やEbstein奇形などの異常所見はなかった。冠動脈疾患・喘息の患者もいなかった。</li>
+  </ul>
+
+  <h3>Table 2　30例の背景（原表の転記）</h3>
+  <table>
+    <thead>
+      <tr><th style="width:40%">項目</th><th>中央値</th><th>範囲</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>年齢（歳）</td><td>12.7</td><td>6.5&ndash;15.7</td></tr>
+      <tr><td>QRS幅（ms）</td><td>95</td><td>68&ndash;116</td></tr>
+      <tr><td>PR間隔（ms）</td><td>120</td><td>100&ndash;148</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">原表の脚注: 男14・女16、A型6・B型24。</p>
+
+  <h3>ATP負荷試験とRosenbaum分類（Figures 1・2）</h3>
+  <ul>
+    <li>Rosenbaum分類ではA型6例、B型24例。ATP負荷試験の結果、<strong>FVP 23例（76.7%）、WPW症候群 7例（23.3%）</strong>。</li>
+    <li><strong>A型6例は全例がWPW症候群</strong>。B型ではFVPが23例、WPW症候群が1例。</li>
+    <li><strong>プロカインアミド試験</strong>で副伝導路の遮断（デルタ波の消失）が起きたのは、WPW症候群7例中3例、FVP 23例中3例。残りでは遮断されなかった。</li>
+  </ul>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">(a) ATP負荷試験による診断（n = 30）</div>
+      <svg viewBox="0 0 380 84" width="100%" aria-label="ATP負荷試験による診断（n=30）">
+<rect x="0" y="0" width="380" height="84" fill="transparent"/>
+<line x1="90" y1="6" x2="90" y2="78" stroke="#8a8177" stroke-width="1.2"/>
+<text x="84" y="26" font-size="11" fill="#6b645c" text-anchor="end">FVP</text>
+<rect x="90" y="14" width="190.0" height="18" fill="#2b5b84" rx="2"/>
+<text x="285.0" y="27" font-size="11" fill="#6b645c">23例（76.7%）</text>
+<text x="84" y="60" font-size="11" fill="#6b645c" text-anchor="end">WPW症候群</text>
+<rect x="90" y="48" width="57.8" height="18" fill="#b5541a" rx="2"/>
+<text x="152.8" y="61" font-size="11" fill="#6b645c">7例（23.3%）</text>
+</svg>
+      <div class="chart-caption">Figure 1 の数値。QRS幅120 ms以下でWPW症候群とされた小児の76.7%が実際にはFVPだった。</div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">(b) Rosenbaum分類別の内訳</div>
+      <svg viewBox="0 0 380 150" width="100%" aria-label="Rosenbaum分類別のFVPとWPW症候群の割合">
+        <rect x="0" y="0" width="380" height="150" fill="transparent"/>
+        <rect x="92" y="8" width="12" height="10" fill="#2b5b84" rx="2"/>
+        <text x="109" y="17" font-size="11" fill="#6b645c">FVP</text>
+        <rect x="162" y="8" width="12" height="10" fill="#b5541a" rx="2"/>
+        <text x="179" y="17" font-size="11" fill="#6b645c">WPW症候群</text>
+        <text x="86" y="52" font-size="11.5" fill="#6b645c" text-anchor="end">A型（n=6）</text>
+        <rect x="92" y="36" width="270" height="24" fill="#b5541a" rx="2"/>
+        <text x="227.0" y="53" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">WPW 6/6（100%）</text>
+        <text x="92" y="76" font-size="10.5" fill="#6b645c">FVP 0/6</text>
+        <text x="86" y="112" font-size="11.5" fill="#6b645c" text-anchor="end">B型（n=24）</text>
+        <rect x="92" y="96" width="258.8" height="24" fill="#2b5b84" rx="2"/>
+        <rect x="350.8" y="96" width="11.2" height="24" fill="#b5541a" rx="2"/>
+        <text x="221.4" y="113" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">FVP 23/24（96%）</text>
+        <text x="362" y="136" font-size="10.5" fill="#b5541a" text-anchor="end">WPW 1/24（4%）</text>
+      </svg>
+      <div class="chart-caption">Figure 2 の数値。A型（左側副伝導路）は全例WPW症候群、B型（右側副伝導路）は24例中23例がFVP。</div>
+    </div>
+  </div>
+
+  <h3>Table 3　FVPとWPW症候群の比較（原表の転記）</h3>
+  <table>
+    <thead>
+      <tr><th style="width:34%">項目</th><th>FVP（n = 23）</th><th>WPW症候群（n = 7）</th><th><em>P</em>値</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>年齢（歳）</td><td>13.5（7.0&ndash;15.8）</td><td>12.6（6.6&ndash;15.1）</td><td>.92 <span class="badge badge-ns">NS</span></td></tr>
+      <tr><td>PR間隔（ms）</td><td>126（108&ndash;148）</td><td>118（100&ndash;142）</td><td>.41 <span class="badge badge-ns">NS</span></td></tr>
+      <tr><td>QRS幅（ms）</td><td>94（68&ndash;108）</td><td>104（76&ndash;116）</td><td>.19 <span class="badge badge-ns">NS</span></td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:0.82rem; color:var(--muted); margin-top:-0.8rem;">値は中央値（最小&ndash;最大）。検定はWilcoxon/Kruskal-Wallis。</p>
+
+  <h3>症例の提示（Figures 3・4）</h3>
+  <ul>
+    <li><strong>B型でFVPと診断された例（Figure 3）:</strong> 13歳女児。明瞭なデルタ波、QRS幅108 ms、PR間隔114 ms（心拍数63/分、小さいデルタ波）。ATP負荷で、QRS波形の変化を伴わない一過性の完全房室ブロックが生じ、FVPと診断。プロカインアミド10 mg/kgで副伝導路の伝導ブロックが生じてデルタ波が消失し、診断を裏付けた。</li>
+    <li><strong>B型でWPW症候群と診断された唯一の例（Figure 4）:</strong> 15歳女児、QRS幅70 ms、PR間隔118 ms（心拍数76/分）。アデノシン負荷でQRSは広くなったがPR間隔は不変で、WPW症候群と診断。図説明には、経皮的中隔心筋アブレーションを受け、右前斜位・左前斜位像で左後中隔の副伝導路が確認されたとの記載がある。</li>
+  </ul>
+</section>
+
+<section id="discussion">
+  <h2>6. 考察（Discussion）</h2>
+
+  <h3>学校検診の基準と心電図による鑑別の難しさ</h3>
+  <ul>
+    <li>日本の学校心臓検診のガイドラインでは、WPW症候群の診断基準は、中学生でQRS幅 &gt; 120 ms・PR間隔 &le; 120 ms・心室興奮時間（VAT）&ge; 60 ms、小学生でQRS幅 &ge; 100 ms・PR間隔 &le; 100 ms・VAT &ge; 50 ms。ただし実際には、基準を満たさなくても頻拍のリスクのあるWPW患者が一部いるため、デルタ波を示す小児は全員WPW症候群と診断して管理されている。</li>
+    <li>大きなデルタ波と広いQRS幅がある場合や頻拍の既往がある場合は、学校でFVPを除外できる（文献5）。デルタ波が小さくQRS幅が短い場合は、心電図による鑑別診断が難しい。Sternickらは中隔の副伝導路を持つWPW症候群とFVPの心電図を比較し、QRSが狭いことが最も有用な特徴としたが、QRS波形による鑑別は困難だった。電気生理学的検査は侵襲的である。</li>
+  </ul>
+
+  <h3>他の検査との比較</h3>
+  <ul>
+    <li><strong>トレッドミル検査:</strong> 理論上は鑑別できるはずだが、実際にはFVPでも小さいデルタ波やQRS波形の変化が見られる。本研究で一部の患者に行ったが、明確な鑑別基準は確立できなかった。</li>
+    <li><strong>Holter心電図:</strong> 信頼できる方法。心房期外収縮が1回でもあればQRS波形の変化で鑑別でき、QRSが広くなればWPW症候群、変わらなければFVP。期外収縮がなくても、WPW症候群では心拍数が最小になる範囲で房室伝導が低下するためデルタ波が目立つようになり、FVPではQRS波形は心拍数の影響を受けない。</li>
+    <li><strong>ATP負荷試験:</strong> 非侵襲的で外来で簡単に行える。リスクは喘息発作、虚血症状、素因のある患者での心室細動。本研究では喘息・冠動脈疾患がないことを確認して実施し、これらの合併症はなかった。急速投与中に、ほてり、倦怠感、胸痛、呼吸困難が生じうるが、通常は約20秒で消失し、検査結果に影響しなかった。すべて外来で、約10分で終了した。</li>
+    <li><strong>プロカインアミド試験:</strong> 全例で実施。WPW症候群の7例中4例、FVPの23例中20例で副伝導路は遮断されず、プロカインアミド試験で副伝導路の存在を示すのは難しいと結論した。</li>
+  </ul>
+
+  <h3>Rosenbaum分類の有用性</h3>
+  <p>B型（右側または中隔の副伝導路）のWPW症候群は、通常はデルタ波が大きくQRS幅が120 ms超となるため診断は難しくない。A型（左側）ではデルタ波が小さくQRS幅が120 ms以下のことが多く、特に房室伝導の良い小児ではFVPとの鑑別が難しいことがある。本研究は、QRS幅が120 ms以下のとき、<strong>V1誘導のR/S比が1超のA型はWPW症候群である可能性が高く、1未満のB型はFVPである可能性が高い</strong>ことを示す。Figure 4の症例はB型で唯一WPW症候群と診断された例で、12誘導心電図だけでは他のFVPと区別できず、アデノシン負荷試験などの追加検査が必要な例だとした。</p>
+
+  <h3>頻度</h3>
+  <ul>
+    <li>大阪市の2年間の検診で、WPW症候群と診断（または誤診）されたのは32人（0.08%）。これはMungerらの報告（WPW症候群の発生率0.16%〜0.04%）に近いが、そのうちFVPが何人かは不明。</li>
+    <li>Ratnasamyらは、WPW症候群と診断された215人のうち11人（5.1%）が電気生理学的検査でFVPと分かったと報告。Sternickらは電気生理学的検査を受けた患者の1.2%（4/332）。ただしこれらは症状のあるWPW症候群で電気生理学的評価を受けた患者の報告で、大半が無症状のFVPの実際の頻度を反映しない。</li>
+    <li>本研究では、学校検診でWPW症候群と診断されQRS幅120 ms以下だった小児の<strong>約77%がATP負荷試験でFVP</strong>と診断された。FVPはまれと考えられているが、無症状のFVP患者がWPW症候群と誤診される割合は、従来考えられていたより有意に高い可能性があるとした。</li>
+    <li>ただし、大阪市の検診でWPW症候群と診断された全員が当院を受診したわけではなく、対象に大阪市外の地区の小児が含まれるため、FVPの発生率は本研究では確定できなかった。</li>
+  </ul>
+
+  <h3>その他の病態</h3>
+  <ul>
+    <li><strong>atriofascicular pathway（心房束枝路）:</strong> デルタ波を伴う別の病態で、ATP負荷でPR間隔とQRS形態の両方が変わると予測される。本研究では経験していないが、ATP負荷試験で心電図の特徴を調べることには臨床的意義があるとした。</li>
+    <li><strong>PRKAG2変異:</strong> Sternickらは、FVPと肥大型心筋症におけるPRKAG2変異の役割を報告（変異のあるFVP患者の30%が肥大型心筋症、変異のないFVP患者には肥大型心筋症なし）。本研究では、FVP・WPW症候群のいずれも心エコーで肥大型心筋症の所見はなかった。今後、学校検診で診断された肥大型心筋症とWPW症候群の患者を対象とした研究が興味深いとした。</li>
+  </ul>
+
+  <h3>臨床的意義と結論（著者）</h3>
+  <p>FVPとWPW症候群は危険度が全く異なるため、鑑別は重要である。本研究でFVPと診断された小児は、学校で特別な管理を必要としない区分に再分類された。残りの患者は引き続き管理が必要な区分にとどまるが、激しい運動には耐えうる可能性がある（WPW症候群の学童の管理は議論が多いとも述べている）。WPW症候群の正確な診断を優先すべきで、FVPの真の頻度とATP負荷試験に基づく心電図の特徴を調べるため、標本数を定めたさらなる研究が必要とした。</p>
+  <p><strong>結論:</strong> ATP負荷試験はFVPとWPW症候群の忍容性が高く信頼できる鑑別法である。学校検診でWPW症候群と診断されQRS幅120 ms以下だった小児の約77%がFVPで、FVPはB型に多く、A型は全例WPW症候群だった。真のFVPとWPW症候群の頻度の再評価が今後の研究で推奨される。</p>
+</section>
+
+<section id="limitations">
+  <h2>7. 限界（著者の記載）</h2>
+  <p>「限界」としての独立した節はなく、論文中に限界として明示した記載はない。考察中の次の記述が該当する。</p>
+  <ol>
+    <li>大阪市の検診でWPW症候群と診断された全員が当院を受診したわけではなく、対象に大阪市外の地区の小児が含まれるため、FVPの発生率を確定できなかった。</li>
+    <li>FVPの真の頻度とATP負荷試験に基づく心電図の特徴を調べるには、標本数を定めた研究が必要である。</li>
+  </ol>
+</section>
+
+<section id="audit">
+  <h2>8. 精読上の細部確認・編集上の留意点</h2>
+  <div class="box-warn">
+    <p style="margin-top:0">PDFの本文・表を照合して確認できた不整合（引用時の注意点）:</p>
+    <ul style="margin-bottom:0">
+      <li><strong>検診対象期間:</strong> abstractとResultsは「2006年4月〜2008年3月」（2年間）と記載。一方、Methods（p.687）は「between April 2006 and March 2009」と記載している。</li>
+      <li><strong>年齢の範囲:</strong> Table 3のFVP群の最大年齢は15.8歳、WPW症候群群の最小年齢は6.6歳だが、Table 2とabstractの30例全体の年齢範囲は6.5&ndash;15.7歳で、両表の範囲が合わない（全体の最大15.7歳がFVP群の最大15.8歳より小さく、全体の最小6.5歳はどちらの群の最小にも当たらない）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <h2>9. 引用文献一覧（全12編）</h2>
+  <ol class="ref-list">
+    <li>Cain N, Irving C, Webber S, Beeman L, Arora G. Natural history of Wolff-Parkinson-White syndrome diagnosed in childhood. <em>Am J Cardiol</em>. 2013; 112: 961&ndash;965.</li>
+    <li>Josephson ME. Preexcitation syndromes. In: Josephson ME, ed. <em>Clinical Cardiac Electrophysiology: Techniques and Interpretations</em>. Philadelphia: Lippincott Williams &amp; Wilkins; 2002: 419&ndash;421.</li>
+    <li>De Ponti R, Salerno-Uriarte JA. &ldquo;Mahaim&rdquo; fasciculoventricular fibers: rare variant of ventricular preexcitation or subtle clinical problem? <em>Heart Rhythm</em>. 2005; 2: 7&ndash;9.</li>
+    <li>Sternick EB, Gerken LM, Vrandecic MO, Wellens HJ. Fasciculoventricular pathways: clinical and electrophysiologic characteristics of a variant of preexcitation. <em>J Cardiovasc Electrophysiol</em>. 2003; 14: 1057&ndash;1063.</li>
+    <li>Sternick EB, Rodriguez L-M, Gerken LM, Wellens HJ. Electrocardiogram in patients with fasciculoventricular pathways: a comparative study with anteroseptal and midseptal accessory pathways. <em>Heart Rhythm</em>. 2005; 2: 1&ndash;6.</li>
+    <li>Ratnasamy C, Khan D, Wolff GS, Young ML. Clinical and electrophysiological characteristics of fasciculoventricular fibers in children. <em>Int J Cardiol</em>. 2008; 123: 257&ndash;262.</li>
+    <li>Gallagher JJ, Smith WM, Kasell JH, et al. Role of Mahaim fibers in cardiac arrhythmias in man. <em>Circulation</em>. 1981; 64: 176&ndash;189.</li>
+    <li>Abbott JA, Scheinman MM, Morady F, et al. Coexistent Mahaim and Kent accessory connections: diagnostic and therapeutic implications. <em>J Am Coll Cardiol</em>. 1987; 10: 364&ndash;372.</li>
+    <li>Rosenbaum FF, Hecht HH, Wilson FN, Johnston FD. The potential variations of the thorax and the esophagus in anomalous atrioventricular excitation (Wolff-Parkinson-White syndrome). <em>Am Heart J</em>. 1945; 29: 281&ndash;326.</li>
+    <li>Gaita F, Giustetto C, Riccardi R, Mangiardi L, Brusca A. Stress and pharmacologic tests as methods to identify patients with Wolff-Parkinson-White syndrome at risk of sudden death. <em>Am J Cardiol</em>. 1989; 64: 487&ndash;490.</li>
+    <li>Munger TM, Packer DL, Hammill SC, et al. A population study of the natural history of Wolff-Parkinson-White syndrome in Olmsted County, Minnesota, 1953&ndash;1989. <em>Circulation</em>. 1993; 87: 866&ndash;873.</li>
+    <li>Sternick EB, Oliva A, Gerken LM, et al. Clinical, electrocardiographic, and electrophysiologic characteristics of patients with a fasciculoventricular pathway: the role of PRKAG2 mutation. <em>Heart Rhythm</em>. 2011; 8: 58&ndash;64.</li>
+  </ol>
+</section>
+
+<footer>
+  作成日: 2026-12-04 &middot; 元PDFを精読して作成
+</footer>
+
+</div>
+</body>
+</html>
