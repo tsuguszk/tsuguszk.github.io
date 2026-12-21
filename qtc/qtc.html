@@ -848,7 +848,7 @@
     <div class="container">
         <div class="top-bar">
             <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
-                <h1>📈 QTc解析 <span style="font-size: 0.5em; color: #888; font-weight: normal;">ver 2.7 : 2026/11/12
+                <h1>📈 QTc解析 <span style="font-size: 0.5em; color: #888; font-weight: normal;">ver 2.8 : 2026/12/21
                         update</span></h1>
                 <div
                     style="background: rgba(220, 53, 69, 0.12); border: 1.5px solid #dc3545; border-radius: 8px; padding: 6px 14px; color: #ff6b6b; font-size: 0.82em; line-height: 1.5; white-space: nowrap;">
@@ -991,7 +991,8 @@
             const pxPerSec = calPresets[mode];
             highlightPresetButton(mode);
 
-            // 抽出モード: ホルター(フクダ)は色付き波形なので 'holter'、それ以外（日本光電を含む）は黒波形で 'standard'
+            // 抽出モード: ホルター(フクダ)は色付き波形なので 'holter'、それ以外（日本光電を含む）は黒波形で 'standard'。
+            // グレー心電図と判定済みの画像は、ホルター以外のプリセットでもグレー心電図モードのまま。
             const extractionMode = (mode === 'holter') ? 'holter' : 'standard';
 
             for (let idx of [1, 2]) {
@@ -1002,7 +1003,11 @@
 
                 state.pxPerSec = pxPerSec;
                 state.calMethod = 'preset-' + mode;
-                state.extractionMode = extractionMode;
+                if (state.grayData && extractionMode !== 'holter') {
+                    state.extractionMode = 'gray'; state.imgData = state.grayData;
+                } else {
+                    state.extractionMode = extractionMode; state.imgData = state.rawImgData || state.imgData;
+                }
 
                 updateCalDisplay(idx, pxPerSec, state.calMethod);
 
@@ -1421,6 +1426,7 @@
 
             // 1. Calibration
             let pxPerSec, calMethod, extractionMode;
+            let analysisData = imgData, grayData = null;   // gray モードでは格子を除いた画像で解析する
 
             // 2枚目の画像は1枚目と同じキャリブレーションを使用
             if (index === 2 && canvasRegistry[1] && canvasRegistry[1].canvas.appState) {
@@ -1428,18 +1434,26 @@
                 pxPerSec = state1.pxPerSec;
                 calMethod = state1.calMethod;
                 extractionMode = state1.extractionMode;
+                if (extractionMode === 'gray') {
+                    grayData = analyzeGrayImage(imgData, width, height, pxPerSec / 25).data;
+                    analysisData = grayData;
+                }
             } else {
-                const calResult = detectCalibration(imgData, width, height);
+                // 抽出モードは px/sec ではなく波形の色と方眼で決める
+                //   色付き波形＝holter、赤方眼の黒波形＝standard、グレー方眼の黒波形＝gray
+                const prep = prepareAnalysis(imgData, width, height);
+                const calResult = prep.cal;
                 const detectedLabel = document.getElementById('detectedCalValue');
-                // 抽出モードは px/sec ではなく波形の色で決める（黒＝standard、色付き＝holter）
-                extractionMode = (detectTraceKind(imgData, width, height) === 'black') ? 'standard' : 'holter';
+                extractionMode = prep.extractionMode;
+                if (extractionMode === 'gray') { grayData = prep.data; analysisData = grayData; }
 
                 if (calResult.confident) {
                     // 方眼から実測した値をそのまま使う（プリセットへは丸めない）
                     pxPerSec = calResult.pxPerSec;
                     calMethod = 'auto-grid';
                     document.querySelectorAll('.cal-preset-btn').forEach(b => b.classList.remove('active'));
-                    if (detectedLabel) detectedLabel.textContent = `自動計測: 25mm(1s) = ${pxPerSec}px（グリッド実測）`;
+                    const how = extractionMode === 'gray' ? 'グレー心電図・グリッド実測' : 'グリッド実測';
+                    if (detectedLabel) detectedLabel.textContent = `自動計測: 25mm(1s) = ${pxPerSec}px（${how}）`;
                 } else {
                     // 方眼が読めなかったときは 100% プリセットを仮に当て、手動調整を促す
                     calMethod = 'grid-fallback';
@@ -1452,9 +1466,9 @@
             updateCalDisplay(index, pxPerSec, calMethod);
 
             const appState = {
-                img, imgData, width, height, pxPerSec,
+                img, imgData: analysisData, rawImgData: imgData, grayData, width, height, pxPerSec,
                 calMethod,
-                extractionMode, // 'standard' or 'holter'
+                extractionMode, // 'standard' / 'holter' / 'gray'（gray は格子を除いた画像を standard と同じ手順で解析）
                 rPeaks: [], manualTEnds: {}, manualQOnsets: {}, manualTPeaks: {}, manualBaselines: {}, beats: [],
                 index, channel: 'black', // only used in holter mode
                 calX: 20, calY: 20, calH: 16
@@ -1500,7 +1514,7 @@
                 signal = extractSignalHolter(imgData, width, height, state.channel);
 
             } else {
-                // --- Standard: 赤方眼紙上の黒波形 ---
+                // --- Standard: 赤方眼紙上の黒波形（gray: 格子を除いたグレー心電図も同じ手順） ---
                 if (chBar) chBar.classList.add('hidden'); // Hide channel bar
 
                 signal = extractSignalStandard(imgData, width, height);
@@ -2159,13 +2173,323 @@
                     const pxPerSec = Math.round(mm * 250) / 10;   // 0.1px/s 刻み
                     if (pxPerSec < 55 || pxPerSec > 750) continue;
                     return {
-                        pxPerSec, method: 'auto-grid', confident: true,
+                        pxPerSec, method: 'auto-grid', confident: true, kind,
                         debug: `${kind === 'red' ? (minorGrid ? '赤方眼(5mm線+1mm点)' : '赤方眼') : '灰格子'} 間隔${fit.p.toFixed(2)}px(=${Math.round(fit.p / mm)}mm) 線${fit.n}本 ` +
                             `残差${(rr * 100).toFixed(1)}% 充足${(fit.coverage * 100).toFixed(0)}% → 1mm=${mm.toFixed(3)}px → 25mm(1s)=${pxPerSec}px`
                     };
                 }
             }
             return { pxPerSec: 0, method: 'none', confident: false, debug: '格子を検出できませんでした' };
+        }
+
+        // ============================================================
+        // グレー心電図モード（ver 2.8）
+        //   無彩色の方眼（実線・点線・1mm点）に黒い波形が載った画像（スキャン等）用。
+        //   格子点が波形と同じくらい暗いため、輝度だけでは波形と格子を分けられない。
+        //   「つながった形」で分ける:
+        //     1. grayLuminance       : 透明画素を白にし、照明むらを背景で割って平坦化
+        //     2. grayTraceMask       : 暗画素の連結成分のうち、芯が十分に黒く大きいもの＝波形
+        //     3. detectCalibrationGray: 波形を除いた格子画素から周期を求め、1mm/5mm を解釈
+        //     4. grayCleanImage      : 波形以外を白にした画像を作り、以降は標準モードの
+        //                              抽出・計測（extractSignalStandard 以下）をそのまま使う
+        // ============================================================
+        const GRAY_TRACE_LUM = 140;   // 連結判定の輝度上限（平坦化後）。格子点もここに入るが形で除く
+
+        // 平坦化した輝度。背景＝32px ブロックごとの輝度90%点を双線形補間したもの。
+        function grayLuminance(imgData, width, height) {
+            const n = width * height, L = new Float32Array(n);
+            for (let p = 0, i = 0; p < n; p++, i += 4) {
+                L[p] = imgData[i + 3] < 128 ? 255
+                    : 0.299 * imgData[i] + 0.587 * imgData[i + 1] + 0.114 * imgData[i + 2];
+            }
+            const B = 32, bw = Math.ceil(width / B), bh = Math.ceil(height / B);
+            const bg = new Float32Array(bw * bh), hist = new Uint32Array(256);
+            for (let by = 0; by < bh; by++) for (let bx = 0; bx < bw; bx++) {
+                hist.fill(0); let cnt = 0;
+                for (let y = by * B; y < Math.min(height, by * B + B); y++)
+                    for (let x = bx * B; x < Math.min(width, bx * B + B); x++) { hist[L[y * width + x] | 0]++; cnt++; }
+                let acc = 0, v = 255;
+                for (let k = 0; k < 256; k++) { acc += hist[k]; if (acc >= 0.9 * cnt) { v = k; break; } }
+                bg[by * bw + bx] = Math.max(80, v);
+            }
+            for (let y = 0; y < height; y++) {
+                const fy = Math.min(bh - 1, Math.max(0, (y - B / 2) / B)), y0 = Math.floor(fy), y1 = Math.min(bh - 1, y0 + 1), ty = fy - y0;
+                for (let x = 0; x < width; x++) {
+                    const fx = Math.min(bw - 1, Math.max(0, (x - B / 2) / B)), x0 = Math.floor(fx), x1 = Math.min(bw - 1, x0 + 1), tx = fx - x0;
+                    const b = (bg[y0 * bw + x0] * (1 - tx) + bg[y0 * bw + x1] * tx) * (1 - ty)
+                            + (bg[y1 * bw + x0] * (1 - tx) + bg[y1 * bw + x1] * tx) * ty;
+                    const p = y * width + x;
+                    L[p] = Math.min(255, L[p] * 250 / b);
+                }
+            }
+            return L;
+        }
+
+        // 波形マスク。輝度 GRAY_TRACE_LUM 未満の8連結成分を作り、
+        //   ・芯（最暗部+35 以下）の画素が 15 個以上ある（格子点は芯が小さい）
+        //   ・外接矩形の長辺が minSpan px 以上（mmPx が分かれば 4mm）
+        // を満たす成分を波形とする。
+        function grayTraceMask(L, width, height, mmPx) {
+            const n = width * height;
+            // 芯の閾値: 画像全体の暗い側 0.2% 点 + 35（30〜90 に制限）
+            const hist = new Uint32Array(256);
+            for (let p = 0; p < n; p++) hist[L[p] | 0]++;
+            let acc = 0, dark = 0;
+            for (let k = 0; k < 256; k++) { acc += hist[k]; if (acc >= 0.002 * n) { dark = k; break; } }
+            const coreT = Math.min(90, Math.max(30, dark + 35));
+            const minSpan = mmPx ? Math.max(10, 4 * mmPx) : 10;
+
+            const lab = new Int32Array(n).fill(-1), stack = new Int32Array(n), mask = new Uint8Array(n);
+            const members = [];
+            let nComp = 0;
+            for (let s = 0; s < n; s++) {
+                if (lab[s] !== -1 || L[s] >= GRAY_TRACE_LUM) continue;
+                let sp = 0, core = 0, x0 = width, x1 = -1, y0 = height, y1 = -1;
+                members.length = 0;
+                stack[sp++] = s; lab[s] = nComp;
+                while (sp) {
+                    const p = stack[--sp]; members.push(p);
+                    const x = p % width, y = (p - x) / width;
+                    if (L[p] <= coreT) core++;
+                    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+                    for (let dy = -1; dy <= 1; dy++) {
+                        const yy = y + dy; if (yy < 0 || yy >= height) continue;
+                        for (let dx = -1; dx <= 1; dx++) {
+                            const xx = x + dx; if (xx < 0 || xx >= width) continue;
+                            const q = yy * width + xx;
+                            if (lab[q] === -1 && L[q] < GRAY_TRACE_LUM) { lab[q] = nComp; stack[sp++] = q; }
+                        }
+                    }
+                }
+                const span = Math.max(x1 - x0 + 1, y1 - y0 + 1);
+                // 画像の縁に沿った直線（スキャンの枠・切り抜きの縁）は波形ではない
+                const edgeLine = (y1 - y0 <= 2 && x1 - x0 > 0.5 * width) || (x1 - x0 <= 2 && y1 - y0 > 0.5 * height);
+                if (core >= 15 && span >= minSpan && !edgeLine) for (const p of members) mask[p] = 1;
+                nComp++;
+            }
+            return mask;
+        }
+
+        // 波形以外を白にした RGBA。以降の抽出・中心線追跡はこの画像で行う。
+        function grayCleanImage(imgData, mask) {
+            const out = new Uint8ClampedArray(imgData.length);
+            for (let p = 0, i = 0; p < mask.length; p++, i += 4) {
+                if (mask[p]) {
+                    out[i] = imgData[i]; out[i + 1] = imgData[i + 1]; out[i + 2] = imgData[i + 2];
+                } else { out[i] = out[i + 1] = out[i + 2] = 255; }
+                out[i + 3] = 255;
+            }
+            return out;
+        }
+
+        // 格子の強さの列（axis='x'）／行（axis='y'）プロファイル。波形とその周囲 2px は除く。
+        function grayGridProfile(L, mask, width, height, axis) {
+            const len = axis === 'x' ? width : height, prof = new Float32Array(len);
+            for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+                const p = y * width + x;
+                let near = false;
+                for (let dy = -2; dy <= 2 && !near; dy++) {
+                    const yy = y + dy; if (yy < 0 || yy >= height) continue;
+                    for (let dx = -2; dx <= 2; dx++) {
+                        const xx = x + dx; if (xx < 0 || xx >= width) continue;
+                        if (mask[yy * width + xx]) { near = true; break; }
+                    }
+                }
+                if (near) continue;
+                let w = (235 - L[p]) / 100;
+                if (w <= 0) continue; if (w > 1) w = 1;
+                prof[axis === 'x' ? x : y] += w;
+            }
+            return prof;
+        }
+
+        // 格子の縦線が「点の列」か「実線」かを見る。格子線の位置の列について、波形から離れた行のうち
+        // 線の色が乗っている行の割合（埋まり率）を求め、その中央値を返す。
+        //   「乗っている」= 線の暗い側（15%点）とマス目の内側（半周期ずらした列の中央値）の中間より暗い
+        // 点の列なら 0.2〜0.4、実線なら 0.8 以上。線が薄すぎて判断できない列は数えず、
+        // 1 列も判断できなければ null。
+        function grayColumnFill(L, mask, width, height, x0, p) {
+            const fills = [];
+            const freeRow = (xc, y) => {
+                for (let dy = -3; dy <= 3; dy++) {                 // 波形とそのすぐ上下は除く
+                    const yy = y + dy; if (yy < 0 || yy >= height) continue;
+                    for (let dx = -1; dx <= 1; dx++) if (mask[yy * width + xc + dx]) return false;
+                }
+                return true;
+            };
+            for (let k = Math.ceil(-x0 / p); ; k++) {
+                const xc = Math.round(x0 + k * p), xm = Math.round(x0 + (k + 0.5) * p);
+                if (xm > width - 2) break;
+                if (xc < 1) continue;
+                const line = [], cell = [];
+                for (let y = 0; y < height; y++) {
+                    if (!freeRow(xc, y) || !freeRow(xm, y)) continue;
+                    let dark = 255;
+                    for (let dx = -1; dx <= 1; dx++) dark = Math.min(dark, L[y * width + xc + dx]);
+                    line.push(dark); cell.push(L[y * width + xm]);
+                }
+                if (line.length < 10) continue;
+                const sl = [...line].sort((u, v) => u - v), sc = [...cell].sort((u, v) => u - v);
+                const dk = sl[Math.floor(sl.length * 0.15)], bg = sc[Math.floor(sc.length / 2)];
+                if (bg - dk < 20) continue;                            // 線が薄すぎて判断できない
+                const thr = (dk + bg) / 2;
+                let on = 0; for (const v of line) if (v < thr) on++;
+                fills.push(on / line.length);
+            }
+            if (!fills.length) return null;
+            fills.sort((u, v) => u - v);
+            return fills[Math.floor(fills.length / 2)];
+        }
+
+        // 心拍数の粗い推定（校正値 pxPerSec を仮定したとき）。波形の傾きが最大の 35% を超える列を
+        // QRS とみなし（T 波の傾きは通常これより緩い）、0.08 秒以内のものを 1 拍にまとめ、拍間隔の中央値から求める。
+        // 1mm/5mm の取り違え（5倍）では心拍数が 5 倍か 1/5 になり生理的範囲を外れるので、その判別に使う。
+        function estimateHeartRate(signal, pxPerSec) {
+            // 画像の左右端は抽出の段差が出やすいので除く
+            const n = signal.length, d = new Float32Array(n), m = Math.max(10, Math.round(0.01 * n));
+            let mx = 0;
+            for (let x = m; x < n - m; x++) { d[x] = Math.abs(signal[x + 1] - signal[x - 1]) / 2; if (d[x] > mx) mx = d[x]; }
+            if (mx <= 0) return null;
+            const thr = 0.35 * mx, gap = Math.max(2, Math.round(0.08 * pxPerSec));
+            const ev = [];
+            let last = -Infinity;
+            for (let x = m; x < n - m; x++) {
+                if (d[x] < thr) continue;
+                if (x - last > gap) ev.push(x);
+                last = x;
+            }
+            if (ev.length < 2) return null;
+            const rr = [];
+            for (let i = 1; i < ev.length; i++) rr.push(ev[i] - ev[i - 1]);
+            rr.sort((u, v) => u - v);
+            return 60 * pxPerSec / rr[Math.floor(rr.length / 2)];
+        }
+
+        // 1 軸ぶんの周期推定（既存の gridLinePeaks / searchGridPeriod を流用）。
+        // 拡大された画像では格子点が太く、1 本の点列が 2 つのピークに割れて当てはまらない。
+        // そのときだけプロファイルを ±1, ±2px で平滑化してやり直す（左右対称なので位置は動かない）。
+        function fitGrayAxis(prof) {
+            for (const r of [0, 1, 2]) {
+                let src = prof;
+                if (r) {
+                    src = new Float32Array(prof.length);
+                    for (let i = 0; i < prof.length; i++) {
+                        let s = 0, c = 0;
+                        for (let k = Math.max(0, i - r); k <= Math.min(prof.length - 1, i + r); k++) { s += prof[k]; c++; }
+                        src[i] = s / c;
+                    }
+                }
+                const f = fitGrayProfile(src);
+                if (f) return f;
+            }
+            return null;
+        }
+
+        function fitGrayProfile(prof) {
+            const q = subtractFloor(prof);
+            const tops = Array.from(gridLinePeaks(q, 1e-6), x => q[Math.round(x)]).sort((a, b) => b - a);
+            if (tops.length < 10) return null;
+            const ref = tops[Math.min(tops.length - 1, Math.floor(tops.length * 0.02) + 2)];
+            let best = null;
+            for (const t of [0.25, 0.15, 0.10]) {
+                const pos = gridLinePeaks(q, ref * t);
+                if (pos.length < 6) continue;
+                const fit = searchGridPeriod(pos);
+                if (!fit || fit.n < 6) continue;
+                const rr = fit.resid / fit.p;
+                // 点で描かれた格子は点の位置が 1px 程度ばらつくので、残差は赤方眼と同じ 12% まで許す
+                // （実測 7〜10%。周期そのものはフーリエ推定と 0.01px 以内で一致）。
+                // 点列の濃さは場所でむらがあり、閾値を下回る列が出るので充足率は 70% まで許す。
+                if (rr >= 0.12 || fit.coverage < 0.7) continue;
+                // 最も厳しい閾値で取れた周期を基本とし、閾値を下げてちょうど 1/5 の周期
+                // （5mm 線 → 1mm 点）が現れたときだけ乗り換える。それ以外の細かい周期
+                // （線の幅が割れた半周期など）には乗り換えない。
+                if (!best || Math.abs(fit.p / (best.fit.p / 5) - 1) < 0.04) best = { fit, rr, q };
+            }
+            return best;
+        }
+
+        // グレー方眼の校正。列方向（時間軸）で周期 p を求め、1mm か 5mm かを解釈する。
+        //   ・p の 1/5 位置に点・線が並ぶ                 → p は 5mm（5mm 線＋1mm 点）
+        //   ・縦方向にちょうど p/5 の周期が見える         → p は 5mm
+        //   ・p の縦線が点の列（埋まり率 < 0.6）           → p は 1mm（1mm 点の方眼）
+        //   ・実線で、1mm と 5mm のどちらも値域に入る       → 心拍数が 40〜230/分 に入る方。
+        //     両方入る・どちらも入らないときは決めない（誤った値を信頼表示しない）。
+        //     この場合は縦方向でも同じ格子が見えることを必須にする
+        // どの経路でも、決めた値で心拍数が 40〜230/分 に入ることを確かめる。
+        // 行方向でも同じ周期が出るかを確かめ（正方格子）、食い違えば不採用。
+        // signal は格子を除いた画像から抽出した波形（心拍数の妥当性確認に使う）。
+        function detectCalibrationGray(L, mask, width, height, signal) {
+            const fail = msg => ({ pxPerSec: 0, confident: false, debug: msg });
+            const fx = fitGrayAxis(grayGridProfile(L, mask, width, height, 'x'));
+            if (!fx) return fail('グレー格子を検出できませんでした');
+            const { fit, rr, q } = fx;
+            if (fit.n < 20) return fail(`グレー格子の線が少なすぎます（${fit.n}本）`);
+            const inRange = v => v >= 2.2 && v <= 30;
+            const hrOk = mm => { const hr = estimateHeartRate(signal, mm * 25); return hr !== null && hr >= 40 && hr <= 230; };
+            const fy = fitGrayAxis(grayGridProfile(L, mask, width, height, 'y'));
+            let mm = null, how;
+            if (inRange(fit.p / 5) && minorGridRatio(q, fit.x0, fit.p) >= 0.5) { mm = fit.p / 5; how = '5mm線+1mm点'; }
+            else if (fy && inRange(fit.p / 5) && Math.abs(fy.fit.p / (fit.p / 5) - 1) < 0.04) {
+                mm = fit.p / 5; how = '5mm線（縦に1mm刻み）';           // 縦方向に 1/5 の刻みが見えている
+            } else {
+                const fill = grayColumnFill(L, mask, width, height, fit.x0, fit.p);
+                if (fill !== null && fill < 0.6 && inRange(fit.p)) { mm = fit.p; how = '1mm点'; }
+                else {
+                    const cands = [fit.p, fit.p / 5].filter(inRange);
+                    const ok = cands.filter(hrOk);
+                    if (ok.length !== 1) return fail(`グレー格子の間隔${fit.p.toFixed(2)}pxが1mmか5mmか決められません`);
+                    mm = ok[0]; how = mm === fit.p ? '1mm線' : '5mm線';
+                }
+            }
+            if (!hrOk(mm)) return fail('グレー格子から求めた値では心拍数が生理的範囲を外れます');
+            // 点や 1/5 の刻みという直接の手がかりが無い（実線で心拍数から決めた）ときは、
+            // 縦方向でも同じ格子が見えることを必須にする（格子の切れ端を誤って拾わないため）
+            if (!fy && (how === '1mm線' || how === '5mm線')) return fail('グレー格子を縦方向で確認できませんでした');
+            let yNote = '縦方向: 検出できず';
+            if (fy) {
+                const ratio = fy.fit.p / fit.p;
+                const k = [0.2, 1, 5].reduce((a, b) => Math.abs(ratio / b - 1) < Math.abs(ratio / a - 1) ? b : a);
+                const dev = Math.abs(ratio / k - 1);
+                yNote = `縦方向 ${fy.fit.p.toFixed(2)}px（ずれ${(dev * 100).toFixed(1)}%）`;
+                if (dev > 0.04) return fail(`グレー格子の縦横が一致しません（${yNote}）`);
+            }
+            const pxPerSec = Math.round(mm * 250) / 10;
+            if (pxPerSec < 55 || pxPerSec > 750) return fail('グレー格子の値が範囲外です');
+            return {
+                pxPerSec, method: 'auto-grid', confident: true, kind: 'gray-ecg',
+                debug: `グレー心電図 ${how} 間隔${fit.p.toFixed(2)}px 線${fit.n}本 残差${(rr * 100).toFixed(1)}% ` +
+                    `充足${(fit.coverage * 100).toFixed(0)}% ${yNote} → 1mm=${mm.toFixed(3)}px → 25mm(1s)=${pxPerSec}px`
+            };
+        }
+
+        // 画像ごとの解析条件（校正値・抽出モード・解析に使う画素）を決める。
+        //   色付き波形 → holter（従来どおり）
+        //   赤方眼が読めた黒波形 → standard（従来どおり、変更なし）
+        //   それ以外の黒波形で、グレー格子が読めたとき → gray（本モード）
+        //   どれでもない → standard（従来どおり）
+        function prepareAnalysis(imgData, width, height) {
+            const cal = detectCalibration(imgData, width, height);
+            const kind = detectTraceKind(imgData, width, height);
+            if (kind !== 'black') return { cal, extractionMode: 'holter', data: imgData };
+            if (cal.confident && cal.kind === 'red') return { cal, extractionMode: 'standard', data: imgData };
+            const gray = analyzeGrayImage(imgData, width, height);
+            if (gray.cal.confident) return { cal: gray.cal, extractionMode: 'gray', data: gray.data };
+            return { cal, extractionMode: 'standard', data: imgData };
+        }
+
+        // グレー心電図の前処理一式。mmPx を渡せば（2枚目の画像など）校正は行わない。
+        function analyzeGrayImage(imgData, width, height, mmPx) {
+            const L = grayLuminance(imgData, width, height);
+            let cal = null, signal = null;
+            if (!mmPx) {
+                const mask0 = grayTraceMask(L, width, height, 0);
+                signal = extractSignalStandard(grayCleanImage(imgData, mask0), width, height);
+                cal = detectCalibrationGray(L, mask0, width, height, signal);
+                mmPx = cal.confident ? cal.pxPerSec / 25 : 0;
+            }
+            const mask = grayTraceMask(L, width, height, mmPx);
+            return { cal, signal, data: grayCleanImage(imgData, mask) };
         }
 
         function updateCalDisplay(index, pxPerSec, method) {

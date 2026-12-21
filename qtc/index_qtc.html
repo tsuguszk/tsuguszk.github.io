@@ -51,10 +51,10 @@
           <h1>QTc計測アプリ</h1>
           <p class="qtc-lede">心電図の画像を<b>貼り付けるだけ</b>で、接線法でQT時間を計測し、QTc（Bazett・Fridericia）を計算します。結果は電子カルテにそのまま貼り付けられるテキストで出せます。</p>
           <!-- 更新日（リリースのたびに書き換える） -->
-          <p class="qtc-badge"><span>最新版 ver.2.7</span>2026/11/12 update</p>
+          <p class="qtc-badge"><span>最新版 ver.2.8</span>2026/12/21 update</p>
           <div class="qtc-cta">
             <a class="btn" href="qtc.html">ブラウザで試す</a>
-            <a class="btn ghost" href="QTc_v2.7.zip">zipをダウンロード</a>
+            <a class="btn ghost" href="QTc_v2.8.zip">zipをダウンロード</a>
           </div>
         </div>
         <figure class="qtc-hero-shot">
@@ -111,10 +111,10 @@
             <p>zipを解凍して、qtc.html をブラウザで開いて使います。ダウンロードせずに、このサイト上でそのまま試すこともできます（スマホで開くと画面の様子が見られます）。</p>
             <div class="qtc-dl-actions">
               <!-- zipリンク（リリースのたびに書き換える） -->
-              <a class="btn" href="QTc_v2.7.zip">zipファイル (ver.2.7)</a>
+              <a class="btn" href="QTc_v2.8.zip">zipファイル (ver.2.8)</a>
               <a class="btn ghost" href="qtc.html">ブラウザで開く</a>
             </div>
-            <p class="date-note">2026/9/8更新</p>
+            <p class="date-note">2026/12/21更新</p>
           </article>
           <article class="qtc-dl-card glass" data-reveal="2">
             <p class="chip">スマホ版</p>
@@ -127,7 +127,7 @@
             <h3>アルゴリズムの仕様書</h3>
             <p>どのような手順で解析しているかを、AIに書いてもらった仕様書です。正直なところ、私にもわけが分かりません。</p>
             <!-- 仕様書リンク（仕様書を更新したときだけ書き換える） -->
-            <div class="qtc-dl-actions"><a class="btn ghost" href="qtc_specification.pdf">仕様書 ver.2.7 (2026/11/12 update)</a></div>
+            <div class="qtc-dl-actions"><a class="btn ghost" href="qtc_specification.pdf">仕様書 ver.2.8 (2026/12/21 update)</a></div>
           </article>
         </div>
       </section>
@@ -199,7 +199,7 @@ V5誘導 : HR 67, QT 336, QTcB 355, QTcF 349 (4beats)</pre>
         <div class="qtc-cards">
           <article class="glass" data-reveal>
             <h3>自動で読み取る</h3>
-            <p>画像を貼り付けるたびに、方眼から自動でキャリブレーションを読み取ります。以前は精度が出せず手動にしていましたが、ver.2.4でアルゴリズムを作り直し、100%・200%・ホルターのいずれでも誤差±0.5%以内で読めるようになりました。ver.2.6で日本光電のホルター心電図の方眼も読めるようになりました。</p>
+            <p>画像を貼り付けるたびに、方眼から自動でキャリブレーションを読み取ります。以前は精度が出せず手動にしていましたが、ver.2.4でアルゴリズムを作り直し、100%・200%・ホルターのいずれでも誤差±0.5%以内で読めるようになりました。ver.2.6で日本光電のホルター心電図の方眼も、ver.2.8で白黒（グレー）でスキャン・コピーした心電図の方眼も読めるようになりました。</p>
           </article>
           <article class="glass" data-reveal="2">
             <h3>手動で合わせる</h3>
@@ -246,6 +246,7 @@ V5誘導 : HR 67, QT 336, QTcB 355, QTcF 349 (4beats)</pre>
           <h2 class="sec-title" id="history-title">更新履歴</h2>
         </div>
         <ol class="qtc-history glass" data-reveal>
+          <li><time>2026/12/21</time><b>ver.2.8</b><span>白黒（グレー）でスキャン・コピーした心電図に対応しました。方眼の点が波形と同じくらい濃い画像でも、方眼から自動でキャリブレーションを読み取り、赤い方眼の心電図と同等の精度でQTを計測します。これまでは校正に失敗したり、1拍を2拍と数えたりしていました。赤い方眼やホルターの心電図の計測結果は変わりません。</span></li>
           <li><time>2026/11/12</time><b>ver.2.7</b><span>同じ心電図でも、画像の切り抜き方（上下の位置）によってQTが変わってしまう問題を修正しました。キャリブレーションの自動計測を見直し、小数第1位まで読むようにしました（JPEG画像や、表示倍率を変えてぼけた方眼にも強くなりました）。あわせて、T波のあと基線まで戻らない拍と、最後の拍でQTが長く出る現象を修正しました。</span></li>
           <li><time>2026/10/23</time><b>ver.2.6</b><span>日本光電のホルター心電図で、キャリブレーションが5倍にずれて計測できない問題を修正しました。「ホルター」ボタンを「ホルター(フクダ)」に改め、「ホルター(日本光電)」ボタンを新設しました。あわせて、QマーカがR波の頂上にセットされることがある現象を修正しました。</span></li>
           <li><time>2026/9/8</time><b>ver.2.5</b><span>基線が波形より上に浮いてしまう現象を修正しました。あわせて、QマーカがP波の下行脚にセットされる現象と、最後の拍が計測されないことがある現象を修正しました。</span></li>

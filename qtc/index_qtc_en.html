@@ -60,10 +60,10 @@
           <h1>QTc measurement app</h1>
           <p class="qtc-lede">Just <b>paste an ECG image</b> and the app measures the QT interval by the tangent method and calculates QTc (Bazett and Fridericia). The results come out as text you can paste straight into an electronic medical record. The interface is in Japanese.</p>
           <!-- 更新日（リリースのたびに書き換える） -->
-          <p class="qtc-badge"><span>Latest version 2.7</span>2026/11/12 update</p>
+          <p class="qtc-badge"><span>Latest version 2.8</span>2026/12/21 update</p>
           <div class="qtc-cta">
             <a class="btn" href="qtc.html">Try it in the browser</a>
-            <a class="btn ghost" href="QTc_v2.7.zip">Download the zip</a>
+            <a class="btn ghost" href="QTc_v2.8.zip">Download the zip</a>
           </div>
         </div>
         <figure class="qtc-hero-shot">
@@ -120,10 +120,10 @@
             <p>Unzip the file and open qtc.html in a browser. You can also try it right on this site without downloading (on a phone you can see what the screen looks like).</p>
             <div class="qtc-dl-actions">
               <!-- zipリンク（リリースのたびに書き換える） -->
-              <a class="btn" href="QTc_v2.7.zip">zip file (ver. 2.7)</a>
+              <a class="btn" href="QTc_v2.8.zip">zip file (ver. 2.8)</a>
               <a class="btn ghost" href="qtc.html">Open in the browser</a>
             </div>
-            <p class="date-note">Updated 2026.9.8</p>
+            <p class="date-note">Updated 2026.12.21</p>
           </article>
           <article class="qtc-dl-card glass" data-reveal="2">
             <p class="chip">Phone version</p>
@@ -136,7 +136,7 @@
             <h3>Algorithm specification</h3>
             <p>A specification of how the analysis works, written by AI. To be honest, I can't make sense of it myself. (In Japanese.)</p>
             <!-- 仕様書リンク（仕様書を更新したときだけ書き換える） -->
-            <div class="qtc-dl-actions"><a class="btn ghost" href="qtc_specification.pdf">Specification ver. 2.7 (updated 2026.11.12)</a></div>
+            <div class="qtc-dl-actions"><a class="btn ghost" href="qtc_specification.pdf">Specification ver. 2.8 (updated 2026.12.21)</a></div>
           </article>
         </div>
       </section>
@@ -208,7 +208,7 @@ V5誘導 : HR 67, QT 336, QTcB 355, QTcF 349 (4beats)</pre>
         <div class="qtc-cards">
           <article class="glass" data-reveal>
             <h3>Automatic</h3>
-            <p>Each time you paste an image, calibration is read automatically from the grid. It used to be manual because automatic reading was not accurate enough, but the algorithm was rebuilt in ver. 2.4 and now reads within ±0.5% at 100%, 200% and Holter. Since ver. 2.6 it also reads the grid of Nihon Kohden Holter ECGs.</p>
+            <p>Each time you paste an image, calibration is read automatically from the grid. It used to be manual because automatic reading was not accurate enough, but the algorithm was rebuilt in ver. 2.4 and now reads within ±0.5% at 100%, 200% and Holter. Since ver. 2.6 it also reads the grid of Nihon Kohden Holter ECGs, and since ver. 2.8 the grid of ECGs scanned or copied in black and white (grayscale).</p>
           </article>
           <article class="glass" data-reveal="2">
             <h3>Manual</h3>
@@ -255,6 +255,7 @@ V5誘導 : HR 67, QT 336, QTcB 355, QTcF 349 (4beats)</pre>
           <h2 class="sec-title" id="history-title">Version history</h2>
         </div>
         <ol class="qtc-history glass" data-reveal>
+          <li><time>2026/12/21</time><b>ver.2.8</b><span>Added support for ECGs scanned or copied in black and white (grayscale). Even when the grid dots are as dark as the waveform, calibration is read automatically from the grid and QT is measured with the same accuracy as on red-grid ECGs. Previously calibration failed or one beat was counted as two. Results for red-grid and Holter ECGs are unchanged.</span></li>
           <li><time>2026/11/12</time><b>ver.2.7</b><span>Fixed QT changing with how the image was cropped (its vertical position) for the same ECG. Reworked automatic calibration, which now reads to one decimal place and copes better with JPEG images and grids blurred by display scaling. Also fixed QT reading long in beats where the trace does not return to baseline after the T wave, and in the last beat.</span></li>
           <li><time>2026/10/23</time><b>ver.2.6</b><span>Fixed Nihon Kohden Holter ECGs failing to measure because calibration was off by a factor of five. Renamed the Holter button to Holter (Fukuda) and added a Holter (Nihon Kohden) button. Also fixed the Q marker sometimes being set at the top of the R wave.</span></li>
           <li><time>2026/9/8</time><b>ver.2.5</b><span>Fixed the baseline floating above the waveform. Also fixed the Q marker being set on the downslope of the P wave and the last beat sometimes not being measured.</span></li>
