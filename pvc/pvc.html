@@ -1230,6 +1230,209 @@
                 box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
             }
         }
+
+        /* ===== 狭い幅でのレイアウト最適化（2026/12/25 追加） ===== */
+        /* ボタン・バッジの文字は途中で折り返さない（縦書き状になるのを防ぐ） */
+        .btn,
+        .settings-button,
+        .history-button,
+        .new-analysis-button,
+        .history-item-delete,
+        .step-badge {
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            justify-content: center;
+        }
+
+        .card-icon,
+        .close {
+            flex-shrink: 0;
+        }
+
+        /* 中身の幅に引っ張られてカードがはみ出すのを防ぐ */
+        .card,
+        .card-title,
+        .stat-item,
+        .correlation-item,
+        .history-item-date,
+        .two-column > *,
+        #uploadSectionNK .upload-section {
+            min-width: 0;
+        }
+
+        .formula-box,
+        .ratio-formula,
+        .note,
+        #summaryContent {
+            overflow-wrap: anywhere;
+        }
+
+        .significance-badge {
+            max-width: 100%;
+        }
+
+        .scrollable-table {
+            overflow-x: auto;
+        }
+
+        th,
+        td {
+            word-break: keep-all;
+        }
+
+        /* 分析開始・サンプル等のボタン列：折り返しても間隔をそろえる */
+        #fukudaAnalysisActions .btn,
+        #uploadSectionNK > div:last-child .btn {
+            margin: 0.3rem !important;
+        }
+
+        #fukudaAnalysisActions,
+        #uploadSectionNK {
+            margin-bottom: 1.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.25rem 1rem;
+            }
+
+            /* 上部の3ボタン：文字幅に合わせて並べ、入らなければ次の行へ */
+            .header-buttons {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .header-buttons > button {
+                flex: 1 0 auto;
+                width: auto;
+                min-width: 0;
+                padding: 0.4rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            #deviceToggleSection {
+                flex-wrap: wrap;
+            }
+
+            #deviceToggleSection .btn {
+                flex: 1 0 auto !important;
+                padding: 0.75rem;
+            }
+
+            .modal-content {
+                width: calc(100% - 1.5rem);
+            }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: clamp(1.1rem, 5.2vw, 1.6rem);
+            }
+
+            .upload-section {
+                padding: 1.75rem 1rem;
+            }
+
+            .upload-icon {
+                font-size: 2.75rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .upload-text {
+                font-size: 0.95rem;
+            }
+
+            /* 日本光電の2枚の取り込み欄は縦に並べる */
+            #uploadSectionNK > div:first-child {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
+            .card,
+            .ratio-calculation {
+                padding: 1rem;
+            }
+
+            .card .note {
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+            }
+
+            #criteriaCard > div:not(.card-header):not(.note) {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+
+            .card-title {
+                font-size: 1rem;
+                line-height: 1.4;
+            }
+
+            th,
+            td {
+                padding: 0.6rem 0.4rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+                gap: 0.6rem;
+            }
+
+            .stat-item {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .stat-value {
+                font-size: 1.25rem;
+            }
+
+            .correlation-result {
+                grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+                gap: 0.6rem;
+            }
+
+            .correlation-item {
+                padding: 0.9rem 0.5rem;
+            }
+
+            .correlation-value {
+                font-size: 1.5rem;
+            }
+
+            .formula-box {
+                font-size: 0.95rem;
+                padding: 1rem 0.5rem;
+            }
+
+            .ratio-formula {
+                font-size: 0.85rem;
+            }
+
+            .ratio-result {
+                font-size: 2rem;
+            }
+
+            .actions {
+                gap: 0.6rem;
+                margin-top: 1.25rem;
+            }
+
+            .actions .btn {
+                flex: 1 1 auto;
+                padding: 0.7rem 0.9rem;
+            }
+
+            .modal-header {
+                flex-wrap: wrap;
+                gap: 0.25rem 1rem;
+            }
+
+            .modal-header h2 {
+                white-space: nowrap;
+            }
+        }
     </style>
 
     <!-- Google tag (gtag.js) -->
