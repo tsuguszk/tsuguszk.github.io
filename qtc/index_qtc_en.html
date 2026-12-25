@@ -60,10 +60,10 @@
           <h1>QTc measurement app</h1>
           <p class="qtc-lede">Just <b>paste an ECG image</b> and the app measures the QT interval by the tangent method and calculates QTc (Bazett and Fridericia). The results come out as text you can paste straight into an electronic medical record. The interface is in Japanese.</p>
           <!-- 更新日（リリースのたびに書き換える） -->
-          <p class="qtc-badge"><span>Latest version 2.8</span>2026/12/21 update</p>
+          <p class="qtc-badge"><span>Latest version 2.9</span>2026/12/25 update</p>
           <div class="qtc-cta">
             <a class="btn" href="qtc.html">Try it in the browser</a>
-            <a class="btn ghost" href="QTc_v2.8.zip">Download the zip</a>
+            <a class="btn ghost" href="QTc_v2.9.zip">Download the zip</a>
           </div>
         </div>
         <figure class="qtc-hero-shot">
@@ -96,7 +96,7 @@
           <li class="glass" data-reveal="3">
             <span class="qtc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-7-9.4A3.9 3.9 0 0 1 12 8.4a3.9 3.9 0 0 1 7 2.2C19 15.7 12 20 12 20z"/><path d="M3 13h5l1.5-3 2 6 1.5-3H21"/></svg></span>
             <h3>Works with Holter ECGs too</h3>
-            <p>In addition to 12-lead ECGs at 100% and 200%, there are settings for Holter ECGs. It reads Holter images from Fukuda Denshi (gray grid) and Nihon Kohden (red 5 mm lines with 1 mm dots).</p>
+            <p>In addition to 12-lead ECGs at 100% and 200%, there are settings for Holter ECGs. It reads Holter images from Fukuda Denshi (gray grid) and Nihon Kohden (red 5 mm lines with 1 mm dots). <b>For Nihon Kohden Holter ECGs, crop the image to a single lead.</b></p>
           </li>
           <li class="glass" data-reveal>
             <span class="qtc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v5M16 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></span>
@@ -120,10 +120,10 @@
             <p>Unzip the file and open qtc.html in a browser. You can also try it right on this site without downloading (on a phone you can see what the screen looks like).</p>
             <div class="qtc-dl-actions">
               <!-- zipリンク（リリースのたびに書き換える） -->
-              <a class="btn" href="QTc_v2.8.zip">zip file (ver. 2.8)</a>
+              <a class="btn" href="QTc_v2.9.zip">zip file (ver. 2.9)</a>
               <a class="btn ghost" href="qtc.html">Open in the browser</a>
             </div>
-            <p class="date-note">Updated 2026.12.21</p>
+            <p class="date-note">Updated 2026.12.25</p>
           </article>
           <article class="qtc-dl-card glass" data-reveal="2">
             <p class="chip">Phone version</p>
@@ -136,7 +136,7 @@
             <h3>Algorithm specification</h3>
             <p>A specification of how the analysis works, written by AI. To be honest, I can't make sense of it myself. (In Japanese.)</p>
             <!-- 仕様書リンク（仕様書を更新したときだけ書き換える） -->
-            <div class="qtc-dl-actions"><a class="btn ghost" href="qtc_specification.pdf">Specification ver. 2.8 (updated 2026.12.21)</a></div>
+            <div class="qtc-dl-actions"><a class="btn ghost" href="qtc_specification.pdf">Specification ver. 2.9 (updated 2026.12.25)</a></div>
           </article>
         </div>
       </section>
@@ -154,7 +154,7 @@
           </li>
           <li class="glass" data-reveal>
             <h3>Paste an ECG image</h3>
-            <p>For a 12-lead ECG, the basic use is to cut out leads II and V5 and paste them, but any lead can be measured. Start by dragging a sample ECG from the zip into the drop area.</p>
+            <p>For a 12-lead ECG, the basic use is to cut out leads II and V5 and paste them, but any lead can be measured. Start by dragging a sample ECG from the zip into the drop area. Nihon Kohden Holter ECGs cannot be read correctly when two or more leads are visible, so crop the image to a single lead before pasting.</p>
           </li>
           <li class="glass" data-reveal>
             <h3>Choose the display scale</h3>
@@ -231,6 +231,8 @@ V5誘導 : HR 67, QT 336, QTcB 355, QTcF 349 (4beats)</pre>
           <dl>
             <dt>The waveform is recognized wrongly</dt>
             <dd>Choose Signal view (信号表示) to see the ECG waveform and QT range the app recognizes. If it looks wrong, check the calibration value and make sure Holter (Fukuda) is not selected for an ordinary ECG. A problem where normal ECGs were misjudged as Holter was fixed in ver. 2.3.</dd>
+            <dt>A Nihon Kohden Holter ECG is not measured correctly</dt>
+            <dd>Check that the image does not show two or more leads. It can be read when cropped to a single lead.</dd>
             <dt>Still not fixed</dt>
             <dd>Pressing the 100% or 200% button again can greatly improve recognition.</dd>
           </dl>
@@ -255,6 +257,7 @@ V5誘導 : HR 67, QT 336, QTcB 355, QTcF 349 (4beats)</pre>
           <h2 class="sec-title" id="history-title">Version history</h2>
         </div>
         <ol class="qtc-history glass" data-reveal>
+          <li><time>2026/12/25</time><b>ver.2.9</b><span>QT is now measured more accurately across many ECG patterns. Fixed only every other beat being recognized at fast heart rates (about 133/min or more), tall T waves being mistaken for R waves, the end of biphasic and notched T waves being misplaced, and the start of the Q wave being set slightly early. ECGs whose baseline drifts with breathing, fast rhythms where the T wave runs into the next P wave, and slightly tilted smartphone photos can now be measured too (the grid may not be readable if the photo is too small). Images with a frame and images saved as JPEG are also handled better. Because the start of the Q wave and the end of the T wave were revised, QT may read shorter than before (by up to 28 ms in my samples). Added a note asking for a single lead with Nihon Kohden Holter ECGs.</span></li>
           <li><time>2026/12/21</time><b>ver.2.8</b><span>Added support for ECGs scanned or copied in black and white (grayscale). Even when the grid dots are as dark as the waveform, calibration is read automatically from the grid and QT is measured with the same accuracy as on red-grid ECGs. Previously calibration failed or one beat was counted as two. Results for red-grid and Holter ECGs are unchanged.</span></li>
           <li><time>2026/11/12</time><b>ver.2.7</b><span>Fixed QT changing with how the image was cropped (its vertical position) for the same ECG. Reworked automatic calibration, which now reads to one decimal place and copes better with JPEG images and grids blurred by display scaling. Also fixed QT reading long in beats where the trace does not return to baseline after the T wave, and in the last beat.</span></li>
           <li><time>2026/10/23</time><b>ver.2.6</b><span>Fixed Nihon Kohden Holter ECGs failing to measure because calibration was off by a factor of five. Renamed the Holter button to Holter (Fukuda) and added a Holter (Nihon Kohden) button. Also fixed the Q marker sometimes being set at the top of the R wave.</span></li>
